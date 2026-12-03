@@ -5977,6 +5977,86 @@ function submitSong(){
   setTimeout(function(){openEditSheet(nid);},60);
 }
 
+function __beatAnalyze(c0,c1,sr,userBpm){
+  var hop=Math.max(1,Math.round(sr*0.005)),win=hop*2,h=hop/sr;
+  var n=Math.max(0,Math.floor((c0.length-win)/hop));if(n<2000)return null; // короче ~10 сек — не берёмся
+  var e=new Float32Array(n),f=new Float32Array(n);
+  for(var i9=0;i9<n;i9++){var sm9=0,o9=i9*hop;for(var j9=0;j9<win;j9+=2){var v9=c0[o9+j9]+(c1?c1[o9+j9]:0);sm9+=v9*v9;}e[i9]=Math.log(1e-9+sm9);}
+  for(var k9=2;k9<n;k9++){var d9=e[k9]-Math.max(e[k9-1],e[k9-2]);f[k9]=d9>0?d9:0;}
+  // Низкие частоты (бочка) — чтобы найти «раз»
+  var a=1-Math.exp(-2*Math.PI*150/sr),y=0,lowE=new Float32Array(n),lf=new Float32Array(n),acc=0,cnt=0,fi=0;
+  for(var i=0;i<n*hop&&i<c0.length;i++){var v=c0[i]+(c1?c1[i]:0);y+=a*(v-y);acc+=y*y;cnt++;if(cnt===hop){lowE[fi++]=Math.log(1e-9+acc);acc=0;cnt=0;}}
+  for(var k=2;k<n;k++){var d=lowE[k]-Math.max(lowE[k-1],lowE[k-2]);lf[k]=d>0?d:0;}
+  var st=Math.floor(n*0.03),mean=0;for(var q=st;q<n;q++)mean+=f[q];mean/=(n-st);
+  var g=new Float32Array(n);for(var q2=0;q2<n;q2++)g[q2]=f[q2]-mean;
+  var minL=Math.floor(60/210/h),maxL=Math.ceil(60/55/h),bestL=0,bestV=-1e9,ac=new Float32Array(maxL+2);
+  for(var L=minL;L<=maxL+1;L++){var sm=0;for(var t=st;t+L<n;t++)sm+=g[t]*g[t+L];ac[L]=sm/(n-st-L);}
+  for(var L2=minL;L2<=maxL;L2++){
+    var bpm0=60/(L2*h),oc=Math.log(bpm0/120)/Math.LN2,w=Math.exp(-0.5*(oc/0.7)*(oc/0.7));
+    if(userBpm>40){var ou=Math.log(bpm0/userBpm)/Math.LN2;w*=0.35+Math.exp(-0.5*(ou/0.06)*(ou/0.06));}
+    var vv=ac[L2]*w;if(vv>bestV&&ac[L2]>=ac[L2-1]&&ac[L2]>=ac[L2+1]){bestV=vv;bestL=L2;}
+  }
+  if(!bestL)return null;
+  var y0=ac[bestL-1],y1=ac[bestL],y2=ac[bestL+1],den=(y0-2*y1+y2),dl=den?0.5*(y0-y2)/den:0;
+  var T0=(bestL+Math.max(-0.5,Math.min(0.5,dl)))*h;
+  function fAt(arr,t){var x=t/h,i0=Math.floor(x);if(i0<0||i0+1>=n)return 0;var r=x-i0;return arr[i0]*(1-r)+arr[i0+1]*r;}
+  // Тонкая подстройка темпа и фазы по всей песне (гребёнка)
+  var bT=T0,bP=0,bS=-1,meanS=0,cntS=0,tEnd=n*h;
+  for(var dT=-0.012;dT<=0.0121;dT+=0.0004){
+    var T=T0*(1+dT);
+    for(var ph=0;ph<T;ph+=h){
+      var sc=0,m=0;for(var tt=st*h+ph;tt<tEnd;tt+=T){sc+=fAt(f,tt);m++;}
+      sc/=m||1;meanS+=sc;cntS++;
+      if(sc>bS){bS=sc;bT=T;bP=st*h+ph;}
+    }
+  }
+  meanS/=cntS||1;
+  var conf=meanS>0?bS/meanS:0;
+  if(conf<3)return {none:1,conf:conf}; // ритм нечёткий — не гадаем
+  // «Раз»: смотрим, на какой доле чаще меняется гармония (бас/аккорд) и сильнее бочка
+  var ds=16,dsr=sr/ds,nd=Math.floor(c0.length/ds),xd=new Float32Array(nd);
+  for(var di=0;di<nd;di++){var sa=0,o2=di*ds;for(var dj=0;dj<ds;dj++)sa+=c0[o2+dj]+(c1?c1[o2+dj]:0);xd[di]=sa/ds;}
+  var freqs=[];for(var nt=0;nt<38;nt++)freqs.push(41.2*Math.pow(2,nt/12));
+  var W=Math.round(0.3*dsr);
+  function chroma(i0){var v=new Float32Array(freqs.length),nn=0;if(i0<0||i0+W>nd)return null;
+    for(var fq=0;fq<freqs.length;fq++){var w0=2*Math.PI*freqs[fq]/dsr,cw=2*Math.cos(w0),s1=0,s2=0;
+      for(var q3=0;q3<W;q3++){var s0=xd[i0+q3]+cw*s1-s2;s2=s1;s1=s0;}
+      var mg=s1*s1+s2*s2-cw*s1*s2;v[fq]=Math.sqrt(Math.max(0,mg));nn+=v[fq]*v[fq];}
+    nn=Math.sqrt(nn)||1;for(var z=0;z<v.length;z++)v[z]/=nn;return v;}
+  var K=[0,0,0,0],H=[0,0,0,0];
+  var nBars=Math.floor((tEnd-bP)/(4*bT)),stepB=Math.max(1,Math.floor(nBars/48));
+  for(var mm=0;mm<4;mm++){
+    for(var bi=0;bi<nBars;bi+=stepB){
+      var tb=bP+mm*bT+bi*4*bT;K[mm]+=fAt(lf,tb);
+      var i1=Math.round(tb*dsr),A=chroma(i1-W-Math.round(0.03*dsr)),B=chroma(i1+Math.round(0.03*dsr));
+      if(A&&B){var dot=0;for(var z2=0;z2<A.length;z2++)dot+=A[z2]*B[z2];H[mm]+=1-dot;}
+    }
+  }
+  var mK=Math.max.apply(null,K)||1,mH=Math.max.apply(null,H)||1,bestM=0,bestMv=-1;
+  for(var m3=0;m3<4;m3++){var tot=K[m3]/mK+1.5*H[m3]/mH;if(tot>bestMv){bestMv=tot;bestM=m3;}}
+  var first=bP+bestM*bT,bar=4*bT;first=((first%bar)+bar)%bar;
+  return {bpm:60/bT,offset:first,conf:conf};
+}
+
+// Анализ ритма — в отдельном потоке (Web Worker), чтобы интерфейс не подвисал ни на миг
+var _beatWorker=null,_beatJobs={},_beatJobId=0;
+function runBeatAnalysis(buf,userBpm,cb){
+  var c0=buf.getChannelData(0).slice(),c1=buf.numberOfChannels>1?buf.getChannelData(1).slice():null;
+  try{
+    if(!_beatWorker){
+      var src=__beatAnalyze.toString()+"\nonmessage=function(e){var d=e.data,r=null;try{r=__beatAnalyze(d.c0,d.c1,d.sr,d.u);}catch(err){r=null;}postMessage({id:d.id,r:r});};";
+      _beatWorker=new Worker(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));
+      _beatWorker.onmessage=function(e){var j=_beatJobs[e.data.id];delete _beatJobs[e.data.id];if(j)j(e.data.r);};
+      _beatWorker.onerror=function(){var js=_beatJobs;_beatJobs={};_beatWorker=null;Object.keys(js).forEach(function(k){js[k](undefined);});};
+    }
+    var id=++_beatJobId;_beatJobs[id]=cb;
+    _beatWorker.postMessage({id:id,c0:c0,c1:c1,sr:buf.sampleRate,u:userBpm},c1?[c0.buffer,c1.buffer]:[c0.buffer]);
+  }catch(e){
+    // Нет воркеров — считаем в основном потоке, но после отрисовки
+    setTimeout(function(){var r=null;try{r=__beatAnalyze(c0,c1,buf.sampleRate,userBpm);}catch(_){}cb(r);},50);
+  }
+}
+
 /* TRACK KEY & TEMPO — тональность и темп трека без изменения второго параметра.
    Обработка офлайн (SoundTouch): буфер пересчитывается один раз при загрузке,
    дальше играет обычный движок карточки. Позиции/таймкоды везде остаются
@@ -9744,6 +9824,8 @@ function _renderLiveCards(songs, containerId){
               }).then(function(buf){
                 trackBuf=buf;
                 cardState.trackDuration=buf.duration;
+                // Ритм трека для клика — в фоне, когда трек уже готов (только там, где трек звучит)
+                if(trackFxWanted())setTimeout(function(){try{cardState.ensureAutoBeat();}catch(e){}},400);
                 // Если у песни изменены тональность/темп — заранее готовим обработчик, чтобы старт был мгновенным
                 if(fxWant().p||fxWant().r!==1){try{ensurePitchWorklet(getCtx()).catch(function(){});}catch(e){}}
                 cardState.dbg.created=true;
@@ -9885,6 +9967,7 @@ function _renderLiveCards(songs, containerId){
           var bInt=60/bpm;
           var trackStart;
 
+          if(clickOn){try{cardState.ensureAutoBeat();}catch(e){}} // если ритм ещё не посчитан — запускаем расчёт
           var countIn=false,ph0=phaseW();
           if(clickOn && offset===0){
             // На пульт-устройстве локальный клик не запускаем — будет синхроклик из Firebase
@@ -9974,27 +10057,31 @@ function _renderLiveCards(songs, containerId){
           return (t-lat-tStartCtx)*fxRate;
         };
         cardState.ctxNow=function(){return getCtx().currentTime;};
-        // Тапы человека запаздывают на задержку звука телефона/наушников (её браузер часто не знает).
-        // Поэтому «прилипаем» каждым тапом к ближайшему удару в самом треке — по резкому росту громкости.
-        var onsetEnv=null;
-        function getOnsetEnv(){
-          if(onsetEnv&&onsetEnv.buf===trackBuf)return onsetEnv;
-          if(!trackBuf)return null;
-          var sr=trackBuf.sampleRate,hop=Math.max(1,Math.round(sr*0.005)),win=hop*2;
-          var c0=trackBuf.getChannelData(0),c1=trackBuf.numberOfChannels>1?trackBuf.getChannelData(1):null;
-          var n=Math.max(0,Math.floor((c0.length-win)/hop)),e=new Float32Array(n),f=new Float32Array(n);
-          for(var i=0;i<n;i++){var sm=0,o=i*hop;for(var j=0;j<win;j+=2){var v=c0[o+j]+(c1?c1[o+j]:0);sm+=v*v;}e[i]=Math.log(1e-9+sm);}
-          for(var k=2;k<n;k++){var d=e[k]-Math.max(e[k-1],e[k-2]);f[k]=d>0?d:0;}
-          onsetEnv={buf:trackBuf,hop:hop/sr,f:f};return onsetEnv;
-        }
-        cardState.snapTaps=function(taps){
-          var env=getOnsetEnv();if(!env||!taps||taps.length<4)return null;
-          function best(lo,hi){var a=Math.max(2,Math.floor(lo/env.hop)),b=Math.min(env.f.length-1,Math.ceil(hi/env.hop)),bi=-1,bv=0.35;
-            for(var i=a;i<=b;i++)if(env.f[i]>bv){bv=env.f[i];bi=i;}return bi<0?null:bi*env.hop+env.hop;}
-          var lags=[];taps.forEach(function(p){var t=best(p-0.4,p+0.1);if(t!==null)lags.push(t-p);});
-          if(lags.length<Math.ceil(taps.length*0.6))return null; // в треке нет чётких ударов — останемся на тапах
-          lags.sort(function(a,b){return a-b;});var L=lags[Math.floor(lags.length/2)];
-          return taps.map(function(p){var t=best(p+L-0.06,p+L+0.06);return t===null?p+L:t;});
+        // Автоопределение ритма трека: темп с десятыми и где «раз» — чтобы клик сам шёл в такт.
+        // Считается один раз на трек (в фоне после загрузки), результат хранится в песне.
+        function trackAutoKey(){var cur=findR(songObj.id)||songObj;return String(cur.trackUrl||cur.trackName||'')+'|'+Math.round((trackBuf?trackBuf.duration:0)*10);}
+        cardState.ensureAutoBeat=function(){
+          if(!trackBuf||cardState._abBusy)return;
+          var cur=findR(songObj.id)||songObj,key=trackAutoKey();
+          if(cur.clickAutoKey===key)return; // уже считали для этого трека
+          cardState._abBusy=true;
+          var bufAt=trackBuf;
+          runBeatAnalysis(trackBuf,parseFloat(cur.tempo)||0,function(r){
+            cardState._abBusy=false;
+            if(r===undefined)return; // поток упал — попробуем в другой раз
+            if(bufAt!==trackBuf)return;
+            var c=findR(songObj.id)||songObj;
+            c.clickAutoKey=key;
+            cardState.dbg=cardState.dbg||{};cardState.dbg.beatConf=r?Math.round(r.conf*100)/100:null;
+            if(r&&!r.none){
+              c.clickBpm=Math.round(r.bpm*100)/100;c.clickOffset=Math.round(r.offset*1000)/1000;
+              var t0=parseFloat(c.tempo)||0;
+              if(!t0||Math.abs(r.bpm-t0)/t0<0.1)c.tempo=Math.round(r.bpm); // уточняем темп песни, если он близок
+            } else {delete c.clickBpm;delete c.clickOffset;}
+            save();try{rList();}catch(_){}
+            // Клик уже играет — сразу переводим его на найденную сетку
+            if(clickOn&&cardState.tPlaying&&cardState._startClickNow)cardState._startClickNow();
+          });
         };
         // Тональность/темп изменили во время игры — меняем на лету, без остановки
         cardState.applyFx=function(){
@@ -10157,81 +10244,6 @@ function _renderLiveCards(songs, containerId){
       if(cardState&&cardState.clickMasterGain) cardState.clickMasterGain.gain.value=clickVolLocal;
     });
     mixBody.appendChild(cRow);
-
-    // Выровнять клик под трек: тапаешь на каждую долю — приложение находит точный BPM и «раз»
-    if(cardState){
-      var alBox=document.createElement('div');alBox.className='lc-al';
-      var _asid=s.id,EN=LANG==='en';
-      alBox.innerHTML='<button class="lc-al-open">'+(EN?'Align click to the track':'Выровнять клик под трек')+'</button>'
-        +'<div class="lc-al-info"></div>'
-        +'<div class="lc-al-pad" style="display:none">'
-        +'<div class="lc-al-hint">'+(EN?'Play the track and tap on every beat, starting on “one” (the first beat of a bar). 8 taps are enough.':'Включи трек и тапай на каждую долю, начиная с «раз» — первой доли такта. Хватит 8 тапов.')+'</div>'
-        +'<button class="lc-al-tap">'+(EN?'TAP':'ТАП')+'</button>'
-        +'<div class="lc-al-stat"></div>'
-        +'<div class="lc-al-row"><button class="lc-al-cancel">'+(EN?'Cancel':'Отмена')+'</button><button class="lc-al-save" disabled>'+(EN?'Save':'Сохранить')+'</button></div>'
-        +'</div>';
-      var alOpen=alBox.querySelector('.lc-al-open'),alPad=alBox.querySelector('.lc-al-pad'),alInfo=alBox.querySelector('.lc-al-info');
-      var alTap=alBox.querySelector('.lc-al-tap'),alStat=alBox.querySelector('.lc-al-stat'),alSave=alBox.querySelector('.lc-al-save');
-      var taps=[],fit=null;
-      function alRenderInfo(){
-        var cur=findR(_asid)||s;
-        if(cur&&cur.clickBpm){alInfo.innerHTML=(EN?'Click aligned: ':'Клик выровнен: ')+'<b>'+(Math.round(cur.clickBpm*10)/10)+' BPM</b> <button class="lc-al-reset">'+(EN?'reset':'сбросить')+'</button>'
-          +'<div class="lc-al-nudge"><span>'+(EN?'Fine-tune':'Подстроить')+'</span><button data-n="-0.01">'+(EN?'← earlier':'← раньше')+'</button><button data-n="0.01">'+(EN?'later →':'позже →')+'</button></div>';
-          alInfo.querySelectorAll('.lc-al-nudge button').forEach(function(nb){nb.addEventListener('click',function(e){e.stopPropagation();var c3=findR(_asid);if(!c3||!c3.clickBpm)return;
-            var bar=4*60/c3.clickBpm;c3.clickOffset=Math.round(((((parseFloat(c3.clickOffset)||0)+(+nb.dataset.n))%bar+bar)%bar)*1000)/1000;
-            clearTimeout(alInfo._sv);alInfo._sv=setTimeout(save,500);_alRestartClick();});});
-          alInfo.querySelector('.lc-al-reset').addEventListener('click',function(e){e.stopPropagation();var c2=findR(_asid);if(c2){delete c2.clickBpm;delete c2.clickOffset;save();}alRenderInfo();_alRestartClick();});
-        } else alInfo.textContent='';
-      }
-      function _alRestartClick(){if(cardState.getClickOn&&cardState.getClickOn()&&cardState.tPlaying&&cardState._startClickNow)cardState._startClickNow();}
-      function alFit(){
-        if(taps.length<4)return null;
-        var d=[];for(var i=1;i<taps.length;i++)d.push(taps[i]-taps[i-1]);
-        var sd=d.slice().sort(function(a,b){return a-b;}),T0=sd[Math.floor(sd.length/2)];
-        if(!(T0>0.2&&T0<2))return null;
-        var n=taps.map(function(p){return Math.round((p-taps[0])/T0);}); // пропущенный тап не ломает расчёт
-        var N=n.length,sx=0,sy=0,sxx=0,sxy=0;
-        for(var k=0;k<N;k++){sx+=n[k];sy+=taps[k];sxx+=n[k]*n[k];sxy+=n[k]*taps[k];}
-        var den=N*sxx-sx*sx;if(!den)return null;
-        var T=(N*sxy-sx*sy)/den,a=(sy-T*sx)/N,err=0;
-        for(var m=0;m<N;m++){var r=taps[m]-(a+T*n[m]);err+=r*r;}
-        err=Math.sqrt(err/N);
-        return {bpm:60/T,first:a,T:T,ok:err<0.07*T};
-      }
-      function alUpdate(){
-        fit=alFit();
-        var c=taps.length;
-        if(!fit){alStat.textContent=c?(c+(EN?' taps':' тапов')):(cardState.tPlaying?'':(EN?'Tap starts the track':'Первый тап включит трек'));alSave.disabled=true;return;}
-        alStat.textContent=c+(EN?' taps · ':' тапов · ')+(Math.round(fit.bpm*10)/10)+' BPM'+(fit.ok?'':(EN?' · uneven, keep tapping':' · неровно, тапай дальше'));
-        alSave.disabled=!(c>=8&&fit.ok);
-      }
-      alOpen.addEventListener('click',function(e){e.stopPropagation();taps=[];fit=null;alPad.style.display='block';alOpen.style.display='none';alUpdate();});
-      alBox.querySelector('.lc-al-cancel').addEventListener('click',function(e){e.stopPropagation();alPad.style.display='none';alOpen.style.display='';});
-      alTap.addEventListener('pointerdown',function(e){
-        e.preventDefault();e.stopPropagation();
-        if(!cardState.tPlaying){if(cardState.togglePlay)cardState.togglePlay();taps=[];alUpdate();return;}
-        // Момент тапа в шкале аудио: поправка на время доставки события
-        var t=cardState.ctxNow()-Math.max(0,(performance.now()-e.timeStamp)/1000);
-        var p=cardState.heardPosAt(t);if(p===null||p<0)return;
-        if(taps.length&&p-taps[taps.length-1]>2.5)taps=[]; // долгая пауза — начинаем заново
-        taps.push(p);if(taps.length>24)taps.shift();
-        alTap.classList.remove('hit');void alTap.offsetWidth;alTap.classList.add('hit');
-        alUpdate();
-      });
-      alSave.addEventListener('click',function(e){
-        e.stopPropagation();if(!fit||!fit.ok)return;
-        var snapped=cardState.snapTaps?cardState.snapTaps(taps):null;
-        if(snapped){var keep=taps;taps=snapped;var f2=alFit();taps=keep;if(f2&&f2.ok)fit=f2;}
-        var cur=findR(_asid);if(!cur)return;
-        cur.clickBpm=Math.round(fit.bpm*100)/100;
-        var bar=4*fit.T;cur.clickOffset=Math.round((((fit.first%bar)+bar)%bar)*1000)/1000;
-        cur.tempo=Math.round(fit.bpm);
-        save();try{rList();}catch(_){}
-        alPad.style.display='none';alOpen.style.display='';alRenderInfo();_alRestartClick();
-      });
-      alRenderInfo();
-      mixBody.appendChild(alBox);
-    }
 
     // Тональность и темп трека (только если у песни есть трек)
     if(cardState){
