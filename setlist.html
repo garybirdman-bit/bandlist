@@ -383,6 +383,9 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .snum{font-family:'Golos Text',sans-serif;font-size:13px;color:var(--mu);width:16px;text-align:center;flex-shrink:0;}
 .si{flex:1;min-width:0;cursor:pointer;}
 .st{font-family:'Golos Text',sans-serif;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;letter-spacing:-.2px;}
+.st.st-wd{display:flex;align-items:center;gap:7px;}
+.st.st-wd .st-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.st .sl-dot{flex-shrink:0;margin-left:0;}
 .ss{font-size:13px;color:#8a8a8a;margin-top:3px;font-family:'Golos Text',sans-serif;}
 .sk{font-family:'Golos Text',sans-serif;font-size:14px;font-weight:700;color:#888;flex-shrink:0;width:36px;text-align:center;}
 .sk-tempo{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:500;color:var(--tx2);margin-top:2px;}
@@ -4500,6 +4503,7 @@ function addToSetlist(songId){
 
 /* SETLIST LIST */
 function rList(){
+  if(!window._localTrackIdsReq){window._localTrackIdsReq=true;try{refreshLocalTrackIds();}catch(e){}}
   document.querySelectorAll(".row-menu-popup.open").forEach(function(p){p.classList.remove("open");});
   var q=(document.getElementById("srchRep")||{}).value||"";q=q.toLowerCase().trim();
   var el=document.getElementById("list");el.innerHTML="";
@@ -4580,6 +4584,14 @@ function rList(){
       if(sec.locked) noteSq.style.cssText+="opacity:0.2;pointer-events:none;cursor:default;";
       var si=document.createElement("div");si.className="si";
       var titleEl=document.createElement("div");titleEl.className="st";titleEl.textContent=s.title;
+      if(s.trackUrl||s.trackName||s.trackData){
+        // Точка трека: серая — трек ещё не скачан на это устройство, белая — скачан и сыграет сразу
+        titleEl.className="st st-wd";titleEl.textContent="";
+        var stT=document.createElement("span");stT.className="st-t";stT.textContent=s.title;
+        var stD=document.createElement("span");stD.className="lc-load-dot sl-dot"+(_isTrackLocal(s)?" ready":"");stD.dataset.slDot=s.id;
+        stD.title=_isTrackLocal(s)?(LANG==='en'?'Track is on this device':'Трек на устройстве'):(LANG==='en'?'Track not downloaded yet':'Трек ещё не скачан');
+        titleEl.appendChild(stT);titleEl.appendChild(stD);
+      }
       var subEl=document.createElement("div");subEl.className="ss";subEl.textContent=s.artist;
       si.appendChild(titleEl);si.appendChild(subEl);
       var sk=document.createElement("div");sk.className="sk";sk.innerHTML=esc(s.key)+'<div class="sk-tempo">'+s.tempo+'</div>';
@@ -7364,7 +7376,29 @@ function openTrackDB(cb){
     cbs2.forEach(function(c){c(null);});
   }
 }
+// Какие треки уже лежат на этом устройстве (IndexedDB) — для точки в сетлисте
+var _localTrackIds={},_localTrackIdsLoaded=false;
+function _isTrackLocal(s){return !!(s&&(s.trackData||_localTrackIds[String(s.id)]));}
+function _updateSetlistDots(){
+  document.querySelectorAll('[data-sl-dot]').forEach(function(d){
+    var s=findR(d.dataset.slDot);var ok=_isTrackLocal(s);
+    d.classList.toggle('ready',ok);
+    d.title=ok?(LANG==='en'?'Track is on this device':'Трек на устройстве'):(LANG==='en'?'Track not downloaded yet':'Трек ещё не скачан');
+  });
+}
+function refreshLocalTrackIds(){
+  openTrackDB(function(db){
+    if(!db)return;
+    try{
+      var st=db.transaction('tracks','readonly').objectStore('tracks');
+      var req=st.getAllKeys?st.getAllKeys():null;
+      if(!req)return;
+      req.onsuccess=function(){var m={};(req.result||[]).forEach(function(k){m[String(k)]=true;});_localTrackIds=m;_localTrackIdsLoaded=true;_updateSetlistDots();};
+    }catch(e){}
+  });
+}
 function saveTrackIDB(songId,data,name){
+  _localTrackIds[String(songId)]=true;setTimeout(_updateSetlistDots,0);
   openTrackDB(function(db){
     if(!db)return;
     var tx=db.transaction('tracks','readwrite');
@@ -7381,6 +7415,7 @@ function loadTrackIDB(songId,cb){
   });
 }
 function deleteTrackIDB(songId){
+  delete _localTrackIds[String(songId)];setTimeout(_updateSetlistDots,0);
   openTrackDB(function(db){
     if(!db)return;
     var tx=db.transaction('tracks','readwrite');
