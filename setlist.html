@@ -9653,7 +9653,9 @@ function _renderLiveCards(songs, containerId){
         var loadStarted=false;
         var loadCallbacks=[];
         var fxRate=1,fxRoute=false,fxNode=null; // темп сейчас; идёт ли звук через ворклет тональности
-        function fxWant(){return trackFxWanted()?{p:trackFxPitch(songObj),r:trackFxRate(songObj)}:{p:0,r:1};}
+        // Берём песню заново по id: синхронизация с группой заменяет объекты песен в D,
+        // и старая ссылка songObj перестала бы видеть новые тональность/темп
+        function fxWant(){var cur=findR(songObj.id)||songObj;return trackFxWanted()?{p:trackFxPitch(cur),r:trackFxRate(cur)}:{p:0,r:1};}
         function fxRatio(w){return Math.pow(2,w.p/12)/w.r;}
         function _dropFxNode(){if(fxNode){try{fxNode.port.postMessage({kill:1});fxNode.disconnect();}catch(e){}fxNode=null;}fxRoute=false;}
 
