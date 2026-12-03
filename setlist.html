@@ -8348,6 +8348,7 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-fx-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;}
 .lc-fx-hint{font-size:11px;color:#8a857f;font-family:'Golos Text',sans-serif;}
 .lc-fx-hint.err{color:#e8a05a;}
+.lc-fx-foot:has(.lc-fx-hint:empty){justify-content:flex-end;}
 .lc-fx-reset{background:none;border:1px solid #3a3a40;border-radius:8px;color:#c9c5bd;font-size:12px;padding:6px 12px;cursor:pointer;font-family:'Golos Text',sans-serif;visibility:hidden;}
 .lc-mix-val{font-size:13px;color:#b0aaa4;font-family:'Golos Text',sans-serif;width:40px;text-align:right;}
 .lc-beat{width:22px;height:22px;border-radius:9px;background:#26262e;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#555;transition:background .05s;}
@@ -10075,8 +10076,7 @@ function _renderLiveCards(songs, containerId){
             cardState.dbg=cardState.dbg||{};cardState.dbg.beatConf=r?Math.round(r.conf*100)/100:null;
             if(r&&!r.none){
               c.clickBpm=Math.round(r.bpm*100)/100;c.clickOffset=Math.round(r.offset*1000)/1000;
-              var t0=parseFloat(c.tempo)||0;
-              if(!t0||Math.abs(r.bpm-t0)/t0<0.1)c.tempo=Math.round(r.bpm); // уточняем темп песни, если он близок
+              if(!(parseFloat(c.tempo)>0))c.tempo=Math.round(r.bpm); // темп песни трогаем, только если он не был указан
             } else {delete c.clickBpm;delete c.clickOffset;}
             save();try{rList();}catch(_){}
             // Клик уже играет — сразу переводим его на найденную сетку
@@ -10257,7 +10257,7 @@ function _renderLiveCards(songs, containerId){
         +'<button class="lc-fx-btn" data-s="-5" aria-label="'+(LANG==='en'?'Slower':'Медленнее')+'">−</button>'
         +'<span class="lc-fx-val" data-fx-speed="'+_sid+'"></span>'
         +'<button class="lc-fx-btn" data-s="5" aria-label="'+(LANG==='en'?'Faster':'Быстрее')+'">+</button></div>'
-        +'<div class="lc-fx-foot"><span class="lc-fx-hint" data-fx-hint="'+_sid+'">'+(LANG==='en'?'Chords on screen move with the key':'Аккорды на экране сдвигаются вместе с тональностью')+'</span>'
+        +'<div class="lc-fx-foot"><span class="lc-fx-hint" data-fx-hint="'+_sid+'"></span>'
         +'<button class="lc-fx-reset" data-fx-reset="'+_sid+'">'+(LANG==='en'?'Reset':'Сбросить')+'</button></div>';
       fxBox.querySelectorAll('.lc-fx-btn').forEach(function(b){
         b.addEventListener('click',function(e){
