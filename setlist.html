@@ -5985,6 +5985,9 @@ var TRACK_PITCH_MIN=-6,TRACK_PITCH_MAX=6,TRACK_SPEED_MIN=50,TRACK_SPEED_MAX=150;
 function trackFxPitch(s){var p=parseInt(s&&s.trackPitch,10)||0;return Math.max(TRACK_PITCH_MIN,Math.min(TRACK_PITCH_MAX,p));}
 function trackFxRate(s){var v=parseInt(s&&s.trackSpeed,10)||100;return Math.max(TRACK_SPEED_MIN,Math.min(TRACK_SPEED_MAX,v))/100;}
 function trackFxKey(s){return trackFxPitch(s)+'|'+trackFxRate(s);}
+// Клик, выровненный под трек: точный BPM (с десятыми) и где в треке стоит первая доля такта
+function songClickBpm(s){var b=parseFloat(s&&s.clickBpm);return (b>20&&b<400)?b:(parseFloat(s&&s.tempo)||120);}
+function songClickPhase(s){var o=parseFloat(s&&s.clickOffset);if(!isFinite(o))return 0;var bar=4*60/songClickBpm(s);return ((o%bar)+bar)%bar;}
 // Трек обрабатываем только там, где он реально звучит: соло-режим, вне Live, мастер в Live
 function trackFxWanted(){return !(liveActive&&!perfSoloMode&&liveDeviceRole!=='master');}
 // Обработка в РЕАЛЬНОМ ВРЕМЕНИ: трек играет как обычно, а AudioWorklet (отдельный аудиопоток,
@@ -8236,6 +8239,22 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-mix-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#1c1c22;border:2px solid #8a8a92;cursor:pointer;}
 .lc-mix-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#1c1c22;border:2px solid #8a8a92;cursor:pointer;box-sizing:border-box;}
 .lc-mix-slider::-moz-range-track{height:2px;background:#4a4a52;border-radius:2px;}
+.lc-al{margin:-6px 0 18px;}
+.lc-al-open{width:100%;height:40px;border-radius:10px;border:1px dashed #3a3a40;background:none;color:#c9c5bd;font-size:13px;font-family:'Golos Text',sans-serif;cursor:pointer;}
+.lc-al-info{font-size:12px;color:#8a857f;font-family:'Golos Text',sans-serif;margin-top:8px;}
+.lc-al-info:empty{display:none;}
+.lc-al-info b{color:#2dd4bf;font-weight:600;}
+.lc-al-reset{background:none;border:none;color:#c9c5bd;text-decoration:underline;font-size:12px;cursor:pointer;padding:0 0 0 6px;font-family:'Golos Text',sans-serif;}
+.lc-al-pad{background:var(--s1);border-radius:14px;padding:14px;}
+.lc-al-hint{font-size:12px;line-height:1.45;color:#a8a39c;font-family:'Golos Text',sans-serif;margin-bottom:12px;}
+.lc-al-tap{width:100%;height:92px;border-radius:14px;border:none;background:#2a2a30;color:#f0ece4;font-size:20px;font-weight:700;letter-spacing:.2em;font-family:'Golos Text',sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+.lc-al-tap.hit{animation:lcAlHit .18s ease-out;}
+@keyframes lcAlHit{from{background:#2dd4bf;color:#111015}to{background:#2a2a30;color:#f0ece4}}
+.lc-al-stat{font-size:13px;color:#f0ece4;text-align:center;margin:10px 0;min-height:18px;font-family:'Golos Text',sans-serif;font-variant-numeric:tabular-nums;}
+.lc-al-row{display:flex;gap:10px;}
+.lc-al-row button{flex:1;height:40px;border-radius:10px;border:1px solid #3a3a40;background:none;color:#c9c5bd;font-size:13px;cursor:pointer;font-family:'Golos Text',sans-serif;}
+.lc-al-row .lc-al-save{background:#f0ece4;color:#111015;border-color:#f0ece4;font-weight:600;}
+.lc-al-row .lc-al-save:disabled{opacity:.35;}
 .lc-fx{border-top:1px solid #2a2a30;padding-top:18px;margin-top:-4px;}
 .lc-fx-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
 .lc-fx-lbl{flex:1;font-size:14px;font-family:'Golos Text',sans-serif;color:#f0ece4;}
@@ -9001,8 +9020,9 @@ function startSyncClick(){
   // Если ещё не измерили — берём 200мс как начальное значение.
   var networkCompensationMs=LiveSync.deliveryDelayMs||200;
   var elapsedNow=Math.max(0,(serverNowMs()-st.startTs-networkCompensationMs)/1000);
-  var cnt=Math.ceil(elapsedNow/bInt);
-  var nextBeatElapsed=cnt*bInt;
+  var ph=st.clickPhase||0; // первая доля такта (выравнивание клика)
+  var cnt=Math.ceil((elapsedNow-ph)/bInt-1e-6);
+  var nextBeatElapsed=ph+cnt*bInt;
   LiveSync.clickTimer=setInterval(function(){
     var st2=LiveSync.state;
     if(!st2||!st2.playing||liveDeviceRole!=='ctrl'){stopSyncClick();return;}
@@ -9013,7 +9033,7 @@ function startSyncClick(){
       var beatTime=ctxOffset+nextBeatElapsed;
       // Не планируем биты в прошлом
       if(beatTime>ctx2.currentTime-0.005){
-        syncBeep(ctx2,Math.max(ctx2.currentTime+0.001,beatTime),cnt%4===0);
+        syncBeep(ctx2,Math.max(ctx2.currentTime+0.001,beatTime),((cnt%4)+4)%4===0);
       }
       cnt++;nextBeatElapsed+=bInt;
     }
@@ -9053,7 +9073,7 @@ function setLiveSong(idx){
     var newKey=newCard.dataset.songId;
     var songId0=newKey?newKey.split('_')[0]:null;
     var songObj0=songId0?findR(songId0):null;
-    pushLiveSync({uniqueKey:newKey,songIdx:idx,playing:false,pausedElapsed:0,startTs:null,bpm:(songObj0&&songObj0.tempo)||120,rate:1});
+    pushLiveSync({uniqueKey:newKey,songIdx:idx,playing:false,pausedElapsed:0,startTs:null,bpm:songObj0?songClickBpm(songObj0):120,rate:1,clickPhase:songObj0?songClickPhase(songObj0):0});
     // Если это сольный сеанс Stage и экран сейчас открыт — обновляем текст/аккорды под новую песню
     if(perfSoloMode&&songObj0){
       var perfOv=document.getElementById('perfOverlay');
@@ -9658,6 +9678,8 @@ function _renderLiveCards(songs, containerId){
         // и старая ссылка songObj перестала бы видеть новые тональность/темп
         function fxWant(){var cur=findR(songObj.id)||songObj;return trackFxWanted()?{p:trackFxPitch(cur),r:trackFxRate(cur)}:{p:0,r:1};}
         function fxRatio(w){return Math.pow(2,w.p/12)/w.r;}
+        function songBpm(){return songClickBpm(findR(songObj.id)||songObj);}
+        function phaseW(){return songClickPhase(findR(songObj.id)||songObj)/fxRate;} // первая доля такта, сек. реального времени
         function _dropFxNode(){if(fxNode){try{fxNode.port.postMessage({kill:1});fxNode.disconnect();}catch(e){}fxNode=null;}fxRoute=false;}
 
         function getCtx(){
@@ -9801,7 +9823,7 @@ function _renderLiveCards(songs, containerId){
           var lpBtn2=document.getElementById('livePlayerPlayBtn');
           if(lpBtn2)lpBtn2.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="#111015"><polygon points="5,3 21,12 5,21"/></svg>';
           beatDots.forEach(function(d){d.className='lc-beat';});
-          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:tOffset/fxRate,startTs:null,bpm:(songObj.tempo||120)*fxRate,rate:fxRate});
+          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:tOffset/fxRate,startTs:null,bpm:songBpm()*fxRate,rate:fxRate,clickPhase:phaseW()});
         }
         liveCardStates[sid]={cardState:cardState,stop:stopAll,resetPosition:function(){
           tOffset=0;cardState.liveElapsed=0;
@@ -9815,16 +9837,19 @@ function _renderLiveCards(songs, containerId){
 
         // Метроном-клик во время воспроизведения — планируется ЗАРАНЕЕ (lookahead)
         // на том же ctx-таймере, что и сам трек.
+        // refStart — момент ctx, когда в треке звучит место refOffset (сек. реального времени).
+        // Доли идут сеткой от первой доли такта (выравнивание клика), «раз» — с акцентом.
         function startClickLoop(bInt, refStart, refOffset){
-          var bElapsed=refOffset/bInt;
-          var nextBeat=refStart+(Math.ceil(bElapsed)-bElapsed)*bInt;
-          var cnt=Math.ceil(bElapsed);
+          var ph=phaseW();
+          var cnt=Math.ceil((refOffset-ph)/bInt-1e-6);
+          var nextBeat=refStart+(ph+cnt*bInt-refOffset);
           cardState.clickTimer=setInterval(function(){
             var ctx2=getCtx();
             var n=ctx2.currentTime;
             while(nextBeat<n+0.1){
-              beep(ctx2, nextBeat, cnt%4===0, clickVolLocal);
-              var bn=(cnt%4)+1;
+              var c4=((cnt%4)+4)%4;
+              if(nextBeat>n-0.02) beep(ctx2, nextBeat, c4===0, clickVolLocal);
+              var bn=c4+1;
               (function(b,t){showBeat(b,Math.max(0,(t-n)*1000));})(bn,nextBeat);
               cnt++;nextBeat+=bInt;
             }
@@ -9853,19 +9878,22 @@ function _renderLiveCards(songs, containerId){
           var nowServerMs=serverNowMs(); // фиксируем серверное время в тот же момент, что и ctx.currentTime
           fxRate=w.r;
           var offW=offset/fxRate; // то же место, но в секундах реального времени при текущем темпе
-          var bpm=(songObj.tempo||120)*fxRate; // клик идёт в темпе замедленного/ускоренного трека
+          var bpm=songBpm()*fxRate; // клик идёт в темпе замедленного/ускоренного трека
           var bInt=60/bpm;
           var trackStart;
 
+          var countIn=false,ph0=phaseW();
           if(clickOn && offset===0){
             // На пульт-устройстве локальный клик не запускаем — будет синхроклик из Firebase
             if(liveDeviceRole!=='ctrl'||!currentGroupId){
+              // Отсчёт — такт перед первой долей трека (с учётом выравнивания клика)
+              trackStart=now+0.05+Math.max(0,4*bInt-ph0);
               for(var i=0;i<4;i++){
-                var bt=now+0.05+i*bInt;
+                var bt=trackStart+ph0-4*bInt+i*bInt;
                 beep(ctx, bt, i===0, clickVolLocal);
                 showBeat(i+1, (bt-now)*1000);
               }
-              trackStart=now+0.05+4*bInt;
+              countIn=true;
             } else {
               trackStart=now+0.05;
             }
@@ -9902,13 +9930,16 @@ function _renderLiveCards(songs, containerId){
           };
           rafId=requestAnimationFrame(updateUI);
 
-          if(clickOn && liveDeviceRole!=='ctrl') startClickLoop(bInt, trackStart, offW);
+          if(clickOn && liveDeviceRole!=='ctrl'){
+            if(countIn) startClickLoop(bInt, trackStart+ph0, ph0); // после отсчёта — сразу с «раз»
+            else startClickLoop(bInt, trackStart, offW);
+          }
 
           // Live Sync: переводим момент начала трека (с учётом отсчёта-каунтина и
           // текущего offset) из локального ctx-времени в серверное — startTs — это
           // серверный момент, соответствующий позиции offset=0 в треке.
           var startTsServer=nowServerMs+(trackStart-now)*1000-offW*1000;
-          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:true,startTs:startTsServer,pausedElapsed:offW,bpm:bpm,rate:fxRate});
+          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:true,startTs:startTsServer,pausedElapsed:offW,bpm:bpm,rate:fxRate,clickPhase:phaseW()});
         }
 
         var svgLoading='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="var(--tx2)" stroke-width="1.5" stroke-dasharray="20 18" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="0.8s" repeatCount="indefinite"/></circle></svg>';
@@ -9933,6 +9964,13 @@ function _renderLiveCards(songs, containerId){
           doSeek(null,null,pct);
           return true;
         };
+        // Где в треке (сек. оригинала) мы СЛЫШИМ звук в момент ctx-времени t — для выравнивания клика по тапам
+        cardState.heardPosAt=function(t){
+          if(!cardState.tPlaying)return null;
+          var ctx=getCtx(),lat=(ctx.outputLatency||ctx.baseLatency||0);
+          return (t-lat-tStartCtx)*fxRate;
+        };
+        cardState.ctxNow=function(){return getCtx().currentTime;};
         // Тональность/темп изменили во время игры — меняем на лету, без остановки
         cardState.applyFx=function(){
           if(!cardState.tPlaying||!srcNode)return; // не играет — новые значения возьмутся при старте
@@ -9954,8 +9992,8 @@ function _renderLiveCards(songs, containerId){
             srcNode.playbackRate.setValueAtTime(w.r,now);
             tStartCtx=now-posOrig/w.r;
             fxRate=w.r;
-            if(cardState.clickTimer){clearInterval(cardState.clickTimer);cardState.clickTimer=null;startClickLoop(60/((songObj.tempo||120)*fxRate),tStartCtx,now-tStartCtx);}
-            pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:true,startTs:serverNowMs()-(now-tStartCtx)*1000,pausedElapsed:now-tStartCtx,bpm:(songObj.tempo||120)*fxRate,rate:fxRate});
+            if(cardState.clickTimer){clearInterval(cardState.clickTimer);cardState.clickTimer=null;startClickLoop(60/(songBpm()*fxRate),now,now-tStartCtx);}
+            pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:true,startTs:serverNowMs()-(now-tStartCtx)*1000,pausedElapsed:now-tStartCtx,bpm:songBpm()*fxRate,rate:fxRate,clickPhase:phaseW()});
           }
           fxNode.port.postMessage({ratio:fxRatio(w)});
         };
@@ -9971,14 +10009,16 @@ function _renderLiveCards(songs, containerId){
             var vv=Math.floor(newOffset);
             timeEl.textContent=Math.floor(vv/60)+':'+(vv%60<10?'0':'')+vv%60;
             if(wasPlaying) startEverything(newOffset);
-            else{var wr=fxWant().r;pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:newOffset/wr,startTs:null,bpm:(songObj.tempo||120)*wr,rate:wr});cardState.liveElapsed=newOffset;}
+            else{var wr=fxWant().r;pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:newOffset/wr,startTs:null,bpm:songBpm()*wr,rate:wr,clickPhase:songClickPhase(findR(songObj.id)||songObj)/wr});cardState.liveElapsed=newOffset;}
           });
         }
         cardState._startClickNow=function(){
           if(cardState.tPlaying){
-            var bpm=(songObj.tempo||120)*fxRate;
-            var curOffset=Math.max(0,getCtx().currentTime-tStartCtx);
-            startClickLoop(60/bpm, tStartCtx, curOffset);
+            var bpm=songBpm()*fxRate;
+            var nowC=getCtx().currentTime;
+            var curOffset=Math.max(0,nowC-tStartCtx);
+            if(cardState.clickTimer){clearInterval(cardState.clickTimer);cardState.clickTimer=null;}
+            startClickLoop(60/bpm, nowC, curOffset);
           }
         };
         progBar.addEventListener('click',function(e){
@@ -10092,6 +10132,75 @@ function _renderLiveCards(songs, containerId){
       if(cardState&&cardState.clickMasterGain) cardState.clickMasterGain.gain.value=clickVolLocal;
     });
     mixBody.appendChild(cRow);
+
+    // Выровнять клик под трек: тапаешь на каждую долю — приложение находит точный BPM и «раз»
+    if(cardState){
+      var alBox=document.createElement('div');alBox.className='lc-al';
+      var _asid=s.id,EN=LANG==='en';
+      alBox.innerHTML='<button class="lc-al-open">'+(EN?'Align click to the track':'Выровнять клик под трек')+'</button>'
+        +'<div class="lc-al-info"></div>'
+        +'<div class="lc-al-pad" style="display:none">'
+        +'<div class="lc-al-hint">'+(EN?'Play the track and tap on every beat, starting on “one” (the first beat of a bar). 8 taps are enough.':'Включи трек и тапай на каждую долю, начиная с «раз» — первой доли такта. Хватит 8 тапов.')+'</div>'
+        +'<button class="lc-al-tap">'+(EN?'TAP':'ТАП')+'</button>'
+        +'<div class="lc-al-stat"></div>'
+        +'<div class="lc-al-row"><button class="lc-al-cancel">'+(EN?'Cancel':'Отмена')+'</button><button class="lc-al-save" disabled>'+(EN?'Save':'Сохранить')+'</button></div>'
+        +'</div>';
+      var alOpen=alBox.querySelector('.lc-al-open'),alPad=alBox.querySelector('.lc-al-pad'),alInfo=alBox.querySelector('.lc-al-info');
+      var alTap=alBox.querySelector('.lc-al-tap'),alStat=alBox.querySelector('.lc-al-stat'),alSave=alBox.querySelector('.lc-al-save');
+      var taps=[],fit=null;
+      function alRenderInfo(){
+        var cur=findR(_asid)||s;
+        if(cur&&cur.clickBpm){alInfo.innerHTML=(EN?'Click aligned: ':'Клик выровнен: ')+'<b>'+(Math.round(cur.clickBpm*10)/10)+' BPM</b> <button class="lc-al-reset">'+(EN?'reset':'сбросить')+'</button>';
+          alInfo.querySelector('.lc-al-reset').addEventListener('click',function(e){e.stopPropagation();var c2=findR(_asid);if(c2){delete c2.clickBpm;delete c2.clickOffset;save();}alRenderInfo();_alRestartClick();});
+        } else alInfo.textContent='';
+      }
+      function _alRestartClick(){if(cardState.getClickOn&&cardState.getClickOn()&&cardState.tPlaying&&cardState._startClickNow)cardState._startClickNow();}
+      function alFit(){
+        if(taps.length<4)return null;
+        var d=[];for(var i=1;i<taps.length;i++)d.push(taps[i]-taps[i-1]);
+        var sd=d.slice().sort(function(a,b){return a-b;}),T0=sd[Math.floor(sd.length/2)];
+        if(!(T0>0.2&&T0<2))return null;
+        var n=taps.map(function(p){return Math.round((p-taps[0])/T0);}); // пропущенный тап не ломает расчёт
+        var N=n.length,sx=0,sy=0,sxx=0,sxy=0;
+        for(var k=0;k<N;k++){sx+=n[k];sy+=taps[k];sxx+=n[k]*n[k];sxy+=n[k]*taps[k];}
+        var den=N*sxx-sx*sx;if(!den)return null;
+        var T=(N*sxy-sx*sy)/den,a=(sy-T*sx)/N,err=0;
+        for(var m=0;m<N;m++){var r=taps[m]-(a+T*n[m]);err+=r*r;}
+        err=Math.sqrt(err/N);
+        return {bpm:60/T,first:a,T:T,ok:err<0.07*T};
+      }
+      function alUpdate(){
+        fit=alFit();
+        var c=taps.length;
+        if(!fit){alStat.textContent=c?(c+(EN?' taps':' тапов')):(cardState.tPlaying?'':(EN?'Tap starts the track':'Первый тап включит трек'));alSave.disabled=true;return;}
+        alStat.textContent=c+(EN?' taps · ':' тапов · ')+(Math.round(fit.bpm*10)/10)+' BPM'+(fit.ok?'':(EN?' · uneven, keep tapping':' · неровно, тапай дальше'));
+        alSave.disabled=!(c>=8&&fit.ok);
+      }
+      alOpen.addEventListener('click',function(e){e.stopPropagation();taps=[];fit=null;alPad.style.display='block';alOpen.style.display='none';alUpdate();});
+      alBox.querySelector('.lc-al-cancel').addEventListener('click',function(e){e.stopPropagation();alPad.style.display='none';alOpen.style.display='';});
+      alTap.addEventListener('pointerdown',function(e){
+        e.preventDefault();e.stopPropagation();
+        if(!cardState.tPlaying){if(cardState.togglePlay)cardState.togglePlay();taps=[];alUpdate();return;}
+        // Момент тапа в шкале аудио: поправка на время доставки события
+        var t=cardState.ctxNow()-Math.max(0,(performance.now()-e.timeStamp)/1000);
+        var p=cardState.heardPosAt(t);if(p===null||p<0)return;
+        if(taps.length&&p-taps[taps.length-1]>2.5)taps=[]; // долгая пауза — начинаем заново
+        taps.push(p);if(taps.length>24)taps.shift();
+        alTap.classList.remove('hit');void alTap.offsetWidth;alTap.classList.add('hit');
+        alUpdate();
+      });
+      alSave.addEventListener('click',function(e){
+        e.stopPropagation();if(!fit||!fit.ok)return;
+        var cur=findR(_asid);if(!cur)return;
+        cur.clickBpm=Math.round(fit.bpm*100)/100;
+        var bar=4*fit.T;cur.clickOffset=Math.round((((fit.first%bar)+bar)%bar)*1000)/1000;
+        cur.tempo=Math.round(fit.bpm);
+        save();try{rList();}catch(_){}
+        alPad.style.display='none';alOpen.style.display='';alRenderInfo();_alRestartClick();
+      });
+      alRenderInfo();
+      mixBody.appendChild(alBox);
+    }
 
     // Тональность и темп трека (только если у песни есть трек)
     if(cardState){
