@@ -5965,6 +5965,107 @@ function submitSong(){
   setTimeout(function(){openEditSheet(nid);},60);
 }
 
+/* TRACK KEY & TEMPO — тональность и темп трека без изменения второго параметра.
+   Обработка офлайн (SoundTouch): буфер пересчитывается один раз при загрузке,
+   дальше играет обычный движок карточки. Позиции/таймкоды везде остаются
+   в секундах ОРИГИНАЛЬНОГО трека — разметка песни не ломается. */
+var TRACK_PITCH_MIN=-6,TRACK_PITCH_MAX=6,TRACK_SPEED_MIN=50,TRACK_SPEED_MAX=150;
+function trackFxPitch(s){var p=parseInt(s&&s.trackPitch,10)||0;return Math.max(TRACK_PITCH_MIN,Math.min(TRACK_PITCH_MAX,p));}
+function trackFxRate(s){var v=parseInt(s&&s.trackSpeed,10)||100;return Math.max(TRACK_SPEED_MIN,Math.min(TRACK_SPEED_MAX,v))/100;}
+function trackFxKey(s){return trackFxPitch(s)+'|'+trackFxRate(s);}
+// Трек обрабатываем только там, где он реально звучит: соло-режим, вне Live, мастер в Live
+function trackFxWanted(){return !(liveActive&&!perfSoloMode&&liveDeviceRole!=='master');}
+var _soundTouchP=null;
+function _loadSoundTouch(){
+  if(!_soundTouchP){
+    _soundTouchP=import('https://cdn.jsdelivr.net/npm/soundtouchjs@0.1.30/dist/soundtouch.js');
+    _soundTouchP.catch(function(){_soundTouchP=null;});
+  }
+  return _soundTouchP;
+}
+function processTrackFx(ctx,buf,semis,rate){
+  if(!semis&&rate===1) return Promise.resolve(buf);
+  return _loadSoundTouch().then(function(ST){
+    return new Promise(function(resolve,reject){
+      try{
+        var st=new ST.SoundTouch();st.pitchSemitones=semis;st.tempo=rate;
+        var L=buf.getChannelData(0),R=buf.numberOfChannels>1?buf.getChannelData(1):L;
+        var n=L.length,total=n+Math.round(buf.sampleRate*0.6); // хвост тишины — чтобы выдавить остаток из фильтра
+        var src={extract:function(target,num,pos){
+          var c=0,k=0;
+          for(var i=0;i<num&&pos+i<total;i++){var j=pos+i;if(j<n){target[k++]=L[j];target[k++]=R[j];}else{target[k++]=0;target[k++]=0;}c++;}
+          return c;
+        }};
+        var f=new ST.SimpleFilter(src,st);
+        var outLen=Math.max(1,Math.round(n/rate));
+        var out=ctx.createBuffer(2,outLen,buf.sampleRate);
+        var oL=out.getChannelData(0),oR=out.getChannelData(1);
+        var CH=8192,tmp=new Float32Array(CH*2),w=0,done=false;
+        (function step(){
+          try{
+            var t0=Date.now();
+            while(!done&&Date.now()-t0<16){
+              var got=f.extract(tmp,CH);
+              if(got<=0){done=true;break;}
+              for(var i=0;i<got&&w<outLen;i++,w++){oL[w]=tmp[2*i];oR[w]=tmp[2*i+1];}
+              if(w>=outLen)done=true;
+            }
+            if(done)resolve(out);else setTimeout(step,0); // отдаём поток интерфейсу между порциями
+          }catch(e){reject(e);}
+        })();
+      }catch(e){reject(e);}
+    });
+  });
+}
+function trackFxKeyLabel(s){
+  var p=trackFxPitch(s);
+  var base=(s&&s.key)?String(s.key):'';
+  var sign=p>0?'+'+p:(p<0?'−'+Math.abs(p):'0');
+  if(!p) return base||'0';
+  return (base?transposeChord(base,p)+' ':'')+'('+sign+')';
+}
+// Аккорды на экране — перерисовать с новым транспонированием, не сбрасывая прокрутку
+function _refreshChordsFor(s){
+  document.querySelectorAll('.lft-chords-view').forEach(function(c){
+    if(c.dataset.sid&&String(c.dataset.sid)!==String(s.id))return;
+    c.innerHTML=renderChordPro(s.lyrics||'',s.chordProTranspose||0);
+    c.querySelectorAll('.cpro-word,.cpro-chord,.cpro-chord-only').forEach(function(el){el.style.fontSize=lftFontSz+'px';});
+  });
+  try{if(typeof perfSongId!=='undefined'&&String(perfSongId)===String(s.id)){var ov=document.getElementById('perfOverlay');if(ov&&ov.classList.contains('open'))perfRenderSongBody(s);}}catch(e){}
+}
+var _trackFxTimers={};
+function changeTrackFx(sid,dPitch,dSpeed,reset){
+  var s=findR(sid);if(!s)return;
+  var oldP=trackFxPitch(s),oldV=Math.round(trackFxRate(s)*100);
+  var newP=reset?0:Math.max(TRACK_PITCH_MIN,Math.min(TRACK_PITCH_MAX,oldP+(dPitch||0)));
+  var newV=reset?100:Math.max(TRACK_SPEED_MIN,Math.min(TRACK_SPEED_MAX,oldV+(dSpeed||0)));
+  if(newP===oldP&&newV===oldV)return;
+  var dp=newP-oldP;
+  s.trackPitch=newP||undefined;s.trackSpeed=(newV===100)?undefined:newV;
+  if(dp){
+    // Аккорды на экране сдвигаются вместе с треком
+    s.chordProTranspose=(s.chordProTranspose||0)+dp;
+    if(Math.abs(s.chordProTranspose)>11)s.chordProTranspose=s.chordProTranspose%12;
+    _refreshChordsFor(s);
+  }
+  save();
+  _updateTrackFxUI(sid);
+  clearTimeout(_trackFxTimers[sid]);
+  _trackFxTimers[sid]=setTimeout(function(){
+    Object.keys(liveCardStates).forEach(function(k){
+      var cs=liveCardStates[k];
+      if(cs&&cs.cardState&&String(cs.cardState.songId)===String(sid)&&cs.cardState.reloadFx)cs.cardState.reloadFx();
+    });
+  },450);
+}
+function _updateTrackFxUI(sid){
+  var s=findR(sid);if(!s)return;
+  var p=trackFxPitch(s),v=Math.round(trackFxRate(s)*100);
+  document.querySelectorAll('[data-fx-key="'+sid+'"]').forEach(function(el){el.textContent=trackFxKeyLabel(s);el.classList.toggle('chg',!!p);});
+  document.querySelectorAll('[data-fx-speed="'+sid+'"]').forEach(function(el){el.textContent=v+'%';el.classList.toggle('chg',v!==100);});
+  document.querySelectorAll('[data-fx-reset="'+sid+'"]').forEach(function(el){el.style.visibility=(p||v!==100)?'visible':'hidden';});
+}
+
 /* PLAYER */
 function rLandscapePlayer(s){
   var lph=document.getElementById('lpInline');
@@ -8104,6 +8205,17 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-mix-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#1c1c22;border:2px solid #8a8a92;cursor:pointer;}
 .lc-mix-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#1c1c22;border:2px solid #8a8a92;cursor:pointer;box-sizing:border-box;}
 .lc-mix-slider::-moz-range-track{height:2px;background:#4a4a52;border-radius:2px;}
+.lc-fx{border-top:1px solid #2a2a30;padding-top:18px;margin-top:-4px;}
+.lc-fx-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.lc-fx-lbl{flex:1;font-size:14px;font-family:'Golos Text',sans-serif;color:#f0ece4;}
+.lc-fx-btn{width:38px;height:38px;border-radius:10px;border:none;background:var(--s2);color:#f0ece4;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
+.lc-fx-btn:active{background:var(--s3);}
+.lc-fx-val{min-width:92px;text-align:center;font-size:15px;font-weight:600;font-family:'Golos Text',sans-serif;color:#f0ece4;font-variant-numeric:tabular-nums;}
+.lc-fx-val.chg{color:#2dd4bf;}
+.lc-fx-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;}
+.lc-fx-hint{font-size:11px;color:#8a857f;font-family:'Golos Text',sans-serif;}
+.lc-fx-hint.err{color:#e8a05a;}
+.lc-fx-reset{background:none;border:1px solid #3a3a40;border-radius:8px;color:#c9c5bd;font-size:12px;padding:6px 12px;cursor:pointer;font-family:'Golos Text',sans-serif;visibility:hidden;}
 .lc-mix-val{font-size:13px;color:#b0aaa4;font-family:'Golos Text',sans-serif;width:40px;text-align:right;}
 .lc-beat{width:22px;height:22px;border-radius:9px;background:#26262e;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#555;transition:background .05s;}
 .lc-beat.active1{background:#c0392b;color:#fff;}
@@ -8793,6 +8905,7 @@ function syncVisualLoop(){
     var card=null;
     cards.forEach(function(c){if(c.dataset.songId===st.uniqueKey)card=c;});
     var elapsed=st.playing?Math.max(0,(serverNowMs()-st.startTs)/1000):(st.pausedElapsed||0);
+    elapsed*=(st.rate||1); // мастер мог замедлить/ускорить трек — позиция в секундах оригинала
     var cs=liveCardStates[st.uniqueKey];
     if(cs&&cs.cardState){
       cs.cardState.liveElapsed=elapsed;
@@ -8909,7 +9022,7 @@ function setLiveSong(idx){
     var newKey=newCard.dataset.songId;
     var songId0=newKey?newKey.split('_')[0]:null;
     var songObj0=songId0?findR(songId0):null;
-    pushLiveSync({uniqueKey:newKey,songIdx:idx,playing:false,pausedElapsed:0,startTs:null,bpm:(songObj0&&songObj0.tempo)||120});
+    pushLiveSync({uniqueKey:newKey,songIdx:idx,playing:false,pausedElapsed:0,startTs:null,bpm:(songObj0&&songObj0.tempo)||120,rate:1});
     // Если это сольный сеанс Stage и экран сейчас открыт — обновляем текст/аккорды под новую песню
     if(perfSoloMode&&songObj0){
       var perfOv=document.getElementById('perfOverlay');
@@ -9498,7 +9611,7 @@ function _renderLiveCards(songs, containerId){
       var pd=document.createElement('div');pd.className='lc-prog-dot';
       pf.appendChild(pd);pg.appendChild(pf);
       var tm=document.createElement('div');tm.className='lc-time';tm.textContent='0:00';
-      var cardState={tPlaying:false,actx:null,trackGain:null,gainNode:null,clickTimer:null};
+      var cardState={tPlaying:false,actx:null,trackGain:null,gainNode:null,clickTimer:null,songId:s.id};
       (function(sid,playBtn,progBar,fill,timeEl,songObj){
         var trackBuf=null;
         var srcNode=null;
@@ -9508,6 +9621,7 @@ function _renderLiveCards(songs, containerId){
         var rafId=null;
         var loadStarted=false;
         var loadCallbacks=[];
+        var fxRate=1,fxKey='0|1',origDur=0; // темп/тональность, применённые к текущему trackBuf
 
         function getCtx(){
           if(!cardState.actx||cardState.actx.state==='closed') cardState.actx=new(window.AudioContext||window.webkitAudioContext)();
@@ -9550,8 +9664,22 @@ function _renderLiveCards(songs, containerId){
                 cardState.dbg.loadPct=null;
                 return getCtx().decodeAudioData(ab);
               }).then(function(buf){
+                origDur=buf.duration;
+                var want=trackFxWanted()?trackFxKey(songObj):'0|1';
+                if(want==='0|1'){fxRate=1;fxKey='0|1';return buf;}
+                var p=trackFxPitch(songObj),r=trackFxRate(songObj);
+                cardState.dbg.fx='processing';
+                return processTrackFx(getCtx(),buf,p,r).then(function(b2){
+                  fxRate=r;fxKey=want;cardState.dbg.fx='ok';return b2;
+                }).catch(function(e){
+                  // Не удалось (нет сети для библиотеки и т.п.) — играем оригинал, ничего не ломаем
+                  fxRate=1;fxKey='0|1';cardState.dbg.fx='err:'+String(e&&e.message||e);
+                  document.querySelectorAll('[data-fx-hint="'+songObj.id+'"]').forEach(function(h){h.textContent=LANG==='en'?'Could not change the track (no internet?) — playing the original':'Не получилось изменить трек (нет интернета?) — играет оригинал';h.classList.add('err');});
+                  return buf;
+                });
+              }).then(function(buf){
                 trackBuf=buf;
-                cardState.trackDuration=buf.duration;
+                cardState.trackDuration=origDur||buf.duration;
                 cardState.dbg.created=true;
                 // Если скачали из Storage — кэшируем в IDB
                 if(!s.trackData&&s.trackUrl&&trackSrc===s.trackUrl){
@@ -9588,9 +9716,9 @@ function _renderLiveCards(songs, containerId){
 
         function updateUI(){
           if(!cardState.tPlaying)return;
-          var el=getCtx().currentTime-tStartCtx;
+          var el=(getCtx().currentTime-tStartCtx)*fxRate; // позиция в секундах оригинального трека
           cardState.liveElapsed=el;
-          var dur=cardState.trackDuration||(trackBuf&&trackBuf.duration);
+          var dur=cardState.trackDuration||(trackBuf&&trackBuf.duration*fxRate);
           if(dur) fill.style.width=Math.min(100,(el/dur*100))+'%';
           var v=Math.floor(Math.max(0,el));
           timeEl.textContent=Math.floor(v/60)+':'+(v%60<10?'0':'')+v%60;
@@ -9631,14 +9759,14 @@ function _renderLiveCards(songs, containerId){
           var lpBtn2=document.getElementById('livePlayerPlayBtn');
           if(lpBtn2)lpBtn2.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="#111015"><polygon points="5,3 21,12 5,21"/></svg>';
           beatDots.forEach(function(d){d.className='lc-beat';});
-          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:tOffset,startTs:null,bpm:songObj.tempo||120});
+          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:tOffset,startTs:null,bpm:(songObj.tempo||120)*fxRate,rate:fxRate});
         }
         liveCardStates[sid]={cardState:cardState,stop:stopAll,resetPosition:function(){
           tOffset=0;cardState.liveElapsed=0;
           if(fill)fill.style.width='0%';
           if(timeEl)timeEl.textContent='0:00';
         },resetBuf:function(){
-          trackBuf=null;loadStarted=false;tOffset=0;
+          trackBuf=null;loadStarted=false;tOffset=0;fxRate=1;fxKey='0|1';
           var dotEl=document.getElementById('lcLoadDot_'+sid);
           if(dotEl){dotEl.classList.remove('ready');dotEl.title=(LANG==='en'?'Decoding track':'Трек декодируется');}
         }};
@@ -9663,6 +9791,17 @@ function _renderLiveCards(songs, containerId){
 
         function startEverything(offset){
           if(!trackBuf){loadTrack(function(){startEverything(offset);});return;}
+          // Тональность/темп поменяли (здесь или на другом устройстве) — пересчитываем трек,
+          // продолжая с той же точки оригинальной песни
+          var wantKey=trackFxWanted()?trackFxKey(songObj):'0|1';
+          if(wantKey!==fxKey&&!(fxKey==='0|1'&&cardState.dbg&&String(cardState.dbg.fx||'').indexOf('err')===0&&wantKey===cardState._lastFailKey)){
+            var posOrig=offset*fxRate;
+            cardState._lastFailKey=wantKey;
+            trackBuf=null;loadStarted=false;
+            playBtn.innerHTML=svgLoading;
+            loadTrack(function(){startEverything(posOrig/fxRate);});
+            return;
+          }
           var ctx=getCtx();
           if(ctx.state==='suspended'){
             ctx.resume().then(function(){startEverything(offset);});
@@ -9670,7 +9809,7 @@ function _renderLiveCards(songs, containerId){
           }
           var now=ctx.currentTime;
           var nowServerMs=serverNowMs(); // фиксируем серверное время в тот же момент, что и ctx.currentTime
-          var bpm=songObj.tempo||120;
+          var bpm=(songObj.tempo||120)*fxRate; // клик идёт в темпе замедленного/ускоренного трека
           var bInt=60/bpm;
           var trackStart;
 
@@ -9713,7 +9852,7 @@ function _renderLiveCards(songs, containerId){
           // текущего offset) из локального ctx-времени в серверное — startTs — это
           // серверный момент, соответствующий позиции offset=0 в треке.
           var startTsServer=nowServerMs+(trackStart-now)*1000-offset*1000;
-          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:true,startTs:startTsServer,pausedElapsed:offset,bpm:bpm});
+          pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:true,startTs:startTsServer,pausedElapsed:offset,bpm:bpm,rate:fxRate});
         }
 
         var svgLoading='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="var(--tx2)" stroke-width="1.5" stroke-dasharray="20 18" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="0.8s" repeatCount="indefinite"/></circle></svg>';
@@ -9738,6 +9877,25 @@ function _renderLiveCards(songs, containerId){
           doSeek(null,null,pct);
           return true;
         };
+        // Тональность/темп изменили — пересобираем трек; если играет — продолжаем с того же места
+        cardState.reloadFx=function(){
+          var want=trackFxWanted()?trackFxKey(songObj):'0|1';
+          if(want===fxKey&&trackBuf)return;
+          cardState._lastFailKey=null;
+          if(cardState.tPlaying){
+            var posOrig=Math.max(0,getCtx().currentTime-tStartCtx)*fxRate;
+            stopAll();
+            trackBuf=null;loadStarted=false;
+            playBtn.innerHTML=svgLoading;
+            var lpB=document.getElementById('livePlayerPlayBtn');
+            if(lpB)lpB.innerHTML='<svg width="22" height="22" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#111015" stroke-width="1.6" stroke-dasharray="20 18" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="0.8s" repeatCount="indefinite"/></circle></svg>';
+            loadTrack(function(){startEverything(posOrig/fxRate);});
+          } else if(trackBuf||loadStarted){
+            var pausedOrig=tOffset*fxRate;
+            trackBuf=null;loadStarted=false;
+            loadTrack(function(){tOffset=pausedOrig/fxRate;});
+          }
+        };
         function doSeek(clientXOrNull,rectOrNull,pctDirect){
           var pct=(pctDirect!==undefined)?Math.max(0,Math.min(1,pctDirect)):Math.max(0,Math.min(1,(clientXOrNull-rectOrNull.left)/rectOrNull.width));
           loadTrack(function(){
@@ -9747,15 +9905,16 @@ function _renderLiveCards(songs, containerId){
             if(wasPlaying) stopAll();
             tOffset=newOffset;
             fill.style.width=(newOffset/dur*100)+'%';
-            var vv=Math.floor(newOffset);
+            var vv=Math.floor(newOffset*fxRate);
             timeEl.textContent=Math.floor(vv/60)+':'+(vv%60<10?'0':'')+vv%60;
             if(wasPlaying) startEverything(newOffset);
-            else pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:newOffset,startTs:null,bpm:songObj.tempo||120});
+            else pushLiveSync({uniqueKey:sid,songIdx:liveActiveSongIdx,playing:false,pausedElapsed:newOffset,startTs:null,bpm:(songObj.tempo||120)*fxRate,rate:fxRate});
+            if(!wasPlaying) cardState.liveElapsed=newOffset*fxRate;
           });
         }
         cardState._startClickNow=function(){
           if(cardState.tPlaying){
-            var bpm=songObj.tempo||120;
+            var bpm=(songObj.tempo||120)*fxRate;
             var curOffset=Math.max(0,getCtx().currentTime-tStartCtx);
             startClickLoop(60/bpm, tStartCtx, curOffset);
           }
@@ -9871,6 +10030,32 @@ function _renderLiveCards(songs, containerId){
       if(cardState&&cardState.clickMasterGain) cardState.clickMasterGain.gain.value=clickVolLocal;
     });
     mixBody.appendChild(cRow);
+
+    // Тональность и темп трека (только если у песни есть трек)
+    if(cardState){
+      var fxBox=document.createElement('div');fxBox.className='lc-fx';
+      var _sid=s.id;
+      fxBox.innerHTML='<div class="lc-fx-row"><span class="lc-fx-lbl">'+(LANG==='en'?'Key':'Тональность')+'</span>'
+        +'<button class="lc-fx-btn" data-d="-1" aria-label="'+(LANG==='en'?'Down a semitone':'Ниже на полтона')+'">−</button>'
+        +'<span class="lc-fx-val" data-fx-key="'+_sid+'"></span>'
+        +'<button class="lc-fx-btn" data-d="1" aria-label="'+(LANG==='en'?'Up a semitone':'Выше на полтона')+'">+</button></div>'
+        +'<div class="lc-fx-row"><span class="lc-fx-lbl">'+(LANG==='en'?'Speed':'Темп')+'</span>'
+        +'<button class="lc-fx-btn" data-s="-5" aria-label="'+(LANG==='en'?'Slower':'Медленнее')+'">−</button>'
+        +'<span class="lc-fx-val" data-fx-speed="'+_sid+'"></span>'
+        +'<button class="lc-fx-btn" data-s="5" aria-label="'+(LANG==='en'?'Faster':'Быстрее')+'">+</button></div>'
+        +'<div class="lc-fx-foot"><span class="lc-fx-hint" data-fx-hint="'+_sid+'">'+(LANG==='en'?'Chords on screen move with the key':'Аккорды на экране сдвигаются вместе с тональностью')+'</span>'
+        +'<button class="lc-fx-reset" data-fx-reset="'+_sid+'">'+(LANG==='en'?'Reset':'Сбросить')+'</button></div>';
+      fxBox.querySelectorAll('.lc-fx-btn').forEach(function(b){
+        b.addEventListener('click',function(e){
+          e.stopPropagation();
+          if(b.dataset.d) changeTrackFx(_sid,+b.dataset.d,0);
+          else changeTrackFx(_sid,0,+b.dataset.s);
+        });
+      });
+      fxBox.querySelector('.lc-fx-reset').addEventListener('click',function(e){e.stopPropagation();changeTrackFx(_sid,0,0,true);});
+      mixBody.appendChild(fxBox);
+      setTimeout(function(){_updateTrackFxUI(_sid);},0);
+    }
 
     mixHdr.addEventListener('click',function(){
       mixOpen=!mixOpen;
@@ -10004,6 +10189,7 @@ function openLiveFullTab(s,tabId,uniqueKey){
       content.style.lineHeight='1.6';
       var cproContainer=document.createElement('div');
       cproContainer.className='lft-chords-view'+(s.hideChords?' chords-hidden':'');
+      cproContainer.dataset.sid=s.id;
       cproContainer.innerHTML=renderChordPro(lyricsText,s.chordProTranspose||0);
       // Применяем текущий размер шрифта
       function applyCproFont(){
@@ -10253,6 +10439,13 @@ function _smoothScrollTo(el,targetTop,durationMs){
 // Источник по порядку: реальная длина загруженного трека → оценка по форме
 // (такты × темп) → 3.5 минуты по умолчанию.
 function lftSongDurationSec(uniqueKey){
+  var d=_lftSongDurationRaw(uniqueKey);
+  var sid=uniqueKey!=null?String(uniqueKey).split('_')[0]:null;
+  var s=sid?findR(sid):null;
+  // Трек замедлен/ускорен — песня длится дольше/короче, текст едет соответственно
+  return (s&&trackFxWanted())?d/trackFxRate(s):d;
+}
+function _lftSongDurationRaw(uniqueKey){
   var sid=uniqueKey!=null?String(uniqueKey).split('_')[0]:null;
   var s=sid?findR(sid):null;
   var cs=uniqueKey!=null?liveCardStates[uniqueKey]:null;
