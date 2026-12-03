@@ -9629,12 +9629,13 @@ function _renderLiveCards(songs, containerId){
     var num=document.createElement('div');num.className='lc-num';
     num.innerHTML='<div class="lc-num-badge">'+(i+1)+'</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="'+statusColor(s.status)+'" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16.5" r="4"/><path d="M12 16.5V0.5l7 4"/></svg>';
     var info=document.createElement('div');info.className='lc-info';
-    info.innerHTML='<div class="lc-title">'+esc(s.title||'')+((s.trackUrl||s.trackData)?' <span class="lc-load-dot" id="lcLoadDot_'+uniqueKey+'" title="'+(LANG==='en'?'Decoding track':'Трек декодируется')+'"></span>':'')+'</div><div class="lc-artist">'+esc(s.artist||'')+'</div>';
+    info.innerHTML='<div class="lc-title">'+esc(s.title||'')+((s.trackUrl||s.trackData||s.trackName)?' <span class="lc-load-dot" id="lcLoadDot_'+uniqueKey+'" title="'+(LANG==='en'?'Decoding track':'Трек декодируется')+'"></span>':'')+'</div><div class="lc-artist">'+esc(s.artist||'')+'</div>';
     var meta=document.createElement('div');meta.className='lc-meta';
     meta.innerHTML='<div class="lc-key-simple">'+esc(s.key||'—')+'</div><div class="lc-tempo-simple">'+esc(s.tempo||'')+'</div>';
     row.appendChild(num);row.appendChild(info);row.appendChild(meta);
     card.appendChild(row);
-    if((s.trackName||s.trackUrl)&&(s.trackData||s.trackUrl)){
+    // Трек есть, если он загружен в облако, уже в памяти или хотя бы был добавлен (тогда ищем копию на этом устройстве при нажатии ▶)
+    if(s.trackName||s.trackUrl||s.trackData){
       var pw=document.createElement('div');pw.className='lc-player';
       var pb=document.createElement('button');pb.className='lc-play';pb.innerHTML=svgPlay;
       var pg=document.createElement('div');pg.className='lc-prog';
@@ -9668,6 +9669,15 @@ function _renderLiveCards(songs, containerId){
         // Декодируем трек в Web Audio буфер сразу, как только создана карточка —
         // параллельно для всех песен (как в эталонной версии). Даёт сэмпл-точный
         // старт трека на одном таймере с щелчками метронома.
+        // Трек загрузить не удалось — возвращаем кнопку и не держим очередь предзагрузки
+        function _loadFailed(msg){
+          loadStarted=false;loadCallbacks=[];
+          playBtn.innerHTML=svgPlay;
+          if(msg&&timeEl)timeEl.textContent=msg;
+          var lpB=document.getElementById('livePlayerPlayBtn');
+          if(lpB&&!cardState.tPlaying)lpB.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="#111015"><polygon points="5,3 21,12 5,21"/></svg>';
+          if(cardState._loadFailCb){var f=cardState._loadFailCb;cardState._loadFailCb=null;f();}
+        }
         function loadTrack(cb){
           cardState.dbg=cardState.dbg||{};
           cardState.dbg.hasTrackData=!!s.trackData;
@@ -9678,7 +9688,14 @@ function _renderLiveCards(songs, containerId){
           loadStarted=true;
           // Определяем источник: локальный кэш или Storage URL
           var src=s.trackData||s.trackUrl||null;
-          if(!src){loadStarted=false;return;}
+          if(!src){
+            // Трек не в облаке и не в памяти — берём копию с этого устройства (IndexedDB)
+            loadTrackIDB(s.id,function(rec){
+              if(rec&&rec.data){s.trackData=rec.data;s.trackName=rec.name||s.trackName;_decodeTrackSrc(rec.data);}
+              else _loadFailed(LANG==='en'?'no track on this device':'трека нет на устройстве');
+            });
+            return;
+          }
           // Если есть trackUrl но нет локального trackData — пробуем сначала IDB
           if(!s.trackData&&s.trackUrl){
             loadTrackIDB(s.id,function(rec){
@@ -9726,7 +9743,7 @@ function _renderLiveCards(songs, containerId){
                   _decodeTrackSrc(s.trackUrl);
                 } else {
                   cardState.dbg.createErr=String(e&&e.message||e);
-                  loadStarted=false;
+                  _loadFailed(LANG==='en'?'track failed to load':'трек не загрузился');
                 }
               });
             }catch(e){
@@ -10140,7 +10157,9 @@ function _processLiveLoadQueue(){
   var cs=liveCardStates[uniqueKey];
   if(!cs||!cs.cardState||!cs.cardState.ensureLoaded){_processLiveLoadQueue();return;}
   _liveLoadQueueBusy=true;
+  cs.cardState._loadFailCb=function(){_liveLoadQueueBusy=false;_processLiveLoadQueue();};
   cs.cardState.ensureLoaded(function(){
+    cs.cardState._loadFailCb=null;
     _liveLoadQueueBusy=false;
     _processLiveLoadQueue();
   });
