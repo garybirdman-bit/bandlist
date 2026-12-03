@@ -8245,6 +8245,9 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-al-info:empty{display:none;}
 .lc-al-info b{color:#2dd4bf;font-weight:600;}
 .lc-al-reset{background:none;border:none;color:#c9c5bd;text-decoration:underline;font-size:12px;cursor:pointer;padding:0 0 0 6px;font-family:'Golos Text',sans-serif;}
+.lc-al-nudge{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.lc-al-nudge span{flex:1;}
+.lc-al-nudge button{height:32px;padding:0 12px;border-radius:8px;border:1px solid #3a3a40;background:none;color:#c9c5bd;font-size:12px;cursor:pointer;font-family:'Golos Text',sans-serif;}
 .lc-al-pad{background:var(--s1);border-radius:14px;padding:14px;}
 .lc-al-hint{font-size:12px;line-height:1.45;color:#a8a39c;font-family:'Golos Text',sans-serif;margin-bottom:12px;}
 .lc-al-tap{width:100%;height:92px;border-radius:14px;border:none;background:#2a2a30;color:#f0ece4;font-size:20px;font-weight:700;letter-spacing:.2em;font-family:'Golos Text',sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
@@ -9971,6 +9974,28 @@ function _renderLiveCards(songs, containerId){
           return (t-lat-tStartCtx)*fxRate;
         };
         cardState.ctxNow=function(){return getCtx().currentTime;};
+        // Тапы человека запаздывают на задержку звука телефона/наушников (её браузер часто не знает).
+        // Поэтому «прилипаем» каждым тапом к ближайшему удару в самом треке — по резкому росту громкости.
+        var onsetEnv=null;
+        function getOnsetEnv(){
+          if(onsetEnv&&onsetEnv.buf===trackBuf)return onsetEnv;
+          if(!trackBuf)return null;
+          var sr=trackBuf.sampleRate,hop=Math.max(1,Math.round(sr*0.005)),win=hop*2;
+          var c0=trackBuf.getChannelData(0),c1=trackBuf.numberOfChannels>1?trackBuf.getChannelData(1):null;
+          var n=Math.max(0,Math.floor((c0.length-win)/hop)),e=new Float32Array(n),f=new Float32Array(n);
+          for(var i=0;i<n;i++){var sm=0,o=i*hop;for(var j=0;j<win;j+=2){var v=c0[o+j]+(c1?c1[o+j]:0);sm+=v*v;}e[i]=Math.log(1e-9+sm);}
+          for(var k=2;k<n;k++){var d=e[k]-Math.max(e[k-1],e[k-2]);f[k]=d>0?d:0;}
+          onsetEnv={buf:trackBuf,hop:hop/sr,f:f};return onsetEnv;
+        }
+        cardState.snapTaps=function(taps){
+          var env=getOnsetEnv();if(!env||!taps||taps.length<4)return null;
+          function best(lo,hi){var a=Math.max(2,Math.floor(lo/env.hop)),b=Math.min(env.f.length-1,Math.ceil(hi/env.hop)),bi=-1,bv=0.35;
+            for(var i=a;i<=b;i++)if(env.f[i]>bv){bv=env.f[i];bi=i;}return bi<0?null:bi*env.hop+env.hop;}
+          var lags=[];taps.forEach(function(p){var t=best(p-0.4,p+0.1);if(t!==null)lags.push(t-p);});
+          if(lags.length<Math.ceil(taps.length*0.6))return null; // в треке нет чётких ударов — останемся на тапах
+          lags.sort(function(a,b){return a-b;});var L=lags[Math.floor(lags.length/2)];
+          return taps.map(function(p){var t=best(p+L-0.06,p+L+0.06);return t===null?p+L:t;});
+        };
         // Тональность/темп изменили во время игры — меняем на лету, без остановки
         cardState.applyFx=function(){
           if(!cardState.tPlaying||!srcNode)return; // не играет — новые значения возьмутся при старте
@@ -10150,7 +10175,11 @@ function _renderLiveCards(songs, containerId){
       var taps=[],fit=null;
       function alRenderInfo(){
         var cur=findR(_asid)||s;
-        if(cur&&cur.clickBpm){alInfo.innerHTML=(EN?'Click aligned: ':'Клик выровнен: ')+'<b>'+(Math.round(cur.clickBpm*10)/10)+' BPM</b> <button class="lc-al-reset">'+(EN?'reset':'сбросить')+'</button>';
+        if(cur&&cur.clickBpm){alInfo.innerHTML=(EN?'Click aligned: ':'Клик выровнен: ')+'<b>'+(Math.round(cur.clickBpm*10)/10)+' BPM</b> <button class="lc-al-reset">'+(EN?'reset':'сбросить')+'</button>'
+          +'<div class="lc-al-nudge"><span>'+(EN?'Fine-tune':'Подстроить')+'</span><button data-n="-0.01">'+(EN?'← earlier':'← раньше')+'</button><button data-n="0.01">'+(EN?'later →':'позже →')+'</button></div>';
+          alInfo.querySelectorAll('.lc-al-nudge button').forEach(function(nb){nb.addEventListener('click',function(e){e.stopPropagation();var c3=findR(_asid);if(!c3||!c3.clickBpm)return;
+            var bar=4*60/c3.clickBpm;c3.clickOffset=Math.round(((((parseFloat(c3.clickOffset)||0)+(+nb.dataset.n))%bar+bar)%bar)*1000)/1000;
+            clearTimeout(alInfo._sv);alInfo._sv=setTimeout(save,500);_alRestartClick();});});
           alInfo.querySelector('.lc-al-reset').addEventListener('click',function(e){e.stopPropagation();var c2=findR(_asid);if(c2){delete c2.clickBpm;delete c2.clickOffset;save();}alRenderInfo();_alRestartClick();});
         } else alInfo.textContent='';
       }
@@ -10191,6 +10220,8 @@ function _renderLiveCards(songs, containerId){
       });
       alSave.addEventListener('click',function(e){
         e.stopPropagation();if(!fit||!fit.ok)return;
+        var snapped=cardState.snapTaps?cardState.snapTaps(taps):null;
+        if(snapped){var keep=taps;taps=snapped;var f2=alFit();taps=keep;if(f2&&f2.ok)fit=f2;}
         var cur=findR(_asid);if(!cur)return;
         cur.clickBpm=Math.round(fit.bpm*100)/100;
         var bar=4*fit.T;cur.clickOffset=Math.round((((fit.first%bar)+bar)%bar)*1000)/1000;
