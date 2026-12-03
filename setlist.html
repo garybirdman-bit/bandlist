@@ -2409,6 +2409,7 @@ function attachGroupListeners(){
     if(!D.sections)D.sections=DEF.sections;
     if(!D.active)D.active=D.concerts[0]&&D.concerts[0].id;
     D.repertoire.forEach(function(s){if(localTracks[s.id]){s.trackData=localTracks[s.id].data;s.trackName=localTracks[s.id].name;}});
+    if(typeof _cleanupAutoBeatData==='function'&&_cleanupAutoBeatData())setTimeout(save,0);
     setTimeout(syncLocalTracksToCloud,1500);
     try{localStorage.setItem("bandlist_v3",JSON.stringify(D));}catch(e){}
     rConcerts();rList();rRep();
@@ -5977,85 +5978,6 @@ function submitSong(){
   setTimeout(function(){openEditSheet(nid);},60);
 }
 
-function __beatAnalyze(c0,c1,sr,userBpm){
-  var hop=Math.max(1,Math.round(sr*0.005)),win=hop*2,h=hop/sr;
-  var n=Math.max(0,Math.floor((c0.length-win)/hop));if(n<2000)return null; // короче ~10 сек — не берёмся
-  var e=new Float32Array(n),f=new Float32Array(n);
-  for(var i9=0;i9<n;i9++){var sm9=0,o9=i9*hop;for(var j9=0;j9<win;j9+=2){var v9=c0[o9+j9]+(c1?c1[o9+j9]:0);sm9+=v9*v9;}e[i9]=Math.log(1e-9+sm9);}
-  for(var k9=2;k9<n;k9++){var d9=e[k9]-Math.max(e[k9-1],e[k9-2]);f[k9]=d9>0?d9:0;}
-  // Низкие частоты (бочка) — чтобы найти «раз»
-  var a=1-Math.exp(-2*Math.PI*150/sr),y=0,lowE=new Float32Array(n),lf=new Float32Array(n),acc=0,cnt=0,fi=0;
-  for(var i=0;i<n*hop&&i<c0.length;i++){var v=c0[i]+(c1?c1[i]:0);y+=a*(v-y);acc+=y*y;cnt++;if(cnt===hop){lowE[fi++]=Math.log(1e-9+acc);acc=0;cnt=0;}}
-  for(var k=2;k<n;k++){var d=lowE[k]-Math.max(lowE[k-1],lowE[k-2]);lf[k]=d>0?d:0;}
-  var st=Math.floor(n*0.03),mean=0;for(var q=st;q<n;q++)mean+=f[q];mean/=(n-st);
-  var g=new Float32Array(n);for(var q2=0;q2<n;q2++)g[q2]=f[q2]-mean;
-  var minL=Math.floor(60/210/h),maxL=Math.ceil(60/55/h),bestL=0,bestV=-1e9,ac=new Float32Array(maxL+2);
-  for(var L=minL;L<=maxL+1;L++){var sm=0;for(var t=st;t+L<n;t++)sm+=g[t]*g[t+L];ac[L]=sm/(n-st-L);}
-  for(var L2=minL;L2<=maxL;L2++){
-    var bpm0=60/(L2*h),oc=Math.log(bpm0/120)/Math.LN2,w=Math.exp(-0.5*(oc/0.7)*(oc/0.7));
-    if(userBpm>40){var ou=Math.log(bpm0/userBpm)/Math.LN2;w*=0.35+Math.exp(-0.5*(ou/0.06)*(ou/0.06));}
-    var vv=ac[L2]*w;if(vv>bestV&&ac[L2]>=ac[L2-1]&&ac[L2]>=ac[L2+1]){bestV=vv;bestL=L2;}
-  }
-  if(!bestL)return null;
-  var y0=ac[bestL-1],y1=ac[bestL],y2=ac[bestL+1],den=(y0-2*y1+y2),dl=den?0.5*(y0-y2)/den:0;
-  var T0=(bestL+Math.max(-0.5,Math.min(0.5,dl)))*h;
-  function fAt(arr,t){var x=t/h,i0=Math.floor(x);if(i0<0||i0+1>=n)return 0;var r=x-i0;return arr[i0]*(1-r)+arr[i0+1]*r;}
-  // Тонкая подстройка темпа и фазы по всей песне (гребёнка)
-  var bT=T0,bP=0,bS=-1,meanS=0,cntS=0,tEnd=n*h;
-  for(var dT=-0.012;dT<=0.0121;dT+=0.0004){
-    var T=T0*(1+dT);
-    for(var ph=0;ph<T;ph+=h){
-      var sc=0,m=0;for(var tt=st*h+ph;tt<tEnd;tt+=T){sc+=fAt(f,tt);m++;}
-      sc/=m||1;meanS+=sc;cntS++;
-      if(sc>bS){bS=sc;bT=T;bP=st*h+ph;}
-    }
-  }
-  meanS/=cntS||1;
-  var conf=meanS>0?bS/meanS:0;
-  if(conf<3)return {none:1,conf:conf}; // ритм нечёткий — не гадаем
-  // «Раз»: смотрим, на какой доле чаще меняется гармония (бас/аккорд) и сильнее бочка
-  var ds=16,dsr=sr/ds,nd=Math.floor(c0.length/ds),xd=new Float32Array(nd);
-  for(var di=0;di<nd;di++){var sa=0,o2=di*ds;for(var dj=0;dj<ds;dj++)sa+=c0[o2+dj]+(c1?c1[o2+dj]:0);xd[di]=sa/ds;}
-  var freqs=[];for(var nt=0;nt<38;nt++)freqs.push(41.2*Math.pow(2,nt/12));
-  var W=Math.round(0.3*dsr);
-  function chroma(i0){var v=new Float32Array(freqs.length),nn=0;if(i0<0||i0+W>nd)return null;
-    for(var fq=0;fq<freqs.length;fq++){var w0=2*Math.PI*freqs[fq]/dsr,cw=2*Math.cos(w0),s1=0,s2=0;
-      for(var q3=0;q3<W;q3++){var s0=xd[i0+q3]+cw*s1-s2;s2=s1;s1=s0;}
-      var mg=s1*s1+s2*s2-cw*s1*s2;v[fq]=Math.sqrt(Math.max(0,mg));nn+=v[fq]*v[fq];}
-    nn=Math.sqrt(nn)||1;for(var z=0;z<v.length;z++)v[z]/=nn;return v;}
-  var K=[0,0,0,0],H=[0,0,0,0];
-  var nBars=Math.floor((tEnd-bP)/(4*bT)),stepB=Math.max(1,Math.floor(nBars/48));
-  for(var mm=0;mm<4;mm++){
-    for(var bi=0;bi<nBars;bi+=stepB){
-      var tb=bP+mm*bT+bi*4*bT;K[mm]+=fAt(lf,tb);
-      var i1=Math.round(tb*dsr),A=chroma(i1-W-Math.round(0.03*dsr)),B=chroma(i1+Math.round(0.03*dsr));
-      if(A&&B){var dot=0;for(var z2=0;z2<A.length;z2++)dot+=A[z2]*B[z2];H[mm]+=1-dot;}
-    }
-  }
-  var mK=Math.max.apply(null,K)||1,mH=Math.max.apply(null,H)||1,bestM=0,bestMv=-1;
-  for(var m3=0;m3<4;m3++){var tot=K[m3]/mK+1.5*H[m3]/mH;if(tot>bestMv){bestMv=tot;bestM=m3;}}
-  var first=bP+bestM*bT,bar=4*bT;first=((first%bar)+bar)%bar;
-  return {bpm:60/bT,offset:first,conf:conf};
-}
-
-// Анализ ритма — в отдельном потоке (Web Worker), чтобы интерфейс не подвисал ни на миг
-var _beatWorker=null,_beatJobs={},_beatJobId=0;
-function runBeatAnalysis(buf,userBpm,cb){
-  var c0=buf.getChannelData(0).slice(),c1=buf.numberOfChannels>1?buf.getChannelData(1).slice():null;
-  try{
-    if(!_beatWorker){
-      var src=__beatAnalyze.toString()+"\nonmessage=function(e){var d=e.data,r=null;try{r=__beatAnalyze(d.c0,d.c1,d.sr,d.u);}catch(err){r=null;}postMessage({id:d.id,r:r});};";
-      _beatWorker=new Worker(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));
-      _beatWorker.onmessage=function(e){var j=_beatJobs[e.data.id];delete _beatJobs[e.data.id];if(j)j(e.data.r);};
-      _beatWorker.onerror=function(){var js=_beatJobs;_beatJobs={};_beatWorker=null;Object.keys(js).forEach(function(k){js[k](undefined);});};
-    }
-    var id=++_beatJobId;_beatJobs[id]=cb;
-    _beatWorker.postMessage({id:id,c0:c0,c1:c1,sr:buf.sampleRate,u:userBpm},c1?[c0.buffer,c1.buffer]:[c0.buffer]);
-  }catch(e){
-    // Нет воркеров — считаем в основном потоке, но после отрисовки
-    setTimeout(function(){var r=null;try{r=__beatAnalyze(c0,c1,buf.sampleRate,userBpm);}catch(_){}cb(r);},50);
-  }
-}
 
 /* TRACK KEY & TEMPO — тональность и темп трека без изменения второго параметра.
    Обработка офлайн (SoundTouch): буфер пересчитывается один раз при загрузке,
@@ -6066,8 +5988,23 @@ function trackFxPitch(s){var p=parseInt(s&&s.trackPitch,10)||0;return Math.max(T
 function trackFxRate(s){var v=parseInt(s&&s.trackSpeed,10)||100;return Math.max(TRACK_SPEED_MIN,Math.min(TRACK_SPEED_MAX,v))/100;}
 function trackFxKey(s){return trackFxPitch(s)+'|'+trackFxRate(s);}
 // Клик, выровненный под трек: точный BPM (с десятыми) и где в треке стоит первая доля такта
-function songClickBpm(s){var b=parseFloat(s&&s.clickBpm);return (b>20&&b<400)?b:(parseFloat(s&&s.tempo)||120);}
-function songClickPhase(s){var o=parseFloat(s&&s.clickOffset);if(!isFinite(o))return 0;var bar=4*60/songClickBpm(s);return ((o%bar)+bar)%bar;}
+function songClickBpm(s){return parseFloat(s&&s.tempo)||120;}
+function songClickPhase(s){return 0;}
+// Разовая починка данных после неудачного автоопределения ритма (03.12.2026): убираем его следы
+// и возвращаем темпы, которые оно успело перезаписать
+function _cleanupAutoBeatData(){
+  if(!D||!D.repertoire)return false;
+  var fix={'Как на войне':[137,135],'Крошка моя':[145,133],'Ветер':[102,105],'Стюардесса по имени':[112,120]},changed=false;
+  D.repertoire.forEach(function(s){
+    if(!s||(s.clickAutoKey===undefined&&s.clickBpm===undefined&&s.clickOffset===undefined))return;
+    var t=String(s.title||'').trim();
+    Object.keys(fix).forEach(function(k){if(t.indexOf(k)===0&&+s.tempo===fix[k][0])s.tempo=fix[k][1];});
+    delete s.clickAutoKey;delete s.clickBpm;delete s.clickOffset;changed=true;
+  });
+  return changed;
+}
+// Локальная копия чистится сразу (без отправки в группу — группа почистится, когда придут её данные)
+setTimeout(function(){try{if(_cleanupAutoBeatData()){var tr=[];D.repertoire.forEach(function(x){if(x.trackData){tr.push([x,x.trackData]);x.trackData=undefined;}});try{localStorage.setItem('bandlist_v3',JSON.stringify(D));}catch(_){}tr.forEach(function(t){t[0].trackData=t[1];});try{rList();}catch(_){}}}catch(e){}},0);
 // Трек обрабатываем только там, где он реально звучит: соло-режим, вне Live, мастер в Live
 function trackFxWanted(){return !(liveActive&&!perfSoloMode&&liveDeviceRole!=='master');}
 // Обработка в РЕАЛЬНОМ ВРЕМЕНИ: трек играет как обычно, а AudioWorklet (отдельный аудиопоток,
@@ -9825,8 +9762,6 @@ function _renderLiveCards(songs, containerId){
               }).then(function(buf){
                 trackBuf=buf;
                 cardState.trackDuration=buf.duration;
-                // Ритм трека для клика — в фоне, когда трек уже готов (только там, где трек звучит)
-                if(trackFxWanted())setTimeout(function(){try{cardState.ensureAutoBeat();}catch(e){}},400);
                 // Если у песни изменены тональность/темп — заранее готовим обработчик, чтобы старт был мгновенным
                 if(fxWant().p||fxWant().r!==1){try{ensurePitchWorklet(getCtx()).catch(function(){});}catch(e){}}
                 cardState.dbg.created=true;
@@ -9968,7 +9903,6 @@ function _renderLiveCards(songs, containerId){
           var bInt=60/bpm;
           var trackStart;
 
-          if(clickOn){try{cardState.ensureAutoBeat();}catch(e){}} // если ритм ещё не посчитан — запускаем расчёт
           var countIn=false,ph0=phaseW();
           if(clickOn && offset===0){
             // На пульт-устройстве локальный клик не запускаем — будет синхроклик из Firebase
@@ -10060,29 +9994,6 @@ function _renderLiveCards(songs, containerId){
         cardState.ctxNow=function(){return getCtx().currentTime;};
         // Автоопределение ритма трека: темп с десятыми и где «раз» — чтобы клик сам шёл в такт.
         // Считается один раз на трек (в фоне после загрузки), результат хранится в песне.
-        function trackAutoKey(){var cur=findR(songObj.id)||songObj;return String(cur.trackUrl||cur.trackName||'')+'|'+Math.round((trackBuf?trackBuf.duration:0)*10);}
-        cardState.ensureAutoBeat=function(){
-          if(!trackBuf||cardState._abBusy)return;
-          var cur=findR(songObj.id)||songObj,key=trackAutoKey();
-          if(cur.clickAutoKey===key)return; // уже считали для этого трека
-          cardState._abBusy=true;
-          var bufAt=trackBuf;
-          runBeatAnalysis(trackBuf,parseFloat(cur.tempo)||0,function(r){
-            cardState._abBusy=false;
-            if(r===undefined)return; // поток упал — попробуем в другой раз
-            if(bufAt!==trackBuf)return;
-            var c=findR(songObj.id)||songObj;
-            c.clickAutoKey=key;
-            cardState.dbg=cardState.dbg||{};cardState.dbg.beatConf=r?Math.round(r.conf*100)/100:null;
-            if(r&&!r.none){
-              c.clickBpm=Math.round(r.bpm*100)/100;c.clickOffset=Math.round(r.offset*1000)/1000;
-              if(!(parseFloat(c.tempo)>0))c.tempo=Math.round(r.bpm); // темп песни трогаем, только если он не был указан
-            } else {delete c.clickBpm;delete c.clickOffset;}
-            save();try{rList();}catch(_){}
-            // Клик уже играет — сразу переводим его на найденную сетку
-            if(clickOn&&cardState.tPlaying&&cardState._startClickNow)cardState._startClickNow();
-          });
-        };
         // Тональность/темп изменили во время игры — меняем на лету, без остановки
         cardState.applyFx=function(){
           if(!cardState.tPlaying||!srcNode)return; // не играет — новые значения возьмутся при старте
