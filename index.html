@@ -583,20 +583,6 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .hero-vis .mac{width:67%;margin-left:7%}
 .hero-vis .ipad{left:49%;right:auto;width:30%;bottom:.4%}
 .hero-vis .iphone{left:71%;width:16%;bottom:.4%}
-/* modern thin frames (match the reference mockup): outline ring + slim black bezel */
-.iphone,.ipad,.ipad.ipad-static,.ipad.ipad-land{padding:0}
-.iphone{border-radius:14.5% / 6.9%}
-.iphone-glass,.iphone-static .iphone-glass{border-radius:14.5% / 6.9%;padding:4.2%}
-.iphone-screen,.iphone-static .iphone-screen{border-radius:11% / 5.3%}
-.ipad{border-radius:5.4% / 4.1%}
-.ipad-glass{border-radius:5.4% / 4.1%;padding:3.6%}
-.ipad-screen{border-radius:2.4% / 1.8%}
-.ipad.ipad-land{border-radius:4.1% / 5.4%}
-.ipad-land .ipad-glass{border-radius:4.1% / 5.4%;padding:2.75%}
-.ipad-land .ipad-screen{border-radius:1.8% / 2.4%}
-.iphone.iphone-static{padding:0;background:#0a0a0b;border-radius:14.5% / 6.9%;box-shadow:0 0 0 1.5px #55565c,0 0 0 2.5px #1b1b1e,0 40px 90px rgba(0,0,0,.3)}
-.light .iphone.iphone-static{box-shadow:0 0 0 1.5px #8a8b90,0 0 0 2.5px #2a2a2e,0 40px 90px rgba(0,0,0,.2)}
-.iphone-static .iphone-island{top:22%;width:29%;height:auto;aspect-ratio:3.3/1;border-radius:999px}
 @media(max-width:980px){.hero-perks{justify-content:flex-start;flex-direction:column;align-items:flex-start;margin-top:56px}}
 /* calendar demo */
 @media(min-width:981px){#calendar .feat.phone-f{grid-template-columns:.9fr 1.1fr}#calendar .feat-txt{order:2}}
@@ -661,30 +647,6 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .cl-seen span{display:flex}
 .cl-seen span i{width:24px;height:24px;border-radius:50%;border:2px solid #26262c;margin-left:-7px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#111}
 .cl-seen span i:first-child{margin-left:0}
-
-/* === device design: current Apple hardware (MacBook Air, iPad Air, iPhone), identical everywhere === */
-/* iPhone: slim dark rim, thin even bezel, Dynamic Island */
-.iphone,.iphone.iphone-static,.light .iphone.iphone-static,.hero-vis .iphone{padding:0;background:#0b0b0d;border-radius:16% / 7.6%;box-shadow:0 0 0 1px #4a4b50,0 34px 70px rgba(0,0,0,.45)}
-.light .iphone.iphone-static{box-shadow:0 0 0 1px #4a4b50,0 34px 70px rgba(0,0,0,.22)}
-.iphone .iphone-glass,.iphone-static .iphone-glass{background:#000;border-radius:16% / 7.6%;padding:3.4%}
-.iphone .iphone-screen,.iphone-static .iphone-screen{border-radius:13.2% / 6.3%}
-/* iPad Air: wide even black bezel, big round corners, light aluminium edge, camera dot */
-.ipad,.ipad.ipad-static,.ipad.ipad-land,.hero-vis .ipad{padding:0;background:#141416;box-shadow:0 0 0 1px #4a505c,0 34px 70px rgba(0,0,0,.45)}
-.light .ipad{box-shadow:0 0 0 1px #4a505c,0 34px 70px rgba(0,0,0,.2)}
-.ipad,.ipad.ipad-static,.hero-vis .ipad{border-radius:7.4% / 5.6%}
-.ipad .ipad-glass,.ipad-static .ipad-glass{position:relative;border-radius:7.4% / 5.6%;padding:5.6%;background:#141416}
-.ipad .ipad-glass:before{content:"";position:absolute;left:50%;top:2.6%;width:1.1%;aspect-ratio:1;margin-left:-.55%;border-radius:50%;background:#2a3040;box-shadow:0 0 0 1px #0a0a0b}
-.ipad .ipad-screen,.ipad-static .ipad-screen{border-radius:2.6% / 1.95%}
-.ipad.ipad-land{border-radius:5.6% / 7.4%}
-.ipad-land .ipad-glass{border-radius:5.6% / 7.4%;padding:4.3%}
-.ipad-land .ipad-glass:before{top:50%;left:2%;width:.85%;margin:-.42% 0 0 0}
-.ipad-land .ipad-screen{border-radius:1.95% / 2.6%}
-/* MacBook Air (midnight): thin bezel, notch, dark wedge base */
-.mac-lid,.hero-vis .mac-lid{background:#000;box-shadow:0 0 0 1px #3e4558,0 40px 90px rgba(0,0,0,.5)}
-.mac-notch{display:block;top:0;transform:translateX(-50%);width:12%;height:170%;border-radius:0 0 5px 5px;box-shadow:none;background:#000;z-index:3}
-.mac-bar{z-index:2}
-.mac-base{background:linear-gradient(180deg,#3d4457 0%,#2a3040 40%,#1b1f2a 100%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 22px 40px rgba(0,0,0,.6)}
-.mac-base span{background:linear-gradient(180deg,#1b1f2a,#4a5266)}
 </style>
 </head>
 <body>
