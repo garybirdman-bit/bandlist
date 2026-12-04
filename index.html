@@ -603,8 +603,8 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .iphone-static .iphone-island{top:22%;width:29%;height:auto;aspect-ratio:3.3/1;border-radius:999px}
 @media(max-width:980px){.hero-perks{justify-content:flex-start;flex-direction:column;align-items:flex-start;margin-top:56px}}
 /* calendar demo */
-/* devices alternate sides: Repertoire R, Teleprompter L, Form R, Calendar L, Band R, Live L */
-@media(min-width:981px){#features .feat.pad-f{grid-template-columns:.9fr 1fr}#features .feat-txt{order:2}#form .feat.rev.form-f{grid-template-columns:1fr 1.65fr}#form .feat-txt{order:0}#calendar .feat.phone-f{grid-template-columns:.9fr 1.1fr}#calendar .feat-txt{order:2}#live .feat.phone-f{grid-template-columns:.9fr 1.1fr}#live .feat-txt{order:2}}
+/* devices alternate sides: Repertoire R, Teleprompter L, Import R, Form L, Calendar R, Band L, Live R */
+@media(min-width:981px){#features .feat.pad-f{grid-template-columns:.9fr 1fr}#features .feat-txt{order:2}#group .feat.phone-f{grid-template-columns:.9fr 1.1fr}#group .feat-txt{order:2}}
 .cl-add{margin:14px 24px 0;display:flex;gap:8px}
 .cl-addb{flex:1;height:40px;border-radius:12px;background:#1f1f23;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;color:#2dd4bf;transition:background .15s}
 .cl-addb.press{background:#2a2a30}
@@ -690,6 +690,59 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .mac-bar{z-index:2}
 .mac-base{background:linear-gradient(180deg,#3d4457 0%,#2a3040 40%,#1b1f2a 100%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 22px 40px rgba(0,0,0,.6)}
 .mac-base span{background:linear-gradient(180deg,#1b1f2a,#4a5266)}
+/* import demo */
+.im-scr{position:absolute;inset:0;transition:none}
+.im-br{background:#f4f4f6;color:#1a1a1e}
+.im-url{margin:10px 14px 0;height:38px;border-radius:12px;background:#e4e4e8;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:#55555c}
+.im-url svg{width:13px;height:13px;flex-shrink:0}
+.im-url b{font-weight:600;color:#1a1a1e}
+.im-ad{margin:12px 14px 0;height:54px;border-radius:8px;background:repeating-linear-gradient(135deg,#e2e2e6 0 10px,#d8d8dd 10px 20px);display:grid;place-items:center;font-size:11px;letter-spacing:1px;color:#8a8a92}
+.im-pt{margin:14px 16px 2px;font-size:19px;font-weight:700;line-height:1.25}
+.im-pk{margin:0 16px 10px;font-size:13px;color:#6a6a72}
+.im-pre{position:relative;margin:0 16px;font-family:'Courier New',monospace;font-size:13.5px;line-height:1.55;white-space:pre;color:#1a1a1e}
+.im-pre i{font-style:normal;color:#1f5fd1;font-weight:700}
+.im-pre u{text-decoration:none;color:#6a6a72}
+.im-sel{position:absolute;left:-4px;top:0;width:calc(100% + 8px);background:rgba(45,120,255,.22);border-radius:3px;height:0}
+.im-bub{position:absolute;left:50%;top:0;transform:translate(-50%,-6px);background:#1f1f23;color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px;opacity:0;box-shadow:0 8px 22px rgba(0,0,0,.25);white-space:nowrap;transition:background .15s}
+.im-bub.press{background:#3a3a42}
+.im-bub:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#1f1f23}
+.im-tst{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:#1f1f23;color:#fff;font-size:13px;padding:9px 16px;border-radius:20px;opacity:0;white-space:nowrap}
+.im-ap{background:#111015;padding:22px 18px 0}
+.im-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.im-hd b{font-size:21px;font-weight:500;color:#fff}
+.im-hd i{width:32px;height:32px;border-radius:50%;background:#22222a;color:#888;display:grid;place-items:center;font-style:normal;font-size:12px}
+.im-hint{font-size:12px;letter-spacing:.5px;color:#c9c5bd;margin-bottom:10px}
+.im-ta{position:relative;height:470px;border-radius:9px;background:#22222a;border:1px solid #3a3a46;padding:12px;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.75;color:#d0ccc4;white-space:pre;overflow:hidden;transition:border-color .2s}
+.im-ta.foc{border-color:#8a86ff}
+.im-ta .im-ph{color:#55555c}
+.im-ta i{font-style:normal;color:#d0ccc4}
+.im-pst{position:absolute;left:24px;top:-4px;background:#2e2e36;color:#fff;font-family:'Golos Text',Inter,sans-serif;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;opacity:0;white-space:nowrap;transition:background .15s}
+.im-pst.press{background:#45454f}
+.im-go{margin-top:12px;height:46px;border:1px solid #c9c5bd;border-radius:9px;color:#c9c5bd;display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:2px;transition:background .15s}
+.im-go.press{background:rgba(255,255,255,.12)}
+.im-sg{background:#111015;padding:0 0 0}
+.im-sh{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
+.im-sh svg{width:22px;height:22px;color:#c9c5bd}
+.im-sh div b{display:block;font-size:20px;font-weight:700;color:#fff}
+.im-sh div i{display:block;font-style:normal;font-size:13px;color:#8a867f;margin-top:2px}
+.im-key{display:flex;align-items:center;gap:10px;margin:16px 20px 0}
+.im-key span{flex:1;font-size:12px;letter-spacing:1.5px;color:#8a867f}
+.im-key em{width:36px;height:36px;border-radius:10px;border:1px solid #3a3a46;display:grid;place-items:center;font-style:normal;color:#c9c5bd;font-size:18px;transition:background .15s}
+.im-key em.press{background:#3a3a46}
+.im-key b{min-width:48px;text-align:center;font-size:20px;font-weight:700;color:#e8994d;transition:transform .2s}
+.im-key b.bump{transform:scale(1.25)}
+.im-tabs{display:flex;gap:6px;margin:16px 20px 0;padding-bottom:12px;border-bottom:1px solid #26262b}
+.im-tabs span{padding:7px 14px;border-radius:20px;border:1px solid #2e2e36;font-size:12px;font-weight:600;letter-spacing:1px;color:#77736d}
+.im-tabs span.on{background:#26262b;color:#fff;border-color:#fff}
+.im-song{padding:14px 20px 0}
+.im-sec{font-size:12px;letter-spacing:1px;color:#8a867f;margin:14px 0 6px;opacity:0}
+.im-sec:first-child{margin-top:2px}
+.im-ln{display:flex;flex-wrap:wrap;column-gap:.28em;margin-top:6px;opacity:0}
+.im-ck{display:inline-flex;flex-direction:column}
+.im-ck b{font-size:15px;font-weight:700;color:#e8994d;min-height:20px;line-height:1;transition:color .2s,text-shadow .2s}
+.im-ck b.fl{color:#ffc489;text-shadow:0 0 10px rgba(232,153,77,.8)}
+.im-ck span{font-size:16px;font-weight:500;color:#f0ece4;line-height:1.5;white-space:pre}
+.dark .step{background:var(--dark2);border-color:var(--line-d)}.dark .step p{color:var(--paper2)}
 </style>
 </head>
 <body>
@@ -774,7 +827,24 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="light" id="form">
+<section class="light" id="import">
+  <div class="wrap feat phone-f">
+    <div class="feat-txt">
+      <div class="eyebrow" data-i="f7_eye">Импорт</div>
+      <h2 data-i="f7_h2">Аккорды с любого сайта — за пару секунд</h2>
+      <p class="lead" data-i="f7_lead"></p>
+      <ul class="feat-list">
+        <li data-i="f7_l1"></li>
+        <li data-i="f7_l2"></li>
+        <li data-i="f7_l3"></li>
+        <li data-i="f7_l4"></li>
+      </ul>
+    </div>
+    <div class="iphone iphone-static"><span class="ip-btn ip-act"></span><span class="ip-btn ip-vu"></span><span class="ip-btn ip-vd"></span><span class="ip-btn ip-pw"></span><div class="iphone-glass"><div class="iphone-screen"><div class="iphone-status"><svg class="st-svg" viewBox="0 0 390 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text x="54" y="29" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="16" font-weight="600" fill="#fff">9:41</text><g transform="translate(300,17)" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g><g transform="translate(326,17)"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="#fff"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".5"/></g></svg><span class="iphone-island"></span></div><div class="hv-box" id="hvImp"></div></div></div></div>
+  </div>
+</section>
+
+<section class="dark" id="form">
   <div class="wrap feat rev form-f">
     <div class="feat-txt">
       <div class="eyebrow" data-i="f3_eye">Форма песни</div>
@@ -790,7 +860,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="dark" id="calendar">
+<section class="light" id="calendar">
   <div class="wrap feat phone-f">
     <div class="feat-txt">
       <div class="eyebrow" data-i="f6_eye">Календарь</div>
@@ -808,7 +878,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="light" id="group">
+<section class="dark" id="group">
   <div class="wrap feat phone-f">
     <div class="feat-txt">
       <div class="eyebrow" data-i="f4_eye">Группа</div>
@@ -825,7 +895,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="dark" id="live">
+<section class="light" id="live">
   <div class="wrap feat phone-f">
     <div class="feat-txt">
       <div class="eyebrow" data-i="f2_eye">Live</div>
@@ -842,7 +912,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="light" id="how">
+<section class="dark" id="how">
   <div class="wrap">
     <div class="steps-head">
       <div>
@@ -860,7 +930,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="dark">
+<section class="light">
   <div class="wrap">
     <div class="eyebrow" data-i="soon_eye">Скоро</div>
     <h2 data-i="soon_h2">Что мы делаем дальше</h2>
@@ -872,7 +942,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="light" id="faq">
+<section class="dark" id="faq">
   <div class="wrap faq-grid">
     <div>
       <div class="eyebrow" data-i="faq_eye">Вопросы</div>
@@ -909,6 +979,8 @@ ru:{
  perk1:"Бесплатно",perk2:"Все устройства",perk3:"Вся группа",
  f6_eye:"Календарь",f6_h2:"Все концерты — в одном календаре",f6_lead:"Добавь концерт или репетицию — вся группа сразу видит дату, время и место. К концерту можно привязать сетлист.",
  f6_l1:"Время, место, заметки и контакты организатора",f6_l2:"Сетлист привязан к концерту и открывается в одно касание",f6_l3:"После концерта в архиве остаётся, что вы играли",f6_l4:"Статистика: сколько было концертов, любимые песни, площадки",
+ f7_eye:"Импорт",f7_h2:"Аккорды с любого сайта — за пару секунд",f7_lead:"Скопируй песню с сайта с аккордами и вставь в Bandlist. Он сам поставит каждый аккорд над нужным словом — останется только играть.",
+ f7_l1:"Подходит обычный текст: аккорды строкой над словами",f7_l2:"Каждый аккорд встаёт ровно над своим словом",f7_l3:"Сменил тональность — аккорды пересчитались сами",f7_l4:"Текст и аккорды сразу видит вся группа",
  hero_lead:"Сетлисты, тексты, аккорды и календарь концертов — синхронно у всей группы, на любом устройстве.",
  chip1:"Сетлисты",chip2:"Суфлёр",chip3:"Умная автопрокрутка",chip4:"Синхронизация устройств",chip5:"Форма песни",chip6:"ИИ-разделение на дорожки",hero_tag:"Синхронизация между всеми устройствами",
  hint_short:"Работает прямо в браузере, ничего скачивать не нужно.",
@@ -955,6 +1027,8 @@ en:{
  perk1:"Free",perk2:"All devices",perk3:"Whole band",
  f6_eye:"Calendar",f6_h2:"Every gig in one calendar",f6_lead:"Add a gig or a rehearsal and the whole band sees the date, time and place right away. Link a setlist to the gig.",
  f6_l1:"Time, place, notes and the organizer's contacts",f6_l2:"The setlist is linked to the gig and opens in one tap",f6_l3:"After the gig, the archive keeps what you played",f6_l4:"Stats: how many gigs, most played songs, venues",
+ f7_eye:"Import",f7_h2:"Chords from any site in seconds",f7_lead:"Copy a song from any chords site and paste it into Bandlist. It puts every chord over the right word, so you can just play.",
+ f7_l1:"Works with plain text: chords on a line above the lyrics",f7_l2:"Each chord lands right above its word",f7_l3:"Change the key and the chords follow",f7_l4:"The whole band sees the lyrics and chords at once",
  hero_lead:"Setlists, lyrics, chords and your gig calendar — in sync for the whole band, on any device.",
  chip1:"Setlists",chip2:"Teleprompter",chip3:"Smart autoscroll",chip4:"Device sync",chip5:"Song form",chip6:"AI stem separation",hero_tag:"Sync across all your devices",
  hint_short:"Runs right in your browser. Nothing to download.",
@@ -1268,6 +1342,91 @@ function devHint(L){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){rescale();render(T)});
   window.buildRep=build;
 })();
+/* import demo */
+(function(){
+  var box=document.getElementById('hvImp');if(!box)return;
+  var sec=box.closest('section');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var UI={
+    ru:{dom:'chords.example',path:'/solnechnyy-bereg',ad:'РЕКЛАМА',title:'Demo Band — Солнечный берег (аккорды)',key:'Тональность: Am',copy:'Копировать',copied:'Скопировано',
+      imp:'Импорт из текста',hint:'Вставь текст песни с аккордами',ph:'[Куплет]:\n[Am]Текст песни [F]здесь',paste:'Вставить',go:'РАСПОЗНАТЬ И ИМПОРТИРОВАТЬ',
+      song:'Солнечный берег',band:'Demo Band',keyL:'ТОНАЛЬНОСТЬ',tabs:['ТЕКСТ','АККОРДЫ','ФОРМА'],
+      parts:[['Куплет 1:',[[['Am','Город засыпает '],['F','у воды,']],[['C','Фонари рисуют '],['G','нам следы,']],[['Am','Мы опять выходим '],['F','в эту ночь,']],[['C','И никто не сможет '],['G','нам помочь.']]]],['Припев:',[[['F','Солнечный берег, '],['G','солнечный берег,']],[['Am','Мы поём, и каждый '],['E','в это верит,']],[['F','Солнечный берег — '],['G','наш последний рейс,']],[['Am','Громче, ещё громче, '],['E','ещё раз!']]]]]},
+    en:{dom:'chords.example',path:'/sunny-shore',ad:'ADVERTISEMENT',title:'Demo Band — Sunny Shore (chords)',key:'Key: Am',copy:'Copy',copied:'Copied',
+      imp:'Import from text',hint:'Paste song text with chords',ph:'[Verse]:\n[Am]Song text [F]here',paste:'Paste',go:'PARSE & IMPORT',
+      song:'Sunny Shore',band:'Demo Band',keyL:'KEY',tabs:['LYRICS','CHORDS','FORM'],
+      parts:[['Verse 1:',[[['Am','The city falls asleep '],['F','beside the sea,']],[['C','The lights draw roads '],['G','for you and me,']],[['Am','We walk out into '],['F','the night again,']],[['C','And no one\'s gonna '],['G','stop us now,']]]],['Chorus:',[[['F','Sunny shore, '],['G','oh sunny shore,']],[['Am','We sing it louder '],['E','than before,']],[['F','Sunny shore, '],['G','our final flight,']],[['Am','Louder, louder, '],['E','one more time!']]]]]}
+  };
+  var NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  function tr(ch,n){var m=ch.match(/^([A-G]#?)(.*)$/);if(!m)return ch;var i=NOTES.indexOf(m[1]);return NOTES[(i+n+120)%12]+m[2]}
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function raw(parts,colorize){var out=[];parts.forEach(function(p,pi){if(pi)out.push('');out.push(colorize?'<u>'+esc(p[0])+'</u>':esc(p[0]));p[1].forEach(function(line){var cl='',tx='';line.forEach(function(c){while(cl.length<tx.length)cl+=' ';if(cl.length&&cl[cl.length-1]!==' ')cl+=' ';cl+=c[0];tx+=c[1]});out.push(colorize?'<i>'+cl+'</i>':cl);out.push(esc(tx))})});return out}
+  // timeline
+  var LOOP=14.6,SEL0=1.0,SEL1=2.0,BUB=2.25,COPY=2.7,B=3.35,TAP=4.0,PB=4.2,PASTE=4.6,GO=5.6,C=6.05,P1=8.6,P2=9.4,FADE=13.8;
+  var R={};
+  function build(l){
+    var U=UI[l]||UI.en;R.U=U;
+    var h='<div class="ds-stage" style="width:390px;height:790px">';
+    // A: browser
+    h+='<div class="im-scr im-br im-a"><div class="im-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>'+U.dom+'</b>'+U.path+'</div>';
+    h+='<div class="im-ad">'+U.ad+'</div><div class="im-pt">'+U.title+'</div><div class="im-pk">'+U.key+'</div>';
+    h+='<div class="im-pre"><div class="im-sel"></div><div class="im-bub">'+U.copy+'</div>'+raw(U.parts,true).join('\n')+'</div><div class="im-tst">'+U.copied+'</div></div>';
+    // B: import modal
+    h+='<div class="im-scr im-ap im-b"><div class="im-hd"><b>'+U.imp+'</b><i>✕</i></div><div class="im-hint">'+U.hint+'</div>';
+    h+='<div class="im-ta"><span class="im-ph">'+esc(U.ph)+'</span><span class="im-txt" style="display:none">'+raw(U.parts,false).join('\n')+'</span><div class="im-pst">'+U.paste+'</div></div><div class="im-go">'+U.go+'</div></div>';
+    // C: song
+    h+='<div class="im-scr im-sg im-c"><div class="im-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><div><b>'+U.song+'</b><i>'+U.band+'</i></div></div>';
+    h+='<div class="im-key"><span>'+U.keyL+'</span><em class="im-m">−</em><b class="im-kv">Am</b><em class="im-p">+</em></div>';
+    h+='<div class="im-tabs">'+U.tabs.map(function(t,i){return '<span'+(i===1?' class="on"':'')+'>'+t+'</span>'}).join('')+'</div><div class="im-song">';
+    U.parts.forEach(function(p){h+='<div class="im-sec">'+esc(p[0])+'</div>';p[1].forEach(function(line){h+='<div class="im-ln">'+line.map(function(c){return '<span class="im-ck"><b data-c="'+c[0]+'">'+c[0]+'</b><span>'+esc(c[1])+'</span></span>'}).join('')+'</div>'})});
+    h+='</div></div>';
+    h+='<div class="ds-cur"><svg viewBox="0 0 24 24"><path d="M5 2.5l14 10.2-6.3.9 3.7 7.3-2.9 1.4-3.6-7.3L5 19.6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></div></div>';
+    box.innerHTML=h;
+    var st=box.firstChild,q=function(s){return st.querySelector(s)},qa=function(s){return Array.prototype.slice.call(st.querySelectorAll(s))};
+    R.st=st;R.a=q('.im-a');R.b=q('.im-b');R.c=q('.im-c');R.pre=q('.im-pre');R.sel=q('.im-sel');R.bub=q('.im-bub');R.tst=q('.im-tst');
+    R.ta=q('.im-ta');R.ph=q('.im-ph');R.txt=q('.im-txt');R.pst=q('.im-pst');R.go=q('.im-go');R.kv=q('.im-kv');R.plus=q('.im-p');
+    R.rows=qa('.im-sec,.im-ln');R.chords=qa('.im-ck b');R.cur=q('.ds-cur');R.preH=0;
+    rescale();R.preH=R.pre.scrollHeight;R.bub.style.top='-50px';render(T);
+  }
+  function rescale(){var st=box.firstChild;if(!st||!box.clientWidth)return;var k=box.clientWidth/390;R.k=k;st.style.transform='scale('+k+')';st.style.height=(box.clientHeight/k)+'px'}
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  function ease(x){x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function ctr(el,dy){var a=el.getBoundingClientRect(),b=R.st.getBoundingClientRect(),k=R.k||1;return [(a.left+a.width/2-b.left)/k,(a.top+a.height/2-b.top)/k+(dy||0)]}
+  function pre0(){var a=R.pre.getBoundingClientRect(),b=R.st.getBoundingClientRect(),k=R.k||1;return [(a.left-b.left)/k+6,(a.top-b.top)/k+6]}
+  function pre1(){var p=pre0();return [p[0]+250,p[1]+R.preH-10]}
+  function pts(){return [[0,[300,640],0],[SEL0-.5,[300,640],1],[SEL0,pre0(),1],[SEL1,pre1(),1],[COPY-.15,ctr(R.bub),1],[COPY,ctr(R.bub),1],[B,[260,600],1],[TAP,ctr(R.ta,-60),1],[PASTE-.1,ctr(R.pst),1],[PASTE,ctr(R.pst),1],[GO-.15,ctr(R.go),1],[GO,ctr(R.go),1],
+    [C+.6,[300,600],1],[P1-.15,ctr(R.plus),1],[P1,ctr(R.plus),1],[P2,ctr(R.plus),1],[P2+1.2,[320,640],0],[LOOP,[320,640],0]]}
+  function curAt(t){var P=pts();for(var i=1;i<P.length;i++){if(t<=P[i][0]){var a=P[i-1],b=P[i],k=ease((t-a[0])/Math.max(.001,b[0]-a[0]));return [a[1][0]+(b[1][0]-a[1][0])*k,a[1][1]+(b[1][1]-a[1][1])*k,a[2]+(b[2]-a[2])*k]}}return [320,640,0]}
+  function render(t){
+    if(!R.st)return;
+    function pr(x){return t>=x-.08&&t<x+.22}
+    var sa=t<B?1:1-cl((t-B)/.3),sb=t<B?0:(t<C?cl((t-B)/.3):1-cl((t-C)/.3)),sc=t<C?0:cl((t-C)/.3);
+    R.a.style.opacity=sa.toFixed(3);R.b.style.opacity=sb.toFixed(3);R.c.style.opacity=sc.toFixed(3);
+    R.a.style.visibility=sa>0?'visible':'hidden';R.b.style.visibility=sb>0?'visible':'hidden';R.c.style.visibility=sc>0?'visible':'hidden';
+    R.sel.style.height=(ease((t-SEL0)/(SEL1-SEL0))*R.preH).toFixed(1)+'px';
+    var bp=cl((t-BUB)/.2)*(t<COPY+.25?1:1-cl((t-COPY-.25)/.2));R.bub.style.opacity=bp.toFixed(3);R.bub.classList.toggle('press',pr(COPY));
+    var tp=cl((t-COPY-.3)/.2)*(1-cl((t-B+.15)/.15));R.tst.style.opacity=tp.toFixed(3);
+    R.ta.classList.toggle('foc',t>=TAP&&t<GO);
+    var pb=cl((t-PB)/.2)*(t<PASTE+.2?1:0);R.pst.style.opacity=pb.toFixed(3);R.pst.classList.toggle('press',pr(PASTE));
+    var pasted=t>=PASTE+.15;R.ph.style.display=pasted?'none':'';R.txt.style.display=pasted?'':'none';
+    R.go.classList.toggle('press',pr(GO));
+    R.rows.forEach(function(r,i){var p=ease((t-C-.25-i*.16)/.35);r.style.opacity=p.toFixed(3);r.style.transform='translateY('+((1-p)*8).toFixed(1)+'px)'});
+    var n=t>=P2?2:(t>=P1?1:0);
+    if(R.n!==n){R.n=n;R.chords.forEach(function(b){b.textContent=tr(b.getAttribute('data-c'),n)});R.kv.textContent=tr('Am',n)}
+    var fl=pr(P1)||pr(P2)||(t>=P1&&t<P1+.35)||(t>=P2&&t<P2+.35);R.chords.forEach(function(b){b.classList.toggle('fl',fl)});R.kv.classList.toggle('bump',fl);R.plus.classList.toggle('press',pr(P1)||pr(P2));
+    var cu=curAt(t);R.cur.style.transform='translate('+cu[0].toFixed(1)+'px,'+cu[1].toFixed(1)+'px)';R.cur.style.opacity=cu[2].toFixed(3);
+    R.cur.classList.toggle('tap',[SEL0,COPY,TAP,PASTE,GO,P1,P2].some(pr));
+    var f=t>FADE?1-cl((t-FADE)/.6):cl(t/.4);R.st.style.opacity=f.toFixed(3);
+  }
+  var T=.45,last=0,raf=0,on=false;
+  function frame(ts){raf=0;if(!on)return;var dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;T+=dt;if(T>=LOOP)T=0;render(T);raf=requestAnimationFrame(frame)}
+  function start(){if(reduce||raf)return;last=0;raf=requestAnimationFrame(frame)}
+  if(reduce)T=11;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on)start()},{threshold:.15}).observe(sec||box)}else{on=true;start()}
+  if('ResizeObserver' in window){new ResizeObserver(function(){rescale();render(T)}).observe(box)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){rescale();if(R.pre){R.preH=R.pre.scrollHeight;R.bub.style.top='-50px'}render(T)});
+  window.buildImp=build;window._imSeek=function(t){T=t;render(t)};
+})();
 /* calendar demo */
 (function(){
   var box=document.getElementById('hvCal');if(!box)return;
@@ -1478,6 +1637,7 @@ function apply(l){
   if(window.buildRep)window.buildRep(l);
   if(window.buildForm)window.buildForm(l);
   if(window.buildCal)window.buildCal(l);
+  if(window.buildImp)window.buildImp(l);
   try{localStorage.setItem("bl_land_lang",l);}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-l"));});});
