@@ -583,6 +583,9 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .hero-vis .mac{width:67%;margin-left:7%}
 .hero-vis .ipad{left:49%;right:auto;width:30%;bottom:.4%}
 .hero-vis .iphone{left:71%;width:16%;bottom:.4%}
+/* hero: no sync pill, device group ~12% larger (grows to the right, layout-based so the demo cursor stays accurate) */
+.hero-vis .sync-tag{display:none}
+@media(min-width:981px){.hero-vis{width:112%;max-width:none}}
 /* modern thin frames (match the reference mockup): outline ring + slim black bezel */
 .iphone,.ipad,.ipad.ipad-static,.ipad.ipad-land{padding:0}
 .iphone{border-radius:14.5% / 6.9%}
