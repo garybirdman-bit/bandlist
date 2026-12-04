@@ -662,23 +662,29 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .cl-seen span i{width:24px;height:24px;border-radius:50%;border:2px solid #26262c;margin-left:-7px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#111}
 .cl-seen span i:first-child{margin-left:0}
 
-/* === device design from the reference mockup, identical everywhere === */
-.iphone,.iphone.iphone-static,.light .iphone.iphone-static,.hero-vis .iphone{padding:0;background:#050506;border-radius:15% / 7.2%;box-shadow:0 0 0 1px #0d0d0f,0 0 0 2.5px #9a9ba0,0 0 0 3.5px #3a3b3f,0 34px 70px rgba(0,0,0,.45)}
-.light .iphone.iphone-static{box-shadow:0 0 0 1px #0d0d0f,0 0 0 2.5px #a9aaae,0 0 0 3.5px #505156,0 34px 70px rgba(0,0,0,.22)}
-.iphone .iphone-glass,.iphone-static .iphone-glass{background:#000;border-radius:15% / 7.2%;padding:4.4%}
-.iphone .iphone-screen,.iphone-static .iphone-screen{border-radius:11.2% / 5.4%}
-.ipad,.ipad.ipad-static,.ipad.ipad-land,.hero-vis .ipad{padding:0;background:#050506;box-shadow:0 0 0 1px #0d0d0f,0 0 0 2px #7d7e83,0 0 0 3px #2e2f33,0 34px 70px rgba(0,0,0,.45)}
-.light .ipad{box-shadow:0 0 0 1px #0d0d0f,0 0 0 2px #8a8b90,0 0 0 3px #3a3b3f,0 34px 70px rgba(0,0,0,.2)}
-.ipad,.ipad.ipad-static,.hero-vis .ipad{border-radius:4.4% / 3.4%}
-.ipad .ipad-glass,.ipad-static .ipad-glass{border-radius:4.4% / 3.4%;padding:3.4%;background:#000}
-.ipad .ipad-screen,.ipad-static .ipad-screen{border-radius:1.4% / 1.05%}
-.ipad.ipad-land{border-radius:3.4% / 4.4%}
-.ipad-land .ipad-glass{border-radius:3.4% / 4.4%;padding:2.6%}
-.ipad-land .ipad-screen{border-radius:1.05% / 1.4%}
-.mac-notch{display:none}
-.hero-vis .mac-lid,.mac-lid{box-shadow:0 0 0 1px #0d0d0f,0 0 0 2px #7d7e83,0 0 0 3px #2e2f33,0 40px 90px rgba(0,0,0,.5)}
-.mac-base{background:linear-gradient(180deg,#d4d5d8 0%,#b3b4b8 35%,#8a8b90 75%,#5f6064 100%);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 22px 40px rgba(0,0,0,.6)}
-.mac-base span{background:linear-gradient(180deg,#8a8b90,#a9aaae)}
+/* === device design: current Apple hardware (MacBook Air, iPad Air, iPhone), identical everywhere === */
+/* iPhone: slim dark rim, thin even bezel, Dynamic Island */
+.iphone,.iphone.iphone-static,.light .iphone.iphone-static,.hero-vis .iphone{padding:0;background:#0b0b0d;border-radius:16% / 7.6%;box-shadow:0 0 0 1px #000,0 0 0 2.5px #2c2d31,0 0 0 3px #4a4b50,0 34px 70px rgba(0,0,0,.45)}
+.light .iphone.iphone-static{box-shadow:0 0 0 1px #000,0 0 0 2.5px #2c2d31,0 0 0 3px #5a5b60,0 34px 70px rgba(0,0,0,.22)}
+.iphone .iphone-glass,.iphone-static .iphone-glass{background:#000;border-radius:16% / 7.6%;padding:3.4%}
+.iphone .iphone-screen,.iphone-static .iphone-screen{border-radius:13.2% / 6.3%}
+/* iPad Air: wide even black bezel, big round corners, light aluminium edge, camera dot */
+.ipad,.ipad.ipad-static,.ipad.ipad-land,.hero-vis .ipad{padding:0;background:#141416;box-shadow:0 0 0 1px #0a0a0b,0 0 0 2.5px #a7b3c2,0 0 0 3px #6d7682,0 34px 70px rgba(0,0,0,.45)}
+.light .ipad{box-shadow:0 0 0 1px #0a0a0b,0 0 0 2.5px #a7b3c2,0 0 0 3px #6d7682,0 34px 70px rgba(0,0,0,.2)}
+.ipad,.ipad.ipad-static,.hero-vis .ipad{border-radius:7.4% / 5.6%}
+.ipad .ipad-glass,.ipad-static .ipad-glass{position:relative;border-radius:7.4% / 5.6%;padding:5.6%;background:#141416}
+.ipad .ipad-glass:before{content:"";position:absolute;left:50%;top:2.6%;width:1.1%;aspect-ratio:1;margin-left:-.55%;border-radius:50%;background:#2a3040;box-shadow:0 0 0 1px #0a0a0b}
+.ipad .ipad-screen,.ipad-static .ipad-screen{border-radius:2.6% / 1.95%}
+.ipad.ipad-land{border-radius:5.6% / 7.4%}
+.ipad-land .ipad-glass{border-radius:5.6% / 7.4%;padding:4.3%}
+.ipad-land .ipad-glass:before{top:50%;left:2%;width:.85%;margin:-.42% 0 0 0}
+.ipad-land .ipad-screen{border-radius:1.95% / 2.6%}
+/* MacBook Air (midnight): thin bezel, notch, dark wedge base */
+.mac-lid,.hero-vis .mac-lid{background:#000;box-shadow:0 0 0 1px #000,0 0 0 2.5px #2b3040,0 0 0 3px #3e4558,0 40px 90px rgba(0,0,0,.5)}
+.mac-notch{display:block;top:0;transform:translateX(-50%);width:12%;height:170%;border-radius:0 0 5px 5px;box-shadow:none;background:#000;z-index:3}
+.mac-bar{z-index:2}
+.mac-base{background:linear-gradient(180deg,#3d4457 0%,#2a3040 40%,#1b1f2a 100%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 22px 40px rgba(0,0,0,.6)}
+.mac-base span{background:linear-gradient(180deg,#1b1f2a,#4a5266)}
 </style>
 </head>
 <body>
