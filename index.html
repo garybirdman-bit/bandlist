@@ -580,6 +580,68 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 .hero-vis .ipad{left:9%;width:30%}
 .hero-vis .iphone{left:32%;width:15.5%}
 @media(max-width:980px){.hero-perks{justify-content:flex-start;flex-direction:column;align-items:flex-start;margin-top:56px}}
+/* calendar demo */
+.cl-add{margin:14px 24px 0;display:flex;gap:8px}
+.cl-addb{flex:1;height:40px;border-radius:12px;background:#1f1f23;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;color:#2dd4bf;transition:background .15s}
+.cl-addb.press{background:#2a2a30}
+.cl-addb svg{width:14px;height:14px}
+.cl-st{width:40px;height:40px;border-radius:12px;background:#1f1f23;display:grid;place-items:center;color:#c9c5bd}
+.cl-st svg{width:19px;height:19px}
+.cl-mr{display:flex;align-items:center;justify-content:space-between;margin:16px 24px 6px}
+.cl-mr b{font-size:18px;font-weight:600}
+.cl-mr span{display:flex;gap:6px}
+.cl-mr span i{width:30px;height:30px;border-radius:9px;background:#1f1f23;display:grid;place-items:center;font-style:normal;color:#c9c5bd;font-size:16px}
+.cl-wd,.cl-g{display:grid;grid-template-columns:repeat(7,1fr);margin:0 16px}
+.cl-wd div{text-align:center;font-size:11px;color:#77736d;padding:4px 0}
+.cl-g div{height:42px;display:grid;place-items:center;font-size:14px;color:#a8a39c;position:relative}
+.cl-g div span{position:relative;z-index:2}
+.cl-g div:before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #c9c5bd;opacity:0;transform:scale(.4);z-index:1}
+.cl-g div.ev{color:#f0ece4;font-weight:600}
+.cl-g div.ev:before{opacity:1;transform:none}
+.cl-g div.tod{color:#111015;font-weight:700}
+.cl-g div.tod:before{opacity:1;transform:none;background:#fff;border:none}
+.cl-g div.new:before{border-color:#2dd4bf;box-shadow:0 0 14px rgba(45,212,191,.5)}
+.cl-tabs{display:flex;gap:8px;margin:10px 24px 8px}
+.cl-tabs div{flex:1;height:38px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:600;color:#77736d}
+.cl-tabs div.on{background:#26262b;color:#fff}
+.cl-list{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.cl-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:#18181c;border:1px solid #2a2a30;transition:background .3s,border-color .3s}
+.cl-card.flash{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.5)}
+.cl-card.press{background:#232328}
+.cl-db{width:44px;height:44px;border-radius:11px;background:#26262b;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.cl-db b{font-size:17px;line-height:1;color:#fff}
+.cl-db i{font-style:normal;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#8a867f;margin-top:2px}
+.cl-ci{flex:1;min-width:0}
+.cl-ci b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-ci i{display:block;font-style:normal;font-size:12.5px;color:#8a867f;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-card em{font-style:normal;color:#55555c;font-size:18px}
+.cl-card.nw{overflow:hidden}
+.cl-sh{position:absolute;left:0;right:0;bottom:0;background:#1b1b1f;border-radius:22px 22px 0 0;padding:10px 22px 28px;z-index:6;transform:translateY(105%)}
+.cl-sh h5{font-size:18px;font-weight:600;margin:2px 0 14px}
+.cl-f{margin-bottom:10px}
+.cl-f u{display:block;text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#77736d;margin-bottom:5px}
+.cl-in{height:44px;border-radius:10px;background:#111015;border:1.5px solid #2a2a30;display:flex;align-items:center;padding:0 12px;font-size:15px;color:#f0ece4;transition:border-color .2s}
+.cl-in.foc{border-color:#ad98ff}
+.cl-in .cl-ph{color:#55555c}
+.cl-in .cl-car{width:2px;height:20px;background:#ad98ff;margin-left:1px;animation:fmBlink 1s steps(1) infinite}
+.cl-row2{display:flex;gap:10px}.cl-row2 .cl-f{flex:1}
+.cl-pick{justify-content:space-between;transition:border-color .2s,background .2s}
+.cl-pick.set{border-color:#2dd4bf;background:rgba(45,212,191,.08)}
+.cl-pick em{font-style:normal;color:#77736d}
+.cl-save{margin-top:6px;height:48px;border-radius:10px;background:#fff;color:#111015;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:1px;transition:transform .15s}
+.cl-save.press{transform:scale(.97);background:#e6e4df}
+.cl-vw{position:absolute;left:0;right:0;bottom:0;background:#1b1b1f;border-radius:22px 22px 0 0;padding:10px 22px 30px;z-index:6;transform:translateY(105%)}
+.cl-vw h6{font-size:24px;font-weight:700;margin:4px 0 4px}
+.cl-vw .cl-dt{font-size:14px;color:#a8a39c;margin-bottom:16px}
+.cl-vr{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid #26262b;font-size:15px;color:#e6e2da}
+.cl-vr svg{width:18px;height:18px;flex-shrink:0;color:#8a867f;margin-top:1px}
+.cl-vr i{display:block;font-style:normal;font-size:12px;color:#77736d;margin-top:2px}
+.cl-go{margin-top:12px;height:46px;border-radius:10px;border:1.5px solid #2dd4bf;color:#2dd4bf;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;transition:background .15s}
+.cl-go.press{background:rgba(45,212,191,.16)}
+.cl-seen{position:absolute;left:50%;top:76px;z-index:7;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 8px;border-radius:24px;background:#26262c;border:1px solid #3a3a46;font-size:13.5px;color:#f0ece4;white-space:nowrap;opacity:0;transform:translate(-50%,-10px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cl-seen span{display:flex}
+.cl-seen span i{width:24px;height:24px;border-radius:50%;border:2px solid #26262c;margin-left:-7px;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#111}
+.cl-seen span i:first-child{margin-left:0}
 </style>
 </head>
 <body>
@@ -604,7 +666,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
     <div class="hero-txt">
     <div class="eyebrow" data-i="hero_eye">Для групп и живых музыкантов</div>
     <h1 data-i="hero_h1"><span class="ln">Меньше бумаги.</span><br><span class="ln">Больше <em class="it">музыки.</em></span></h1>
-    <p class="lead" data-i="hero_lead">Сетлисты, тексты и аккорды — синхронно у всей группы, на любом устройстве.</p>
+    <p class="lead" data-i="hero_lead">Сетлисты, тексты, аккорды и календарь концертов — синхронно у всей группы, на любом устройстве.</p>
     <div class="cta-box">
       <a class="btn btn-main app-link" href="setlist.html"><span data-i="open_app">Открыть Bandlist</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
@@ -732,7 +794,25 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="light">
+<section class="light" id="calendar">
+  <div class="wrap feat phone-f">
+    <div class="feat-txt">
+      <div class="eyebrow" data-i="f6_eye">Календарь</div>
+      <h2 data-i="f6_h2">Все концерты — в одном календаре</h2>
+      <p class="lead" data-i="f6_lead"></p>
+      <ul class="feat-list">
+        <li data-i="f6_l1"></li>
+        <li data-i="f6_l2"></li>
+        <li data-i="f6_l3"></li>
+        <li data-i="f6_l4"></li>
+      </ul>
+    </div>
+    <div class="iphone iphone-static"><span class="ip-btn ip-act"></span><span class="ip-btn ip-vu"></span><span class="ip-btn ip-vd"></span><span class="ip-btn ip-pw"></span><div class="iphone-glass"><div class="iphone-screen"><div class="iphone-status"><svg class="st-svg" viewBox="0 0 390 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text x="54" y="29" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="16" font-weight="600" fill="#fff">9:41</text><g transform="translate(300,17)" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g><g transform="translate(326,17)"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="#fff"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".5"/></g></svg><span class="iphone-island"></span></div><div class="hv-box" id="hvCal"></div></div></div></div>
+  
+  </div>
+</section>
+
+<section class="dark">
   <div class="wrap">
     <div class="eyebrow" data-i="soon_eye">Скоро</div>
     <h2 data-i="soon_h2">Что мы делаем дальше</h2>
@@ -744,7 +824,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
   </div>
 </section>
 
-<section class="dark" id="faq">
+<section class="light" id="faq">
   <div class="wrap faq-grid">
     <div>
       <div class="eyebrow" data-i="faq_eye">Вопросы</div>
@@ -779,7 +859,9 @@ ru:{
  nav_how:"Как это работает",nav_feat:"Возможности",nav_faq:"Вопросы",open_short:"Открыть",open_app:"Открыть Bandlist",
  hero_eye:"Для групп и живых музыкантов",hero_h1:"<span class=\"ln\">Меньше бумаги.</span><br><span class=\"ln\">Больше <em class=\"it\">музыки.</em></span>",
  perk1:"Бесплатно",perk2:"Телефон, планшет и ноутбук",perk3:"Вся группа по одной ссылке",
- hero_lead:"Сетлисты, тексты и аккорды — синхронно у всей группы, на любом устройстве.",
+ f6_eye:"Календарь",f6_h2:"Все концерты — в одном календаре",f6_lead:"Добавь концерт или репетицию — вся группа сразу видит дату, время и место. К концерту можно привязать сетлист.",
+ f6_l1:"Время, место, заметки и контакты организатора",f6_l2:"Сетлист привязан к концерту и открывается в одно касание",f6_l3:"После концерта в архиве остаётся, что вы играли",f6_l4:"Статистика: сколько было концертов, любимые песни, площадки",
+ hero_lead:"Сетлисты, тексты, аккорды и календарь концертов — синхронно у всей группы, на любом устройстве.",
  chip1:"Сетлисты",chip2:"Суфлёр",chip3:"Умная автопрокрутка",chip4:"Синхронизация устройств",chip5:"Форма песни",chip6:"ИИ-разделение на дорожки",hero_tag:"Синхронизация между всеми устройствами",
  hint_short:"Работает прямо в браузере, ничего скачивать не нужно.",
  hint_desk:"Работает прямо в браузере, ничего скачивать не нужно. В Chrome можно поставить в Dock: значок «Установить» в адресной строке.",
@@ -823,7 +905,9 @@ en:{
  nav_how:"How it works",nav_feat:"Features",nav_faq:"FAQ",open_short:"Open",open_app:"Open Bandlist",
  hero_eye:"For bands and working musicians",hero_h1:"<span class=\"ln\">Less paper.</span><br><span class=\"ln\">More <em class=\"it\">music.</em></span>",
  perk1:"Free",perk2:"Phone, tablet and laptop",perk3:"The whole band, one link",
- hero_lead:"Setlists, lyrics and chords — in sync for the whole band, on any device.",
+ f6_eye:"Calendar",f6_h2:"Every gig in one calendar",f6_lead:"Add a gig or a rehearsal and the whole band sees the date, time and place right away. Link a setlist to the gig.",
+ f6_l1:"Time, place, notes and the organizer's contacts",f6_l2:"The setlist is linked to the gig and opens in one tap",f6_l3:"After the gig, the archive keeps what you played",f6_l4:"Stats: how many gigs, most played songs, venues",
+ hero_lead:"Setlists, lyrics, chords and your gig calendar — in sync for the whole band, on any device.",
  chip1:"Setlists",chip2:"Teleprompter",chip3:"Smart autoscroll",chip4:"Device sync",chip5:"Song form",chip6:"AI stem separation",hero_tag:"Sync across all your devices",
  hint_short:"Runs right in your browser. Nothing to download.",
  hint_desk:"Runs right in your browser, nothing to download. In Chrome you can add it to your Dock: the “Install” icon in the address bar.",
@@ -1136,6 +1220,104 @@ function devHint(L){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){rescale();render(T)});
   window.buildRep=build;
 })();
+/* calendar demo */
+(function(){
+  var box=document.getElementById('hvCal');if(!box)return;
+  var sec=box.closest('section');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var UI={
+    ru:{t:'События',add:'Добавить событие',month:'Декабрь 2026',wd:['П','В','С','Ч','П','С','В'],up:'Ближайшие',arch:'Архив',mon:'дек',
+      ev:[[12,'Пятница · Бар «Маяк»','21:00 · Бар «Маяк»'],[19,'Корпоратив','20:00 · Отель «Сол»']],
+      nw:[24,'Свадьба','19:00 · Вилла «Роза»'],newT:'Новое событие',name:'Название',date:'Дата',time:'Время',place:'Место',sl:'Сетлист',none:'— Нет —',set:'Свадебный сет',save:'СОХРАНИТЬ',
+      d:'24.12.2026',tm:'19:00',pl:'Вилла «Роза»',dt:'24.12.2026, 19:00',notes:'Саундчек в 17:00',notesL:'Заметки',cont:'Мария',contL:'Организатор',go:'Открыть сетлист',seen:'Видно всей группе',tabs:['Сетлист','Песни','События'],av:'И'},
+    en:{t:'Events',add:'Add event',month:'December 2026',wd:['M','T','W','T','F','S','S'],up:'Upcoming',arch:'Archive',mon:'dec',
+      ev:[[12,'Friday · Lighthouse Bar','21:00 · Lighthouse Bar'],[19,'Corporate party','20:00 · Hotel Sol']],
+      nw:[24,'Wedding','19:00 · Villa Rosa'],newT:'New event',name:'Name',date:'Date',time:'Time',place:'Place',sl:'Setlist',none:'— None —',set:'Wedding set',save:'SAVE',
+      d:'12/24/2026',tm:'19:00',pl:'Villa Rosa',dt:'12/24/2026, 19:00',notes:'Soundcheck at 17:00',notesL:'Notes',cont:'Maria',contL:'Organizer',go:'Open setlist',seen:'The whole band sees it',tabs:['Setlist','Songs','Events'],av:'G'}
+  };
+  var NAV=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5V6l10-2v11.5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>'];
+  function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+  var I_PIN='<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>';
+  var I_NOTE='<path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M15 3v5h5"/><path d="M9 13h6M9 17h4"/>';
+  var I_USER='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+  var I_LIST='<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>';
+  // timeline
+  var LOOP=17,A=1.0,S=1.2,TN=1.8,TP=3.0,PK=4.4,SV=5.6,SC=5.85,NEWD=6.05,OPEN=7.6,VW=7.8,SEEN=8.5,GO=10.6,VC=12.6,FADE=16.2;
+  var R={};
+  function build(l){
+    var U=UI[l]||UI.en;R.U=U;
+    var h='<div class="ds-stage rp" style="width:390px;height:790px">';
+    h+='<div class="rp-h"><h4>'+U.t+'</h4><span class="ds-on on"></span><span class="ds-av">'+U.av+'</span></div>';
+    h+='<div class="cl-add"><div class="cl-addb">'+ic('<path d="M12 5v14M5 12h14"/>')+U.add+'</div><div class="cl-st">'+ic('<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>')+'</div></div>';
+    h+='<div class="cl-mr"><b>'+U.month+'</b><span><i>‹</i><i>›</i></span></div>';
+    h+='<div class="cl-wd">'+U.wd.map(function(d){return '<div>'+d+'</div>'}).join('')+'</div><div class="cl-g">';
+    h+='<div></div>';for(var d=1;d<=31;d++){var c=d===4?'tod':(d===12||d===19?'ev':'');h+='<div class="'+c+'" data-d="'+d+'"><span>'+d+'</span></div>'}
+    h+='</div><div class="cl-tabs"><div class="on cl-tu"></div><div class="cl-ta">'+U.arch+' (5)</div></div><div class="cl-list">';
+    U.ev.concat([U.nw]).forEach(function(e,i){h+='<div class="cl-card'+(i===2?' nw':'')+'"><div class="cl-db"><b>'+e[0]+'</b><i>'+U.mon+'</i></div><div class="cl-ci"><b>'+e[1]+'</b><i>'+e[2]+'</i></div><em>›</em></div>'});
+    h+='</div><div class="ds-nav">'+NAV.map(function(n,i){return '<span'+(i===2?' class="on"':'')+'>'+n+'<i>'+U.tabs[i]+'</i></span>'}).join('')+'</div>';
+    h+='<div class="rp-dim"></div>';
+    h+='<div class="cl-sh"><span class="rp-grab"></span><h5>'+U.newT+'</h5>'+
+      '<div class="cl-f"><u>'+U.name+'</u><div class="cl-in cl-nm"><span class="cl-ty"></span><span class="cl-car"></span><span class="cl-ph">'+U.name+'</span></div></div>'+
+      '<div class="cl-row2"><div class="cl-f"><u>'+U.date+'</u><div class="cl-in">'+U.d+'</div></div><div class="cl-f"><u>'+U.time+'</u><div class="cl-in">'+U.tm+'</div></div></div>'+
+      '<div class="cl-f"><u>'+U.place+'</u><div class="cl-in cl-pl"><span class="cl-ty2"></span></div></div>'+
+      '<div class="cl-f"><u>'+U.sl+'</u><div class="cl-in cl-pick"><span class="cl-slv"></span><em>⌄</em></div></div>'+
+      '<div class="cl-save">'+U.save+'</div></div>';
+    h+='<div class="cl-vw"><span class="rp-grab"></span><h6>'+U.nw[1]+'</h6><div class="cl-dt">'+U.dt+'</div>'+
+      '<div class="cl-vr">'+ic(I_PIN)+'<div>'+U.pl+'</div></div>'+
+      '<div class="cl-vr">'+ic(I_LIST)+'<div>'+U.set+'<i>'+U.sl+'</i></div></div>'+
+      '<div class="cl-vr">'+ic(I_NOTE)+'<div>'+U.notes+'<i>'+U.notesL+'</i></div></div>'+
+      '<div class="cl-vr">'+ic(I_USER)+'<div>'+U.cont+'<i>'+U.contL+'</i></div></div>'+
+      '<div class="cl-go">'+U.go+' →</div></div>';
+    h+='<div class="cl-seen"><span><i style="background:#E8C49A">A</i><i style="background:#9BB5D8">M</i><i style="background:#B8D4A8">D</i></span>'+U.seen+'</div>';
+    h+='<div class="ds-cur rp-cur"><svg viewBox="0 0 24 24"><path d="M5 2.5l14 10.2-6.3.9 3.7 7.3-2.9 1.4-3.6-7.3L5 19.6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></div></div>';
+    box.innerHTML=h;
+    var st=box.firstChild,q=function(s){return st.querySelector(s)};
+    R.st=st;R.addb=q('.cl-addb');R.d24=q('.cl-g [data-d="24"]');R.tu=q('.cl-tu');R.cards=st.querySelectorAll('.cl-card');R.nw=R.cards[2];
+    R.dim=q('.rp-dim');R.sh=q('.cl-sh');R.vw=q('.cl-vw');R.nm=q('.cl-nm');R.ty=q('.cl-ty');R.ph=q('.cl-ph');R.pl=q('.cl-pl');R.ty2=q('.cl-ty2');R.pick=q('.cl-pick');R.slv=q('.cl-slv');
+    R.save=q('.cl-save');R.go=q('.cl-go');R.seen=q('.cl-seen');R.cur=q('.ds-cur');R.nwh=0;
+    rescale();R.nwh=R.nw.offsetHeight;render(T);
+  }
+  function rescale(){var st=box.firstChild;if(!st||!box.clientWidth)return;var k=box.clientWidth/390;R.k=k;st.style.transform='scale('+k+')';st.style.height=(box.clientHeight/k)+'px'}
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  function ease(x){x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function ctr(el){var a=el.getBoundingClientRect(),b=R.st.getBoundingClientRect(),k=R.k||1;return [(a.left+a.width/2-b.left)/k,(a.top+a.height/2-b.top)/k]}
+  function pts(){return [[0,[300,640],0],[A-.6,[300,640],1],[A,ctr(R.addb),1],[TN-.1,ctr(R.nm),1],[TP+1.1,[300,560],1],[PK-.05,ctr(R.pick),1],[PK,ctr(R.pick),1],[SV-.1,ctr(R.save),1],[SV,ctr(R.save),1],
+    [OPEN-.1,ctr(R.nw),1],[OPEN,ctr(R.nw),1],[GO-.6,ctr(R.go),1],[GO,ctr(R.go),1],[VC-.6,[320,170],1],[VC,[320,170],1],[VC+1,[300,640],0],[LOOP,[300,640],0]]}
+  function curAt(t){var P=pts();for(var i=1;i<P.length;i++){if(t<=P[i][0]){var a=P[i-1],b=P[i],k=ease((t-a[0])/Math.max(.001,b[0]-a[0]));return [a[1][0]+(b[1][0]-a[1][0])*k,a[1][1]+(b[1][1]-a[1][1])*k,a[2]+(b[2]-a[2])*k]}}return [300,640,0]}
+  function panel(t,o,c){return ease((t-o)/.32)-ease((t-c)/.32)}
+  function type(el,txt,t0,dur,t){var n=Math.max(0,Math.min(txt.length,Math.floor((t-t0)/dur*txt.length)));var s=txt.slice(0,n);if(el.textContent!==s)el.textContent=s;return n}
+  function render(t){
+    if(!R.st)return;var U=R.U;
+    function pr(x){return t>=x-.08&&t<x+.22}
+    var s=panel(t,S,SC),v=panel(t,VW,VC);
+    R.sh.style.transform='translateY('+((1-s)*105).toFixed(2)+'%)';R.vw.style.transform='translateY('+((1-v)*105).toFixed(2)+'%)';
+    R.dim.style.opacity=(Math.max(s,v)).toFixed(3);
+    R.addb.classList.toggle('press',pr(A));
+    var n=type(R.ty,U.nw[1],TN,.9,t);R.ph.style.display=n?'none':'';R.nm.classList.toggle('foc',t>=TN-.2&&t<TP);
+    type(R.ty2,U.pl,TP,1.0,t);R.pl.classList.toggle('foc',t>=TP&&t<TP+1.3);
+    var set=t>=PK+.1;var sv=set?U.set:U.none;if(R.slv.textContent!==sv)R.slv.textContent=sv;R.pick.classList.toggle('set',set);
+    R.save.classList.toggle('press',pr(SV));
+    var added=t>=NEWD;
+    R.d24.classList.toggle('ev',added);R.d24.classList.toggle('new',added&&t<NEWD+2.2);
+    var up=U.up+' ('+(added?3:2)+')';if(R.tu.textContent!==up)R.tu.textContent=up;
+    var g=ease((t-NEWD)/.35);R.nw.style.maxHeight=(added?g*R.nwh:0).toFixed(1)+'px';R.nw.style.opacity=(added?g:0).toFixed(3);R.nw.style.padding=added?'':'0 14px';R.nw.style.borderWidth=added?'':'0';
+    R.nw.style.marginTop=added?'':'-8px';
+    R.nw.classList.toggle('flash',added&&t<NEWD+1.4);R.nw.classList.toggle('press',pr(OPEN));
+    R.go.classList.toggle('press',pr(GO));
+    var sp=panel(t,SEEN,VC+.4);R.seen.style.opacity=sp.toFixed(3);R.seen.style.transform='translate(-50%,'+((1-sp)*-10).toFixed(1)+'px)';
+    var cu=curAt(t);R.cur.style.transform='translate('+cu[0].toFixed(1)+'px,'+cu[1].toFixed(1)+'px)';R.cur.style.opacity=cu[2].toFixed(3);
+    R.cur.classList.toggle('tap',[A,PK,SV,OPEN,GO,VC].some(pr));
+    var f=t>FADE?1-cl((t-FADE)/.6):cl(t/.4);R.st.style.opacity=f.toFixed(3);
+  }
+  var T=.45,last=0,raf=0,on=false;
+  function frame(ts){raf=0;if(!on)return;var dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;T+=dt;if(T>=LOOP)T=0;render(T);raf=requestAnimationFrame(frame)}
+  function start(){if(reduce||raf)return;last=0;raf=requestAnimationFrame(frame)}
+  if(reduce)T=9.5;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on)start()},{threshold:.15}).observe(sec||box)}else{on=true;start()}
+  if('ResizeObserver' in window){new ResizeObserver(function(){rescale();render(T)}).observe(box)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){rescale();render(T)});
+  window.buildCal=build;window._clSeek=function(t){T=t;render(t)};
+})();
 /* song form demo */
 (function(){
   var box=document.getElementById('fmBox');if(!box)return;
@@ -1247,6 +1429,7 @@ function apply(l){
   if(window.buildHero)window.buildHero(l);
   if(window.buildRep)window.buildRep(l);
   if(window.buildForm)window.buildForm(l);
+  if(window.buildCal)window.buildCal(l);
   try{localStorage.setItem("bl_land_lang",l);}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-l"));});});
