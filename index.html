@@ -512,7 +512,11 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 
 .hv-sand{position:absolute;left:50%;top:50%;width:700%;aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
 /* song form demo */
-.fm-box{position:relative;aspect-ratio:2/1;background:#111015;overflow:hidden}
+.fm-box{position:relative;width:100%;height:100%;background:#111015;overflow:hidden}
+.ipad.ipad-land{position:relative;left:auto;right:auto;bottom:auto;width:100%;aspect-ratio:281.6/215.5;padding:.42%;border-radius:4.3% / 5.6%;z-index:auto}
+.ipad-land .ipad-glass{border-radius:4% / 5.2%;padding:2.75%}
+.ipad-land .ipad-screen{border-radius:2% / 2.6%}
+@media(min-width:981px){.feat.rev.form-f{grid-template-columns:1.65fr 1fr;gap:56px}}
 .fm{width:1600px;height:800px;background:#111015;overflow:hidden}
 .fm-h{position:absolute;left:0;right:0;top:0;height:80px}
 .fm-back{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:2px;color:#a8a4a0}
@@ -746,7 +750,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
 </section>
 
 <section class="dark">
-  <div class="wrap feat rev">
+  <div class="wrap feat rev form-f">
     <div class="feat-txt">
       <div class="eyebrow" data-i="f3_eye">Форма песни</div>
       <h2 data-i="f3_h2">Удобная структура песни</h2>
@@ -757,7 +761,7 @@ footer{background:var(--dark);border-top:1px solid var(--line-d);padding:34px 0;
         <li data-i="f3_l3">Тональность и темп всегда перед глазами</li>
       </ul>
     </div>
-    <div class="shot fm-box" id="fmBox" aria-hidden="true"></div>
+    <div class="ipad ipad-land" aria-hidden="true"><div class="ipad-glass"><div class="ipad-screen"><div class="fm-box" id="fmBox"></div></div></div></div>
   </div>
 </section>
 
@@ -1362,7 +1366,7 @@ function devHint(L){
     R.nb=q('.fm-nb');R.typed=q('.fm-typed');R.ph=q('.fm-ph');R.nok=q('.fm-nok');R.toast=q('.fm-toast');R.cur=q('.ds-cur');R.nem=R.gb[NG][NB].querySelector('em');R.vis=-1;
     rescale();render(T);
   }
-  function rescale(){var st=box.firstChild;if(!st||!box.clientWidth)return;var W=box.clientWidth<640?1150:1600;if(R.W!==W){R.W=W;st.style.width=W+'px';box.style.aspectRatio=W+'/800';st.querySelector('.fm-cv').style.left=((W-1070)/2)+'px';st.querySelector('.fm-toast').style.bottom=(W<1600?12:32)+'px'}var k=box.clientWidth/W;R.k=k;st.style.transform='scale('+k+')'}
+  function rescale(){var st=box.firstChild;if(!st||!box.clientWidth)return;var W=box.clientWidth<480?1150:1400;var k=box.clientWidth/W,H=Math.round(box.clientHeight/k);if(R.W!==W||R.H!==H){R.W=W;R.H=H;st.style.width=W+'px';st.style.height=H+'px';var cv=st.querySelector('.fm-cv');cv.style.left=((W-1070)/2)+'px';cv.style.top=(98+Math.max(0,(H-860)/2))+'px';st.querySelector('.fm-toast').style.bottom=(H>840?32:12)+'px'}R.k=k;st.style.transform='scale('+k+')'}
   function cl(x){return Math.max(0,Math.min(1,x))}
   function ease(x){x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
   function out(x){x=cl(x);return 1-Math.pow(1-x,3)}
