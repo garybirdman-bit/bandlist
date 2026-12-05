@@ -428,6 +428,34 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .rep-sub{font-size:13px;color:#8a8a8a;margin-top:3px;font-family:'Golos Text',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rep-key{font-family:'Golos Text',sans-serif;font-size:14px;font-weight:600;color:#fff;flex-shrink:0;width:36px;text-align:center;}
 .rep-tempo{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:500;color:var(--tx2);margin-top:2px;}
+/* Репертуар: на телефоне тональность и темп в одну строку; на широком экране — таблица с колонками */
+#viewRep{container-type:inline-size;container-name:rep;}
+.rep-key{width:auto;min-width:36px;white-space:nowrap;text-align:right;}
+.rep-key .rep-dot{color:var(--tx2);font-weight:400;margin:0 3px;}
+.rep-key .rep-bpm{font-weight:500;color:var(--tx2);font-size:13px;}
+.rep-c,.rep-head{display:none;}
+@container rep (min-width:740px){
+  .rep-head{display:grid;margin:0 12px;padding:0 12px 8px;border-bottom:1px solid rgba(255,255,255,.07);font-family:'Golos Text',sans-serif;font-size:12px;color:var(--tx2);}
+  .rep-head span{cursor:pointer;white-space:nowrap;user-select:none;}
+  .rep-head span.on{color:#fff;}
+  .rep-head span.nos{cursor:default;}
+  .rep-row,.rep-head{grid-template-columns:52px minmax(140px,1fr) 44px 48px 52px 100px 100px 30px;column-gap:14px;align-items:center;}
+  .rep-row .rep-c-note,.rep-head .rep-h-note{display:none;}
+  .rep-row{display:grid;}
+  .rep-key{display:none;}
+  .rep-c{display:block;font-family:'Golos Text',sans-serif;min-width:0;}
+  .rep-c-key{font-size:15px;font-weight:600;color:#fff;}
+  .rep-c-num{font-size:14px;color:#cfcfd4;font-variant-numeric:tabular-nums;}
+  .rep-c-num.empty,.rep-c-note.empty{color:#55555e;}
+  .rep-st{display:inline-block;max-width:100%;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
+  .rep-rd{display:flex;gap:8px;align-items:center;}
+  .rep-rd svg{flex-shrink:0;}
+  .rep-c-note{font-size:13px;color:#a9a9b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+}
+@container rep (min-width:1040px){
+  .rep-row,.rep-head{grid-template-columns:52px minmax(180px,1.5fr) 56px 56px 60px 116px 112px minmax(140px,1.5fr) 30px;column-gap:16px;}
+  .rep-row .rep-c-note,.rep-head .rep-h-note{display:block;}
+}
 .rep-actions{display:flex;gap:6px;flex-shrink:0;}
 .rep-add-btn{background:transparent;border:1px solid rgba(255,255,255,0.6);border-radius:8px;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:0;padding:4px 10px;cursor:pointer;transition:all .2s;flex-shrink:0;white-space:nowrap;}
 .rep-del{background:none;border:none;color:var(--tx2);font-size:12px;cursor:pointer;padding:4px;}
@@ -1088,6 +1116,7 @@ textarea.fi.tall{min-height:120px;}
     </button>
     <div id="repSortPicker" style="display:none;position:absolute;top:36px;right:20px;background:#363940;border:none;border-radius:14px;padding:4px 0;z-index:50;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.4);"></div>
   </div>
+  <div class="rep-head" id="repHead"></div>
   <div class="lw" id="repList"></div>
 </div>
 
@@ -4708,7 +4737,8 @@ var REP_SORT_OPTIONS=[
   {key:'tempo',ru:'BPM',en:'BPM'},
   {key:'key',ru:'Тональность',en:'Key'},
   {key:'duration',ru:'Длительность',en:'Duration'},
-  {key:'rating',ru:'Рейтинг',en:'Rating'}
+  {key:'rating',ru:'Рейтинг',en:'Rating'},
+  {key:'status',ru:'Статус',en:'Status'}
 ];
 function toggleRepSortPicker(){
   var p=document.getElementById('repSortPicker');
@@ -4742,6 +4772,7 @@ document.addEventListener('click',function(e){
   p.style.display='none';
 });
 function rRep(){
+  rRepHead();
   var sortLbl=document.getElementById('repSortLbl');
   if(sortLbl){
     var curOpt=REP_SORT_OPTIONS.find(function(o){return o.key===repSortKey;});
@@ -4770,6 +4801,7 @@ function rRep(){
       case 'key': r=(a.s.key||'').localeCompare(b.s.key||'',undefined,{sensitivity:'base'});break;
       case 'duration': r=(a.s.duration||0)-(b.s.duration||0);break;
       case 'rating': r=(a.s.rating||0)-(b.s.rating||0);break;
+      case 'status': (function(){var ids=getStatuses().map(function(x){return x.id;});r=ids.indexOf(a.s.status)-ids.indexOf(b.s.status);})();break;
       default: r=a.origIdx-b.origIdx;
     }
     return r*repSortDir;
@@ -4787,7 +4819,8 @@ function rRep(){
         +'<div class="rep-title">'+esc(s.title)+'</div>'
         +'<div class="rep-sub">'+esc(s.artist)+'</div>'
       +'</div>'
-      +'<div class="rep-key" onclick="openSong('+sid+')">'+esc(s.key)+'<div class="rep-tempo">'+s.tempo+'</div></div>'
+      +'<div class="rep-key" onclick="openSong('+sid+')">'+esc(s.key)+(s.tempo?'<span class="rep-dot">·</span><span class="rep-bpm">'+s.tempo+'</span>':'')+'</div>'
+      +repTableCells(s)
       +'<button class="row-menu-btn" onclick="event.stopPropagation();openRepRowMenu('+sid+',this)"><span></span><span></span><span></span></button>';
     row.style.position="relative";
     setupRepDrag(row,sid);
@@ -4802,8 +4835,65 @@ function rRep(){
         });
       })(s,noteSqEl);
     }
+    var stPill=row.querySelector('.rep-st');
+    if(stPill){
+      (function(songObj,pill){
+        pill.addEventListener('click',function(e){e.stopPropagation();showStatusPicker(songObj,pill);});
+      })(s,stPill);
+    }
     el.appendChild(row);
   });
+}
+// Колонки таблицы репертуара (видны только на широком экране, см. CSS @container rep)
+var REP_COLS=[
+  {key:'title',ru:'Песня',en:'Song'},
+  {key:'key',ru:'Тон.',en:'Key'},
+  {key:'tempo',ru:'Темп',en:'BPM'},
+  {key:'duration',ru:'Время',en:'Time'},
+  {key:'status',ru:'Статус',en:'Status'},
+  {key:null,ru:'Что есть',en:'Content'},
+  {key:null,ru:'Заметка',en:'Note',note:true}
+];
+function rRepHead(){
+  var h=document.getElementById('repHead');if(!h)return;
+  var arrow=repSortDir===1?' ↓':' ↑';
+  h.innerHTML='<span class="nos"></span>'+REP_COLS.map(function(c){
+    var lbl=LANG==='en'?c.en:c.ru;
+    if(!c.key)return '<span class="nos'+(c.note?' rep-h-note':'')+'">'+lbl+'</span>';
+    var on=c.key===repSortKey;
+    return '<span class="'+(on?'on':'')+'" onclick="selectRepSort(\''+c.key+'\')">'+lbl+(on?arrow:'')+'</span>';
+  }).join('')+'<span class="nos"></span>';
+}
+function songHasChords(s){
+  if(s.chordPro&&String(s.chordPro).trim())return true;
+  if(s.chordBlocks&&s.chordBlocks.some(function(b){return b&&b.chords&&String(b.chords).trim();}))return true;
+  return /\[[A-G][b#]?[^\]|]*\]/.test(s.lyrics||'');
+}
+function repTableCells(s){
+  var sid=s.id;
+  var st=getStatuses().find(function(x){return x.id===s.status;});
+  var col=st?st.color:'#aaa';
+  var bg=/^#[0-9a-f]{6}$/i.test(col)?col+'26':'rgba(255,255,255,.08)';
+  var on='#e9e9ee',off='#45454e';
+  function ic(has,path,tip){return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="'+(has?on:off)+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>'+tip+'</title>'+path+'</svg>';}
+  var en=LANG==='en';
+  var hasLyr=!!(s.lyrics&&String(s.lyrics).replace(/\[[^\]]*\]/g,'').trim());
+  var hasCh=songHasChords(s);
+  var hasForm=!!(s.form&&s.form.length);
+  var hasAud=!!(s.trackUrl||s.trackData||s.trackStoragePath);
+  var note=(s.notes||'').split('\n').map(function(x){return x.trim();}).filter(Boolean)[0]||'';
+  var open=' onclick="openSong('+sid+')"';
+  return '<div class="rep-c rep-c-key"'+open+'>'+esc(s.key||'')+'</div>'
+    +'<div class="rep-c rep-c-num'+(s.tempo?'':' empty')+'"'+open+'>'+(s.tempo||'—')+'</div>'
+    +'<div class="rep-c rep-c-num'+(s.duration?'':' empty')+'"'+open+'>'+(s.duration?fmtTime(s.duration):'—')+'</div>'
+    +'<div class="rep-c"><span class="rep-st" style="background:'+bg+';color:'+col+';">'+esc(st?st.label:(s.status||''))+'</span></div>'
+    +'<div class="rep-c rep-rd"'+open+'>'
+      +ic(hasLyr,'<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/>',en?'Lyrics':'Текст')
+      +ic(hasCh,'<circle cx="8" cy="17" r="3"/><path d="M11 17V4l8 2.5"/>',en?'Chords':'Аккорды')
+      +ic(hasForm,'<rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="11" height="4" rx="1.5"/><rect x="3" y="17" width="15" height="3.5" rx="1.5"/>',en?'Form':'Форма')
+      +ic(hasAud,'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',en?'Audio':'Аудио')
+    +'</div>'
+    +'<div class="rep-c rep-c-note'+(note?'':' empty')+'"'+open+(note?' title="'+esc(note).replace(/"/g,'&quot;')+'"':'')+'>'+(note?esc(note):'—')+'</div>';
 }
 // Универсальный bottom sheet для меню действий над песней (⋮), вместо мелкого
 // прижатого к кнопке дропдауна — как в референсных приложениях (Moises и т.п.)
