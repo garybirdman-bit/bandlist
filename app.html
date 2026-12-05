@@ -3526,6 +3526,7 @@ function updateSetlistDuration(){
 function switchView(v){
   closeCtx();
   currentView=v;
+  try{localStorage.setItem("bandlist_view",v);}catch(e){}
   document.getElementById("viewSetlist").style.display=v==="setlist"?"flex":"none";
   document.getElementById("viewRep").style.display=v==="rep"?"flex":"none";
   var _evEl=document.getElementById("viewEvents");
@@ -5390,6 +5391,7 @@ function openSong(id){
     return card?card.dataset.songId:id;
   })();
   openLiveFullTab(s,'lyrics',uniqueKey);
+  try{localStorage.setItem("bandlist_open_song",String(id));}catch(e){}
   history.pushState({panel:id},"","");
   logEvent('song_opened',{song_title:s.title});
 }
@@ -8267,6 +8269,23 @@ rConcerts();rList();rStatusFilter();
 try{loadAllTracksFromIDB();}catch(e){}
 applyLang();
 updateProfileScreenTexts();
+// После перезагрузки страницы возвращаем пользователя туда, где он был:
+// на ту же вкладку (Сетлист / Песни / События) и в открытую песню.
+// Не делаем этого, если страницу открыли по ссылке-приглашению или «Поделиться».
+(function restoreLastPlace(){
+  try{
+    if(location.search&&/[?&](join|shared_|t=)/.test(location.search))return;
+    var v=localStorage.getItem("bandlist_view");
+    if(v==="rep"||v==="events")switchView(v);
+    var sid=localStorage.getItem("bandlist_open_song");
+    // Песню открываем после загрузки всех скриптов страницы (часть функций плеера объявлена ниже)
+    if(sid&&findR(+sid)){
+      var _openRestored=function(){try{if(findR(+sid)&&!document.getElementById('liveFullTab').classList.contains('open'))openSong(+sid);}catch(e){}};
+      if(document.readyState==='complete')setTimeout(_openRestored,0);else window.addEventListener('load',function(){setTimeout(_openRestored,0);});
+    }
+    else if(sid)localStorage.removeItem("bandlist_open_song");
+  }catch(e){}
+})();
 document.addEventListener("click",function(e){
   if(!e.target.closest(".row-menu-btn")&&!e.target.closest(".row-menu-popup")){
     document.querySelectorAll(".row-menu-popup.open").forEach(function(p){p.classList.remove("open");});
@@ -9880,6 +9899,7 @@ function toggleLiveMode(){
     pushLiveSync({playing:false,startTs:null,view:null,scrollFrac:0});
     ov.classList.remove('open');
     document.getElementById('liveFullTab').classList.remove('open');
+    try{localStorage.removeItem('bandlist_open_song');}catch(e){}
     if(_livePlayerSyncInterval){clearInterval(_livePlayerSyncInterval);_livePlayerSyncInterval=null;}
     // Останавливаем все треки и закрываем AudioContext
     Object.values(liveCardStates).forEach(function(cs){
@@ -11069,6 +11089,7 @@ function toggleLftScroll(forcedSongId){
 }
 
 function closeLiveFullTab(){
+  try{localStorage.removeItem("bandlist_open_song");}catch(e){}
   teardownPerfLivePlayer(); // no-op, если это была настоящая Live-сессия (guard внутри самой функции)
   if(!perfSoloMode){
     // Настоящая Live-сессия: плеер физически переезжал сюда сам (см. openLiveFullTab) —
