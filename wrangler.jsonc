@@ -1,0 +1,8 @@
+// Cloudflare: publish this repository as a static site (no build step)
+{
+  "name": "bandlist",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./"
+  }
+}
