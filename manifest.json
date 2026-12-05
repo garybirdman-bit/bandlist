@@ -2,8 +2,8 @@
   "name": "Bandlist",
   "short_name": "Bandlist",
   "description": "Setlist and performance management for bands",
-  "start_url": "/bandlist/setlist.html",
-  "scope": "/bandlist/",
+  "start_url": "setlist.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111015",
   "theme_color": "#111015",
@@ -21,7 +21,7 @@
     }
   ],
   "share_target": {
-    "action": "/bandlist/setlist.html",
+    "action": "setlist.html",
     "method": "GET",
     "params": {
       "title": "shared_title",
