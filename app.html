@@ -3600,10 +3600,25 @@ function updateSetlistDuration(){
   lbl.textContent=songIds.length+' '+(LANG==='en'?'songs':'песен')+' · '+approx+durStr;
   lbl.style.display='block';
 }
+// Вкладки «Песни» и «События» записываются в историю браузера:
+// кнопка «Назад» с них возвращает на главный экран (Сетлист), а не уводит с приложения.
+var _svNoHist=false;
 function switchView(v){
   closeCtx();
+  var _prevView=currentView;
   currentView=v;
   try{localStorage.setItem("bandlist_view",v);}catch(e){}
+  if(!_svNoHist){
+    try{
+      var _hs=history.state;
+      if(v!=="setlist"){
+        if(_hs&&_hs.view)history.replaceState({view:v},"");
+        else if(_prevView==="setlist")history.pushState({view:v},"");
+      }else if(_hs&&_hs.view){
+        _svBackPending=true;history.back();
+      }
+    }catch(e){}
+  }
   document.getElementById("viewSetlist").style.display=v==="setlist"?"flex":"none";
   document.getElementById("viewRep").style.display=v==="rep"?"flex":"none";
   var _evEl=document.getElementById("viewEvents");
@@ -8404,8 +8419,15 @@ updateProfileScreenTexts();
 (function restoreLastPlace(){
   try{
     if(location.search&&/[?&](join|shared_|t=)/.test(location.search))return;
+    // Только при ОБНОВЛЕНИИ страницы. Обычный вход (с сайта, по закладке, с иконки) — всегда главный экран.
+    var _nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+    var _isReload=_nav.type==="reload"||(performance.navigation&&performance.navigation.type===1);
+    if(!_isReload){localStorage.removeItem("bandlist_open_song");return;}
     var v=localStorage.getItem("bandlist_view");
-    if(v==="rep"||v==="events")switchView(v);
+    if(v==="rep"||v==="events"){
+      _svNoHist=true;switchView(v);_svNoHist=false;
+      try{if(!(history.state&&history.state.view))history.replaceState({view:v},"");}catch(e){}
+    }
     var sid=localStorage.getItem("bandlist_open_song");
     // Песню открываем после загрузки всех скриптов страницы (часть функций плеера объявлена ниже)
     if(sid&&findR(+sid)){
@@ -8425,6 +8447,19 @@ document.addEventListener("click",function(e){
   document.querySelectorAll(".dover").forEach(function(r){r.classList.remove("dover");});
 });
 
+// Назад/вперёд по вкладкам приложения
+var _svBackPending=false;
+window.addEventListener("popstate",function(e){
+  if(_svBackPending){_svBackPending=false;return;}
+  var st=e.state;
+  if(st&&st.view){
+    if(currentView!==st.view&&!st.panel){_svNoHist=true;try{switchView(st.view);}finally{_svNoHist=false;}}
+    return;
+  }
+  if(st)return; // закрылось окно/песня — вкладку не трогаем
+  // Вернулись на запись без вкладки — это главный экран
+  if(currentView!=="setlist"){_svNoHist=true;try{switchView("setlist");}finally{_svNoHist=false;}}
+});
 // Handle Android back button
 window.addEventListener("popstate", function(e){
   var evEd=document.getElementById('eventEditor');
