@@ -101,7 +101,7 @@ function logEvent(name,params){
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Golos Text',sans-serif;font-weight:300;}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:'Golos Text',sans-serif;}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh);font-family:'Golos Text',sans-serif;}
 button,input,textarea,select{font-family:inherit;}
 
 /* HEADER */
@@ -1082,6 +1082,27 @@ textarea.fi.tall{min-height:120px;}
 </style>
 </head>
 <body>
+<script>
+// Высота приложения = реальная видимая высота окна.
+// Некоторые телефоны (Android Chrome, установленное приложение) при загрузке сообщают неверную высоту,
+// и нижнее меню уезжает за край экрана до первой прокрутки. Меряем сами и перемеряем в первые секунды.
+(function(){
+  var last=0;
+  function fit(){
+    var h=window.innerHeight;
+    if(!h||Math.abs(h-last)<1)return;
+    last=h;document.documentElement.style.setProperty('--app-h',h+'px');
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){setTimeout(fit,250);});
+  window.addEventListener('pageshow',fit);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(fit,50);});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){setTimeout(fit,0);});
+  [50,200,500,1000,2000,3500].forEach(function(t){setTimeout(fit,t);});
+  window.addEventListener('load',function(){fit();setTimeout(fit,300);});
+})();
+</script>
 <input type="file" id="trackFileInput" accept="audio/*" style="position:fixed;left:0;top:0;width:100%;height:100%;opacity:0;z-index:-1;pointer-events:none;">
 
 
