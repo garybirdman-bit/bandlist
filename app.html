@@ -74,7 +74,6 @@ function logEvent(name,params){
      не наезжал на аккорд сверху. */
   #lftContent{max-width:720px;margin:0 auto;line-height:1.7;}
   .perf-footer,#lftActions,#lftSecNav{max-width:720px;margin-left:auto!important;margin-right:auto!important;}
-  #editSheetContent{max-width:560px;margin:0 auto;}
   #lftContent .cpro-chord{min-height:34px;}
   #lftContent .cpro-line{margin-bottom:6px;}
   #lftContent .map-canvas{gap:10px;}
@@ -83,7 +82,6 @@ function logEvent(name,params){
 }
 @media (min-width:1100px){
   #lftContent{max-width:1000px;}
-  #editSheetContent{max-width:600px;}
   #lftContent .cpro-chord{min-height:42px;}
   #lftContent .map-blk{width:80px;height:80px;border-radius:14px;}
   #lftContent .map-blk-lbl{font-size:16px;}
@@ -315,7 +313,7 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .inv-ov.open{display:block;}
 .inv-sheet{position:fixed;left:0;right:0;bottom:0;z-index:421;background:rgba(28,29,31,0.98);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;gap:10px;font-family:'Golos Text',sans-serif;}
 .inv-sheet.open{transform:translateY(0);}
-@media(min-width:700px){.inv-sheet{left:50%;right:auto;width:420px;transform:translate(-50%,105%);}.inv-sheet.open{transform:translate(-50%,0);}}
+
 .inv-handle{width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 6px;}
 .inv-title{font-size:17px;font-weight:600;color:#fff;text-align:center;margin-bottom:6px;}
 .inv-qr{align-self:center;line-height:0;cursor:pointer;}
@@ -428,6 +426,119 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .rep-sub{font-size:13px;color:#8a8a8a;margin-top:3px;font-family:'Golos Text',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rep-key{font-family:'Golos Text',sans-serif;font-size:14px;font-weight:600;color:#fff;flex-shrink:0;width:36px;text-align:center;}
 .rep-tempo{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:500;color:var(--tx2);margin-top:2px;}
+/* ===== Общие UI-компоненты (редактирование песни, профиль, приглашение) ===== */
+.ui-sl{font-family:'Golos Text',sans-serif;font-size:12px;color:#86868f;margin:0 0 8px 2px;}
+.ui-inp{width:100%;box-sizing:border-box;height:46px;border-radius:11px;background:#232328;border:1px solid transparent;color:#fff;font-family:'Golos Text',sans-serif;font-size:16px;padding:0 14px;outline:none;transition:border-color .15s;}
+.ui-inp:focus{border-color:rgba(255,255,255,.3);}
+.ui-inp::placeholder{color:#64646d;}
+.ui-card{background:#232328;border-radius:12px;padding:9px 10px 9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;box-sizing:border-box;}
+.ui-card .lb{font-family:'Golos Text',sans-serif;font-size:13px;color:#a9a9b2;min-width:0;}
+.ui-step{display:flex;align-items:center;background:#2e2e34;border-radius:10px;height:38px;flex-shrink:0;}
+.ui-step button{width:36px;height:38px;border:none;background:none;color:#d6d6dc;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;touch-action:manipulation;padding:0;}
+.ui-step button:hover{background:rgba(255,255,255,.06);}
+.ui-step b{min-width:42px;text-align:center;font-family:'Golos Text',sans-serif;font-size:17px;font-weight:600;color:#fff;}
+.ui-ib{width:38px;height:38px;border-radius:10px;background:#2e2e34;border:none;color:#d6d6dc;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;touch-action:manipulation;}
+.ui-ib:hover{background:#38383f;}
+.ui-ib.on{background:#00B4A6;color:#04201d;}
+.ui-ib.danger{color:#e0574a;}
+.ui-tg{width:46px;height:28px;border-radius:14px;border:none;background:#3a3a42;position:relative;cursor:pointer;flex-shrink:0;padding:0;transition:background .15s;}
+.ui-tg span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;}
+.ui-tg.on{background:#00B4A6;}.ui-tg.on span{left:21px;}
+.ui-btn{width:100%;height:44px;border-radius:11px;background:#232328;border:none;color:#e4e4ea;font-family:'Golos Text',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
+.ui-btn:hover{background:#2a2a30;}
+.ui-btn svg{color:#a9a9b2;}
+.ui-btn.p{background:#f2f2f4;color:#111;font-weight:600;}.ui-btn.p svg{color:#111;}.ui-btn.p:hover{background:#fff;}
+.ui-btn.s{background:#2e2e34;}
+.ui-primary{height:40px;padding:0 22px;border-radius:11px;background:#f2f2f4;color:#111;font-family:'Golos Text',sans-serif;font-weight:600;font-size:14px;border:none;cursor:pointer;}
+.ui-stars{display:flex;gap:4px;}
+.ui-stars button{background:none;border:none;padding:3px;cursor:pointer;display:flex;}
+/* Редактирование песни: на телефоне — полный экран, на широком — окно по центру */
+.es-ov{position:fixed;inset:0;z-index:241;background:var(--bg);flex-direction:column;}
+.es-modal{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;background:var(--bg);}
+.es-hd{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;}
+.es-hd-t{flex:1;min-width:0;}
+.es-sub{font-family:'Golos Text',sans-serif;font-size:12px;color:#86868f;}
+.es-title{font-family:'Golos Text',sans-serif;font-size:17px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+.es-x{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.07);color:#bbb;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;}
+.es-body{flex:1;min-height:0;overflow-y:auto;padding:20px 20px 8px;}
+.es-sec{margin-bottom:20px;}
+.es-g2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+.es-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;}
+.es-del{background:none;border:none;color:#e0574a;font-family:'Golos Text',sans-serif;font-size:14px;display:flex;gap:7px;align-items:center;cursor:pointer;padding:6px 0;}
+.es-aud{display:flex;align-items:center;gap:10px;background:#232328;border-radius:12px;padding:10px 10px 10px 12px;}
+.es-aud .nm{flex:1;min-width:0;font-family:'Golos Text',sans-serif;}
+.es-aud .nm div:first-child{font-size:14px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.es-aud .nm div:last-child{font-size:12px;color:#86868f;margin-top:2px;}
+@media (min-width:760px){
+  .es-ov{background:rgba(0,0,0,.62);align-items:center;justify-content:center;padding:24px;}
+  .es-modal{flex:0 1 auto;max-width:760px;max-height:calc(100vh - 48px);background:#1a1a1e;border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;}
+  .es-body{padding:22px 22px 8px;}
+  .es-g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
+  .es-hd{padding:16px 18px 16px 22px;}
+  .es-ft{padding:14px 22px;}
+}
+/* ===== Профиль (новый вид) ===== */
+.profile-screen{background:var(--bg);}
+.pf-modal{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;background:var(--bg);}
+.profile-screen-hdr{justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)!important;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px 20px!important;}
+.profile-screen-hdr .es-x{color:#bbb;}
+.profile-screen .psec-lbl,.profile-screen .gmp-lbl{font-size:12px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#86868f!important;margin:22px 0 8px 2px!important;padding:0!important;}
+.profile-screen .pf-sub-lbl{font-size:12px;letter-spacing:0;text-transform:none;color:#86868f;font-weight:400;}
+.profile-screen .pf-account,.profile-screen .pf-card,.profile-screen .psec-box{background:#232328;border-radius:14px;}
+.profile-screen .pf-grp-head{border-bottom:1px solid rgba(255,255,255,.05);}
+.profile-screen .pf-row,.profile-screen .gmp-grp-row+.gmp-grp-row{border-top:1px solid rgba(255,255,255,.05);}
+.profile-screen .pf-row-act:hover,#gmpMembersBox .gmp-member-row.click:hover,.profile-screen .gmp-grp-row.click:hover{background:#2a2a30;}
+.profile-screen .pf-row-ico{width:38px;height:38px;border-radius:50%;background:#2e2e34;color:#cfcfd6;}
+.profile-screen .gmp-avatar{width:38px;height:38px;}
+.profile-screen .gmp-status-dot{border-color:#232328;}
+.profile-screen .gmp-status-dot.online{background:#3ddc97;}
+.profile-screen .gmp-status-dot.offline{display:none;}
+.pf-role{font-size:12px!important;color:#a9a9b2!important;background:#2e2e34;border-radius:7px;padding:4px 9px;}
+.pf-role.pf-role-leader{color:#00B4A6!important;background:rgba(0,180,166,.13);}
+.pf-role .chev{color:#6a6a73!important;}
+.profile-screen .gmp-grp-ico{width:34px;height:34px;border-radius:10px;}
+.pf-grp-check{color:#00B4A6!important;}
+.profile-screen .lang-switch{background:#2e2e34;border-radius:10px;padding:3px;min-width:110px;}
+.profile-screen .lang-switch button{border-radius:8px;color:#a9a9b2;}
+.profile-screen .lang-switch button.on{background:#f2f2f4;color:#111;}
+.pf-logout{width:100%;margin-top:24px;height:46px;border:none;border-radius:12px;background:rgba(224,87,74,.1);color:#e0574a;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+.pf-logout:hover{background:rgba(224,87,74,.16);}
+@media (min-width:700px){
+  .profile-screen{background:rgba(0,0,0,.62);align-items:center;justify-content:center;padding:24px;transform:none!important;-webkit-transform:none!important;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .profile-screen.open{opacity:1;pointer-events:auto;}
+  .pf-modal{flex:0 1 auto;max-width:560px;max-height:calc(100vh - 48px);background:#1a1a1e;border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;}
+  .profile-screen-hdr{padding:16px 18px 16px 22px!important;}
+  .profile-screen-body{padding:0 22px 22px!important;}
+  .profile-screen-body>*{max-width:none!important;}
+}
+/* ===== Приглашение (новый вид) ===== */
+.inv-sheet{background:#1a1a1e;border-top:1px solid rgba(255,255,255,.08);gap:14px;}
+.inv-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.inv-hd .inv-title{text-align:left;margin:0;font-size:17px;}
+.inv-hd .es-x{display:none;}
+.inv-seg{background:#2e2e34;border:none;border-radius:10px;}
+.inv-seg button{height:34px;color:#a9a9b2;}
+.inv-seg button.on{background:#f2f2f4;color:#111;font-weight:600;}
+.inv-main{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.inv-left{display:flex;flex-direction:column;align-items:center;}
+.inv-qr>div{border-radius:16px;padding:14px;}
+.inv-qr-ph{width:224px;height:224px;border-radius:16px;background:#2a2a30;}
+.inv-zoom{display:flex;align-items:center;gap:6px;font-size:12px;color:#86868f;margin-top:10px;}
+.inv-right{width:100%;display:flex;flex-direction:column;gap:10px;}
+.inv-link{display:flex;align-items:center;gap:8px;background:#232328;border-radius:10px;padding:11px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#a9a9b2;overflow:hidden;white-space:nowrap;}
+.inv-link svg{flex-shrink:0;}
+.inv-link span{overflow:hidden;text-overflow:ellipsis;}
+.inv-sheet .ui-btn{height:46px;}
+.inv-hint{text-align:left;font-size:13px;line-height:1.5;color:#a9a9b2;margin:2px 0 0;}
+.inv-reset{align-self:flex-start;text-decoration:none;color:#86868f;padding:4px 0;}
+@media (min-width:700px){
+  .inv-sheet{left:50%;right:auto;bottom:auto;top:50%;width:640px;max-width:calc(100vw - 48px);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px 22px 22px;transform:translate(-50%,-50%) scale(.97);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+  .inv-sheet.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto;}
+  .inv-handle{display:none;}
+  .inv-hd .es-x{display:flex;}
+  .inv-main{flex-direction:row;align-items:flex-start;gap:24px;}
+  .inv-left{flex-shrink:0;}
+}
 /* Репертуар: на телефоне тональность и темп в одну строку; на широком экране — таблица с колонками */
 #viewRep{container-type:inline-size;container-name:rep;}
 .rep-key{width:auto;min-width:36px;white-space:nowrap;text-align:right;}
@@ -1311,12 +1422,11 @@ textarea.fi.tall{min-height:120px;}
   </button>
 </div>
 
-<div class="profile-screen" id="profileScreen">
+<div class="profile-screen" id="profileScreen" onclick="if(event.target===this)closeProfileScreen()">
+ <div class="pf-modal">
   <div class="profile-screen-hdr">
-    <button onclick="closeProfileScreen()">
-      <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><polyline points="11,3 5,9 11,15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
     <div class="profile-screen-title" id="profileScreenTitle">Профиль</div>
+    <button class="es-x" onclick="closeProfileScreen()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
   <div class="profile-screen-body">
     <div class="pf-account">
@@ -1355,23 +1465,32 @@ textarea.fi.tall{min-height:120px;}
       </div>
     </div>
 
-    <button onclick="confirmLogout()" id="logoutBtn" style="width:100%;margin-top:24px;padding:14px;background:none;border:1px solid #4a2a2a;border-radius:8px;color:#e05252;font-family:'Golos Text',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">Выйти из аккаунта</button>
+    <button onclick="confirmLogout()" id="logoutBtn" class="pf-logout">Выйти из аккаунта</button>
   </div>
+ </div>
 </div>
 
 <div id="inviteSheetOv" class="inv-ov" onclick="closeInviteSheet()"></div>
 <div id="inviteSheet" class="inv-sheet">
   <div class="inv-handle"></div>
-  <div class="inv-title" id="invTitle">Пригласить в группу</div>
+  <div class="inv-hd"><div class="inv-title" id="invTitle">Пригласить в группу</div><button class="es-x" onclick="closeInviteSheet()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="inv-seg" id="invSeg">
     <button id="invSegMember" class="on" onclick="setInviteRole('member')">Участник</button>
     <button id="invSegAdmin" onclick="setInviteRole('admin')">Админ</button>
   </div>
-  <div id="gmpQrWrap" class="inv-qr" onclick="toggleQrFullscreen()" title="Увеличить"></div>
-  <div class="inv-hint" id="invHint"></div>
-  <button onclick="shareGroupInviteLink()" id="gmpShareBtn" class="gmp-btn gmp-btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span id="gmpShareBtnTxt">Поделиться ссылкой</span></button>
-  <button onclick="copyInviteLinkNow(this)" id="invCopyBtn" class="gmp-btn gmp-btn-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="invCopyTxt">Скопировать ссылку</span></button>
-  <button onclick="confirmResetInvite()" id="invResetBtn" class="inv-reset">Сбросить ссылку</button>
+  <div class="inv-main">
+    <div class="inv-left">
+      <div id="gmpQrWrap" class="inv-qr" onclick="toggleQrFullscreen()" title="Увеличить"></div>
+      <div class="inv-zoom" id="invZoomTxt"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg><span id="invZoomLbl">Нажми, чтобы увеличить</span></div>
+    </div>
+    <div class="inv-right">
+      <div class="inv-link" id="invLinkBox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg><span id="invLinkTxt"></span></div>
+      <button onclick="shareGroupInviteLink()" id="gmpShareBtn" class="ui-btn p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span id="gmpShareBtnTxt">Поделиться ссылкой</span></button>
+      <button onclick="copyInviteLinkNow(this)" id="invCopyBtn" class="ui-btn s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span id="invCopyTxt">Скопировать ссылку</span></button>
+      <div class="inv-hint" id="invHint"></div>
+      <button onclick="confirmResetInvite()" id="invResetBtn" class="inv-reset">Сбросить ссылку</button>
+    </div>
+  </div>
 </div>
 <div id="gmpQrFullOverlay" onclick="toggleQrFullscreen()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:500;align-items:center;justify-content:center;cursor:pointer;">
   <div id="gmpQrFullBox" style="background:#fff;border-radius:24px;padding:28px;display:inline-flex;align-items:center;justify-content:center;"></div>
@@ -2605,7 +2724,7 @@ function refreshGroupPanel(){
   var el;
   if((el=document.getElementById("pfAccName")))el.textContent=nm;
   if((el=document.getElementById("pfAccMail")))el.textContent=(currentUser&&currentUser.displayName&&currentUser.email)?currentUser.email:"";
-  if((el=document.getElementById("pfAva")))el.textContent=(nm||"?").charAt(0).toUpperCase();
+  if((el=document.getElementById("pfAva"))){el.textContent=(nm||"?").charAt(0).toUpperCase();el.style.cssText=avStyle(nm);}
   // Текущая группа
   var card=document.getElementById("pfGroupCard");
   if(card)card.style.display=code?"":"none";
@@ -2627,13 +2746,17 @@ function refreshGroupPanel(){
     db.ref("groups/"+code+"/meta/name").once("value").then(function(sn){
       var n=sn.val()||code;
       var a=document.getElementById("pfGrpName");if(a)a.textContent=n;
-      var b=document.getElementById("pfGrpIco");if(b)b.textContent=n.charAt(0).toUpperCase();
+      var b=document.getElementById("pfGrpIco");if(b){b.textContent=n.charAt(0).toUpperCase();b.style.cssText=avStyle(n);}
       var t=document.getElementById("invTitle");if(t)t.textContent=(en?"Invite to ":"Пригласить в ")+"«"+n+"»";
     }).catch(function(){});
   }
   renderGmpGroupsList();
   startGmpMembersWatch();
 }
+// Цвет аватарки по имени — у каждого человека/группы свой, стабильный
+var AV_COLORS=[["#3a2f5c","#cbbcff"],["#4a3324","#ffc79c"],["#23384a","#9fd0ff"],["#1f3b31","#7fe3b8"],["#5c2f45","#ffb3d1"],["#4a4424","#f2dc8a"],["#2f3d5c","#b3c6ff"],["#4a2828","#ffaaaa"]];
+function avColor(name){var h=0,t=String(name||"?");for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return AV_COLORS[h%AV_COLORS.length];}
+function avStyle(name){var c=avColor(name);return 'background:'+c[0]+';color:'+c[1]+';';}
 var _invLinks=null,_invRole="member";
 function _inviteLink(){return _currentInviteLink()||"";}
 function openInviteSheet(){
@@ -2659,9 +2782,12 @@ function renderInviteSheet(){
   document.getElementById("invSegMember").classList.toggle("on",_invRole==="member");
   document.getElementById("invSegAdmin").classList.toggle("on",_invRole==="admin");
   var link=_currentInviteLink();
+  var _lt=document.getElementById("invLinkTxt");if(_lt)_lt.textContent=link?link.replace(/^https?:\/\//,""):"";
+  var _lb=document.getElementById("invLinkBox");if(_lb)_lb.style.display=link?"":"none";
+  var _zl=document.getElementById("invZoomLbl");if(_zl)_zl.textContent=en?"Tap to enlarge":"Нажми, чтобы увеличить";
   var qrWrap=document.getElementById("gmpQrWrap");qrWrap.innerHTML="";
   if(link&&window.QRCode){var qb=document.createElement("div");qrWrap.appendChild(qb);
-    try{new QRCode(qb,{text:link,width:180,height:180,colorDark:"#111015",colorLight:"#ffffff"});}catch(e){}}
+    try{new QRCode(qb,{text:link,width:196,height:196,colorDark:"#111015",colorLight:"#ffffff"});}catch(e){}}
   document.getElementById("invHint").textContent=!link?(en?"Only the leader or an admin can create the first link.":"Первую ссылку создаёт лидер или админ.")
     :_invRole==="admin"
       ?(en?"Whoever opens this link joins as an admin. Send it only to people you trust.":"Кто откроет эту ссылку, войдёт в группу админом. Отправляй только тем, кому доверяешь.")
@@ -2763,9 +2889,9 @@ function renderGmpMembers(members,presence){
     var nameAttr=esc(name).replace(/['"\\]/g,"");
     var isMe=currentUser&&uid===currentUser.uid;
     return '<div class="gmp-member-row'+(canManage?' click':'')+'"'+(canManage?' onclick="openMemberMenu(\''+uid+'\',\''+role+'\',\''+nameAttr+'\')"':'')+'>'+
-      '<div class="gmp-avatar">'+esc(initial)+'<div class="gmp-status-dot '+(isOnline?'online':'offline')+'"></div></div>'+
+      '<div class="gmp-avatar" style="'+avStyle(name)+'">'+esc(initial)+'<div class="gmp-status-dot '+(isOnline?'online':'offline')+'"></div></div>'+
       '<div class="gmp-member-info"><div class="gmp-member-name">'+esc(name)+(isMe?' <span class="pf-me">'+(LANG==="en"?"(you)":"(ты)")+'</span>':'')+'</div><div class="gmp-member-meta">'+meta+'</div></div>'+
-      '<div class="pf-role">'+roleLbl+(canManage?'<span class="chev">›</span>':'')+'</div>'+
+      '<div class="pf-role pf-role-'+role+'">'+roleLbl+(canManage?'<span class="chev">›</span>':'')+'</div>'+
     '</div>';
   }).join("");
 }
@@ -2908,7 +3034,7 @@ function renderGmpGroupsList(){
         var name=names[i]||(LANG==="en"?"Group":"Группа");
         window._gmpGroupMetas[code]={name:name,createdBy:metas[i].createdBy};
         return '<div class="gmp-grp-row'+(isActive?'':' click')+'"'+(isActive?'':' onclick="gmpSwitchGroup(\''+code+'\')"')+'>'+
-          '<div class="gmp-grp-ico">'+esc(name.charAt(0).toUpperCase())+'</div>'+
+          '<div class="gmp-grp-ico" style="'+avStyle(name)+'">'+esc(name.charAt(0).toUpperCase())+'</div>'+
           '<div class="gmp-grp-info"><div class="gmp-grp-name">'+esc(name)+'</div>'+(isActive?'<div class="gmp-grp-code">'+(LANG==="en"?"Current group":"Текущая группа")+'</div>':'')+'</div>'+
           (isActive?'<span class="pf-grp-check">'+check+'</span>':'')+
           '<button class="pf-more" onclick="event.stopPropagation();openGroupMenu(\''+code+'\')" title="'+(LANG==="en"?"More":"Ещё")+'">'+dots+'</button>'+
@@ -8365,19 +8491,22 @@ if('serviceWorker' in navigator){
 </div>
 
 <!-- Редактировать — новый единый экран настроек песни (тональность/темп/тап/клик/транспонирование/импорт/разметить). Пока независим от основного экрана — тестируем отдельно. -->
-<div id="editSheet" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:241;flex-direction:column;overflow:hidden;">
-  <div style="padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #202020;flex-shrink:0;">
-    <button onclick="closeEditSheet()" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;flex-shrink:0;">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><polyline points="11,3 5,9 11,15" stroke="#b0aaa4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="font-size:12px;color:#b0aaa4;font-family:'Golos Text',sans-serif;letter-spacing:1px;" id="editSheetBackBtn">НАЗАД</span>
-    </button>
-    <div style="text-align:center;flex:1;min-width:0;overflow:hidden;">
-      <div id="editSheetTitle" style="font-size:12px;color:#f0ece4;font-family:'Golos Text',sans-serif;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-      <div id="editSheetSubtitle" style="font-size:10px;color:#888;letter-spacing:1.5px;text-transform:uppercase;font-family:'Golos Text',sans-serif;margin-top:3px;">Редактировать</div>
+<div id="editSheet" class="es-ov" style="display:none;" onclick="if(event.target===this)closeEditSheet()">
+  <div class="es-modal">
+    <div class="es-hd">
+      <div class="es-hd-t">
+        <div class="es-sub" id="editSheetSubtitle">Редактировать</div>
+        <div class="es-title" id="editSheetTitle"></div>
+      </div>
+      <span id="editSheetSavedTick" style="opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:4px;font-family:'Golos Text',sans-serif;font-size:12px;color:#2dd4bf;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span id="editSheetSavedTxt">Сохранено</span></span>
+      <button class="es-x" onclick="closeEditSheet()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
-    <div style="width:60px;flex-shrink:0;"></div>
+    <div id="editSheetContent" class="es-body"></div>
+    <div class="es-ft">
+      <button class="es-del" id="editSheetDelBtn" onclick="delFromPanelRep()"></button>
+      <button class="ui-primary" id="editSheetDoneBtn" onclick="closeEditSheet()">Готово</button>
+    </div>
   </div>
-  <div id="editSheetContent" style="flex:1;min-height:0;overflow-y:auto;padding:20px 20px calc(24px + env(safe-area-inset-bottom, 0px));"></div>
 </div>
 
 <!-- Device Role Sheet — выбор роли устройства при входе в Live -->
@@ -9395,6 +9524,9 @@ function closeLiveMyMixSheet(){
   history.back();
 }
 
+// Иконки Lucide (lucide.dev, ISC) — используются в новых экранах
+var LUCIDE={"x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "minus": "<path d=\"M5 12h14\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "metronome": "<path d=\"M12 11.4V9.1\"/><path d=\"m12 17 6.59-6.59\"/><path d=\"m15.05 5.7-.218-.691a3 3 0 0 0-5.663 0L4.418 19.695A1 1 0 0 0 5.37 21h13.253a1 1 0 0 0 .951-1.31L18.45 16.2\"/><circle cx=\"20\" cy=\"9\" r=\"2\"/>", "clipboard-paste": "<path d=\"M12 14h8\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v2.37\"/><path d=\"m17 17 3-3-3-3\"/><path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "trash-2": "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>", "audio-lines": "<path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/>", "upload": "<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "user-plus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "maximize-2": "<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>"};
+function lic(n,sz,extra){return '<svg width="'+(sz||18)+'" height="'+(sz||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'>'+(LUCIDE[n]||'')+'</svg>';}
 // ===== Редактировать (новый единый экран настроек песни) =====
 function refreshEditSheetIfOpen(){
   var sheet=document.getElementById('editSheet');
@@ -9443,58 +9575,59 @@ function _hideEditSheet(){
 }
 function rEditSheet(){
   var s=findR(panel.id);if(!s)return;
+  var en=LANG==='en';
   var c=document.getElementById('editSheetContent');
   var trVal=(s.chordProTranspose>0?'+':'')+(s.chordProTranspose||0);
   var titleEl=document.getElementById('editSheetTitle');
-  if(titleEl) titleEl.textContent=s.title||'';
-  var backBtnEl=document.getElementById('editSheetBackBtn');
-  if(backBtnEl) backBtnEl.textContent=LANG==='en'?'BACK':'НАЗАД';
+  if(titleEl) titleEl.textContent=s.title||(en?'New song':'Новая песня');
   var subtitleEl=document.getElementById('editSheetSubtitle');
-  if(subtitleEl) subtitleEl.textContent=LANG==='en'?'Edit':'Редактировать';
+  if(subtitleEl) subtitleEl.textContent=en?'Edit song':'Редактировать песню';
+  var st=document.getElementById('editSheetSavedTxt');if(st)st.textContent=en?'Saved':'Сохранено';
+  var delB=document.getElementById('editSheetDelBtn');
+  if(delB) delB.innerHTML=lic('trash-2',16)+'<span>'+(en?'Delete from repertoire':'Удалить из репертуара')+'</span>';
+  var doneB=document.getElementById('editSheetDoneBtn');if(doneB)doneB.textContent=en?'Done':'Готово';
+  // Сохраняем фокус/курсор в полях названия и исполнителя при перерисовке
+  var ae=document.activeElement,keep=null;
+  if(ae&&(ae.id==='editSheetTitleInput'||ae.id==='editSheetArtistInput'))keep={id:ae.id,a:ae.selectionStart,b:ae.selectionEnd};
+  var hasTrack=!!(s.trackData||s.trackUrl||s.trackName);
+  var stars=[1,2,3,4,5].map(function(n){
+    var on=(s.rating||0)>=n;
+    return '<button onclick="setSongRating('+n+')" aria-label="'+n+'" style="color:'+(on?'#f2c94c':'#4a4a52')+'">'+lic('star',22,on?' fill="currentColor"':'')+'</button>';
+  }).join('');
   c.innerHTML=
-    '<div style="display:flex;align-items:center;gap:8px;">'
-    +'<div class="fl" style="margin-top:0;flex:1;">'+t('title')+'</div>'
-    +'<span id="editSheetSavedTick" style="opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:4px;font-family:Golos Text,sans-serif;font-size:10px;color:#2dd4bf;letter-spacing:0.5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'+(LANG==='en'?'Saved':'Сохранено')+'</span>'
-    +'</div>'
-    +'<input class="fi" id="editSheetTitleInput" value="'+esc(s.title||'')+'" oninput="editSheetUpdateField(\'title\',this.value)" onchange="editSheetUpdateField(\'title\',this.value)" placeholder="'+t('phTitle')+'">'
-    +'<div class="fl">'+t('artist')+'</div>'
-    +'<input class="fi" id="editSheetArtistInput" value="'+esc(s.artist||'')+'" oninput="editSheetUpdateField(\'artist\',this.value)" onchange="editSheetUpdateField(\'artist\',this.value)" placeholder="'+t('phArtist')+'">'
-    +'<div class="cb" style="margin-top:14px;"><div class="cl">'+t('key')+'</div><div class="cr">'
-    +'<button class="cbtn" onclick="shiftKey(-1);rEditSheet();">−</button><div class="cv">'+esc(s.key)+'</div><button class="cbtn" onclick="shiftKey(+1);rEditSheet();">+</button>'
+    '<div class="es-sec"><div class="es-g2">'
+      +'<div><div class="ui-sl">'+t('title')+'</div><input class="ui-inp" id="editSheetTitleInput" value="'+esc(s.title||'').replace(/"/g,'&quot;')+'" oninput="editSheetUpdateField(\'title\',this.value)" onchange="editSheetUpdateField(\'title\',this.value)" placeholder="'+t('phTitle')+'"></div>'
+      +'<div><div class="ui-sl">'+t('artist')+'</div><input class="ui-inp" id="editSheetArtistInput" value="'+esc(s.artist||'').replace(/"/g,'&quot;')+'" oninput="editSheetUpdateField(\'artist\',this.value)" onchange="editSheetUpdateField(\'artist\',this.value)" placeholder="'+t('phArtist')+'"></div>'
     +'</div></div>'
-    +'<div class="cb" style="margin-top:10px;"><div class="cl">'+t('tempo')+'</div><div class="cr">'
-    +'<button class="cbtn" onpointerdown="tempoHold(event,-1,1)">−</button><div class="cv">'+s.tempo+'</div><button class="cbtn" onpointerdown="tempoHold(event,1,1)">+</button>'
+    +'<div class="es-sec"><div class="es-g2">'
+      +'<div class="ui-card"><span class="lb">'+t('key')+'</span><div class="ui-step"><button onclick="shiftKey(-1);rEditSheet();" aria-label="−">'+lic('minus',16)+'</button><b>'+esc(s.key)+'</b><button onclick="shiftKey(+1);rEditSheet();" aria-label="+">'+lic('plus',16)+'</button></div></div>'
+      +'<div class="ui-card"><span class="lb">'+(en?'Tempo':'Темп')+'</span><div style="display:flex;gap:6px;align-items:center;">'
+        +'<div class="ui-step"><button onpointerdown="tempoHold(event,-1,1)" aria-label="−">'+lic('minus',16)+'</button><b>'+s.tempo+'</b><button onpointerdown="tempoHold(event,1,1)" aria-label="+">'+lic('plus',16)+'</button></div>'
+        +'<button class="ui-ib" onclick="tapTempo();rEditSheet();" title="'+(en?'Tap tempo':'Настучать темп')+'">'+lic('hand',17)+'</button>'
+        +'<button class="ui-ib'+(metrOn?' on':'')+'" id="editSheetMetrBtn" onclick="toggleMetronome();rEditSheet();" title="'+(en?'Metronome':'Метроном')+'">'+lic('metronome',17)+'</button>'
+      +'</div></div>'
     +'</div></div>'
-    +'<div class="cb" style="margin-top:10px;flex-direction:column;align-items:center;gap:8px;"><div class="cl">'+(LANG==='en'?'Rating':'Оценка')+'</div>'
-    +'<div style="display:flex;justify-content:center;width:100%;gap:6px;">'+[1,2,3,4,5].map(function(n){
-      var filled=(s.rating||0)>=n;
-      return '<button onclick="setSongRating('+n+')" style="background:none;border:none;padding:2px;cursor:pointer;"><svg width="26" height="26" viewBox="0 0 24 24" fill="'+(filled?'#e8b978':'none')+'" stroke="'+(filled?'#e8b978':'var(--mu2)')+'" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>';
-    }).join('')+'</div></div>'
-    +'<div class="cb" style="margin-top:10px;"><div class="cl">'+(LANG==='en'?'Chord transpose':'Транспонирование аккордов')+'</div><div class="cr">'
-    +'<button class="cbtn" onclick="editSheetTranspose(-1)">−</button><div class="cv" id="editSheetTrVal">'+trVal+'</div><button class="cbtn" onclick="editSheetTranspose(+1)">+</button>'
+    +'<div class="es-sec"><div class="ui-sl">'+(en?'Chords':'Аккорды')+'</div><div class="es-g2">'
+      +'<div class="ui-card"><span class="lb">'+(en?'Transpose':'Транспонировать')+'</span><div class="ui-step"><button onclick="editSheetTranspose(-1)" aria-label="−">'+lic('minus',16)+'</button><b id="editSheetTrVal">'+trVal+'</b><button onclick="editSheetTranspose(+1)" aria-label="+">'+lic('plus',16)+'</button></div></div>'
+      +'<div class="ui-card"><span class="lb">'+(en?'Show chords':'Показывать аккорды')+'</span><button class="ui-tg'+(s.hideChords?'':' on')+'" id="editSheetChordsToggle" onclick="toggleShowChords();" aria-label="'+(en?'Show chords':'Показывать аккорды')+'"><span></span></button></div>'
     +'</div></div>'
-    +'<div class="cb" style="margin-top:10px;"><div class="cl">'+(LANG==='en'?'Show chords':'Показывать аккорды')+'</div><div class="cr">'
-    +'<button id="editSheetChordsToggle" onclick="toggleShowChords();" style="width:44px;height:26px;border-radius:13px;border:none;background:'+(s.hideChords?'var(--s3)':'#2dd4bf')+';position:relative;cursor:pointer;flex-shrink:0;"><span style="position:absolute;top:2px;left:'+(s.hideChords?'2px':'20px')+';width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;"></span></button>'
+    +'<div class="es-sec"><div class="es-g2">'
+      +'<div><div class="ui-sl">'+(en?'Audio':'Аудио')+'</div>'
+        +(hasTrack
+          ?'<div class="es-aud"><div class="ui-ib" style="cursor:default;background:#2e2e34;">'+lic('audio-lines',17)+'</div>'
+            +'<div class="nm"><div>'+esc(s.trackName||(en?'Track loaded':'Трек загружен'))+'</div><div>'+(s.duration?fmtTime(s.duration):'&nbsp;')+'</div></div>'
+            +'<button class="ui-ib" onclick="triggerTrackUpload('+s.id+')" title="'+(en?'Replace':'Заменить')+'">'+lic('refresh-cw',16)+'</button>'
+            +'<button class="ui-ib danger" onclick="removeTrack('+s.id+');setTimeout(rEditSheet,50);" title="'+(en?'Delete':'Удалить')+'">'+lic('trash-2',16)+'</button></div>'
+            +((s.trackData||s.trackUrl)?'<button class="ui-btn" style="margin-top:8px;" onclick="closeEditSheet();enterLyricsTapMode();">'+lic('list-checks',16)+(en?'Tap sections':'Разметить части')+'</button>':'')
+          :'<button class="ui-btn" style="height:58px;" onclick="triggerTrackUpload('+s.id+')">'+lic('upload',16)+(en?'Load audio':'Загрузить аудио')+'</button>')
+      +'</div>'
+      +'<div><div class="ui-sl">'+(en?'Rating':'Оценка')+'</div><div class="ui-card" style="justify-content:flex-start;"><div class="ui-stars">'+stars+'</div></div></div>'
     +'</div></div>'
-    +(s.trackData||s.trackUrl||s.trackName
-      ? '<div style="display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--s2);border-radius:10px;padding:10px 12px;">'
-        +'<span style="flex-shrink:0;color:var(--mu);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>'
-        +'<span style="flex:1;min-width:0;display:flex;flex-direction:column;">'
-          +'<span style="font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+esc(s.trackName||(LANG==='en'?'Track loaded':'Трек загружен'))+'</span>'
-          +(s.duration?'<span style="font-size:10px;color:var(--mu2);margin-top:1px;">'+fmtTime(s.duration)+'</span>':'')
-        +'</span>'
-        +'<button onclick="triggerTrackUpload('+s.id+')" title="'+(LANG==='en'?'Replace':'Заменить')+'" style="background:none;border:none;color:var(--mu);cursor:pointer;padding:4px;display:flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>'
-        +'<button onclick="removeTrack('+s.id+');setTimeout(rEditSheet,50);" title="'+(LANG==='en'?'Delete':'Удалить')+'" style="background:none;border:none;color:#c0392b;cursor:pointer;padding:4px;display:flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>'
-        +'</div>'
-      : '<button onclick="triggerTrackUpload('+s.id+')" style="width:100%;margin-top:14px;height:44px;background:var(--s2);border:none;border-radius:10px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'+(LANG==='en'?'Load audio':'Загрузить аудио')+'</button>')
-    +'<div style="display:flex;gap:8px;margin-top:14px;">'
-    +'<button onclick="tapTempo();rEditSheet();" style="flex:1;height:44px;background:var(--s2);border:none;border-radius:8px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">TAP</button>'
-    +'<button id="editSheetMetrBtn" onclick="toggleMetronome();rEditSheet();" style="flex:1;height:44px;background:var(--s2);border:none;border-radius:8px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">'+(LANG==='en'?'Click':'Клик')+'</button>'
-    +'</div>'
-    +'<button onclick="closeEditSheet();openImportModal('+s.id+');" style="width:100%;margin-top:16px;height:44px;background:var(--s1);border:none;border-radius:10px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">'+(LANG==='en'?'Import from text':'Импорт из текста')+'</button>'
-    +((s.trackData||s.trackUrl)?'<button onclick="closeEditSheet();enterLyricsTapMode();" style="width:100%;margin-top:8px;height:44px;background:transparent;border:1px solid var(--br);border-radius:8px;color:var(--mu);font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">'+(LANG==='en'?'Tap sections':'Разметить')+'</button>':'')
-    +'<button onclick="closeEditSheet();openLyricsTextEditor('+s.id+');" style="width:100%;margin-top:8px;height:44px;background:transparent;border:1px solid var(--br);border-radius:8px;color:var(--mu);font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">'+(LANG==='en'?'Edit lyrics text':'Редактировать текст')+'</button>'
-    +'<button onclick="delFromPanelRep()" style="width:100%;margin-top:18px;height:40px;background:none;border:none;color:#c0392b;font-family:Golos Text,sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;">'+(LANG==='en'?'Delete from repertoire':'Удалить из репертуара')+'</button>';
+    +'<div class="es-sec" style="margin-bottom:12px;"><div class="ui-sl">'+(en?'Lyrics':'Текст')+'</div><div class="es-g2">'
+      +'<button class="ui-btn" onclick="closeEditSheet();openImportModal('+s.id+');">'+lic('clipboard-paste',16)+(en?'Import from text':'Импорт из текста')+'</button>'
+      +'<button class="ui-btn" onclick="closeEditSheet();openLyricsTextEditor('+s.id+');">'+lic('pencil',16)+(en?'Edit lyrics':'Редактировать текст')+'</button>'
+    +'</div></div>';
+  if(keep){var ki=document.getElementById(keep.id);if(ki){ki.focus();try{ki.setSelectionRange(keep.a,keep.b);}catch(e){}}}
 }
 var _editSheetTickTimer=null;
 var _editSheetSaveDebounce=null;
