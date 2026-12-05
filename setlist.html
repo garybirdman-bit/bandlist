@@ -7547,13 +7547,13 @@ function filterSiteJunk(lines){
 }
 
 function isChordToken(w){
-  return /^[A-Ga-g][#b]?(?:m|maj7?|min|dim|aug|sus[24]?|add\d?|\d)*(?:\/[A-Ga-g][#b]?)?$/.test(w);
+  return /^[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|\d)*(?:\/[A-G][#b]?)?$/.test(w);
 }
 function isChordLine(line){
   var trimmed=line.trim();
   if(!trimmed) return false;
   // Must start with a chord token (capital letter chord)
-  if(!/^[A-Ga-g]/.test(trimmed)) return false;
+  if(!/^[A-G]/.test(trimmed)) return false;
   var words=trimmed.split(/\s+/).filter(function(w){return w.length>0;});
   if(!words.length) return false;
   // ALL words must be chord tokens
@@ -7564,12 +7564,83 @@ function extractChordsFromLine(line){
   return line.trim().split(/\s+/).filter(function(w){return isChordToken(w);});
 }
 
+/* Song boundaries for "Import from text": a page copied from a chords site
+   carries menus, ads and comments around the song. Find where the song
+   itself starts and ends; inside it nothing is dropped by keyword, so lyric
+   lines that happen to contain words like "закрыть" stay. */
+function _imSectionLine(t){
+  return /^\[([^\]]+)\]:?$/.test(t)||/^\|([^|]+)\|:?$/.test(t)&&!_imBarLine(t)
+    ||/^(куплет|припев|интро|вступление|проигрыш|бридж|соло|аутро|кода|пре-хорус|verse|chorus|intro|bridge|solo|outro|coda|pre)[\s:\d]*:?$/i.test(t);
+}
+function _imChordBits(str){
+  return str.split(/[\s|]+/).filter(function(x){
+    return x&&!/^[{}()\[\]]*x\d+[)\]]*$/i.test(x)&&!/^\d+x$/i.test(x)&&!/^[{}()\[\]\-–—]+$/.test(x)&&!/^N\.?C\.?$/i.test(x);
+  });
+}
+function _imBarLine(t){
+  if(!/^\|/.test(t))return false;
+  var b=_imChordBits(t);return b.length>0&&b.every(isChordToken);
+}
+function _imLabeledChords(t){
+  var m=t.match(/^([A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё .\-]{1,24}?)\s*:\s*(.+)$/);
+  if(!m)return false;
+  if(/^(tuning|key|capo|тональность|строй|каподастр|strumming|бой)/i.test(m[1]))return false;
+  var b=_imChordBits(m[2]);return b.length>0&&b.every(isChordToken);
+}
+function _imLyricLine(t){
+  if(!t||isChordLine(t)||_imSectionLine(t))return false;
+  return t.split(/\s+/).filter(function(w){return /[A-Za-zА-Яа-яЁё]{2,}/.test(w);}).length>=2;
+}
+function _imInlineChordPro(t){
+  return /\[[A-G][#b]?[^\]]{0,8}\]/.test(t)&&/[A-Za-zА-Яа-яЁё]{2,}/.test(t.replace(/\[[^\]]*\]/g,''));
+}
+function _imJunkInSong(t){
+  return /^https?:\/\//i.test(t)||/(^|\s)[a-z0-9-]+\.(ru|com|net|org|io|co|company|info|me|pro|online|shop|site|рф)(\/\S*)?$/i.test(t)
+    ||/^(реклама|узнать больше|ad|advertisement|sponsored|x)$/i.test(t);
+}
+function findSongBounds(lines){
+  var T=lines.map(function(l){return (l||'').replace(/\u00a0/g,' ').trim();});
+  function nextNonEmpty(i){for(var k=i+1;k<T.length&&k<=i+2;k++){if(T[k])return k;}return -1;}
+  var first=-1,last=-1;
+  for(var i=0;i<T.length;i++){
+    var t=T[i];if(!t)continue;
+    var endAt=-1;
+    if(isChordLine(t)){
+      var j=nextNonEmpty(i);
+      while(j>=0&&isChordLine(T[j]))j=nextNonEmpty(j);
+      if(j>=0&&_imLyricLine(T[j]))endAt=j;
+    }else if(_imLabeledChords(t)||_imBarLine(t)||_imInlineChordPro(t)){
+      endAt=i;
+    }
+    if(endAt<0)continue;
+    if(first<0)first=i;
+    if(endAt>last)last=endAt;
+  }
+  if(first<0)return null;
+  // a section title just above the first chords belongs to the song
+  for(var b=first-1,seen=0;b>=0&&seen<2;b--){
+    if(!T[b])continue;seen++;
+    if(_imSectionLine(T[b])){first=b;break;}
+  }
+  // a few unchorded lines right after the last chords (a closing line) stay
+  for(var e=last+1,added=0;e<T.length&&added<4;e++){
+    if(!T[e])break;
+    if(!_imLyricLine(T[e])&&!_imSectionLine(T[e]))break;
+    if(/аппликатур|аккорд\s+[A-G]|please rate|comments|related tabs/i.test(T[e]))break;
+    last=e;added++;
+  }
+  return [first,last];
+}
 function parseChordProText(raw){
   var result={form:[],lyrics:'',chordBlocks:[],title:'',artist:''};
   var rawLines=raw.split('\n');
 
   // Detect title/artist
-  for(var li=0;li<Math.min(rawLines.length,40);li++){
+  for(var ug=0;ug<Math.min(rawLines.length,40);ug++){
+    var um=rawLines[ug].trim().match(/^(.{2,80}?)\s+(?:ukulele\s+)?(?:chords|tab|tabs)\s+by\s+(.{2,80})$/i);
+    if(um){result.title=um[1].trim();result.artist=um[2].trim();break;}
+  }
+  for(var li=0;!result.title&&li<Math.min(rawLines.length,40);li++){
     var rl=rawLines[li].trim();
     var sepMatch=rl.match(/^(.+)\s+[—–]\s+(.+?)(?:,\s*(?:аккорды|chords|tabs|текст).*)?$/);
     if(!sepMatch){
@@ -7592,7 +7663,10 @@ function parseChordProText(raw){
     }
   }
 
-  var lines=filterSiteJunk(rawLines);
+  var bounds=findSongBounds(rawLines);
+  var lines=bounds
+    ? rawLines.slice(bounds[0],bounds[1]+1).filter(function(l){return !_imJunkInSong(l.replace(/\u00a0/g,' ').trim());})
+    : filterSiteJunk(rawLines);
   var currentSection=null;
   var currentLyrics=[];
   var currentChords=[];
@@ -7633,11 +7707,10 @@ function parseChordProText(raw){
 
   // Merge amdm chord line + text line into [Am]text format
   function mergeChordLineWithText(chordLine, textLine){
-    var chordPattern=/([A-Ga-g][#b]?(?:m|maj7?|min|dim|aug|sus[24]?|add\d|\d)*(?:\/[A-Ga-g][#b]?)?)/g;
     var chords=[];
-    var m;
-    while((m=chordPattern.exec(chordLine))!==null){
-      chords.push({chord:m[1],pos:m.index});
+    var m,tokRe=/\S+/g;
+    while((m=tokRe.exec(chordLine))!==null){
+      if(isChordToken(m[0])) chords.push({chord:m[0],pos:m.index});
     }
     if(!chords.length) return textLine;
     chords.forEach(function(c){
@@ -7649,14 +7722,19 @@ function parseChordProText(raw){
     // Find next word start at or after pos in text
     function nextWordStart(text, pos){
       pos=Math.min(pos, text.length);
-      // If we're already at a non-space char, return pos
-      if(pos<text.length && text[pos]!==' ') return pos;
+      // Inside a word: copied sites lose a few spaces of alignment, so a chord
+      // within the first letters goes to the word start (no gap mid-word);
+      // deeper into a long word, keep the syllable
+      if(pos<text.length && text[pos]!==' '){
+        var ws=pos;while(ws>0&&text[ws-1]!==' ')ws--;
+        return (pos-ws<=3)?ws:pos;
+      }
       // Otherwise find next non-space
       while(pos<text.length && text[pos]===' ') pos++;
       return pos;
     }
 
-    var text=textLine;
+    var text=textLine.replace(/\s+$/,'');
     // Build insertions at word boundaries
     var insertions=[];
     chords.forEach(function(c){
@@ -7724,7 +7802,7 @@ function parseChordProText(raw){
       // стоит ближе всего к тексту и обычно и есть та самая построчная разметка),
       // чтобы аккорды встали именно там, где были на исходном сайте, а не просто
       // свалились отдельным плоским списком без позиций
-      if(j<lines.length&&lines[j].trim()&&!/^[ebgdaEBGDA]--/.test(lines[j].trim())&&!/^И далее:/.test(lines[j].trim())){
+      if(j<lines.length&&lines[j].trim()&&!_imSectionLine(lines[j].trim())&&!_imBarLine(lines[j].trim())&&!/^[ebgdaEBGDA]--/.test(lines[j].trim())&&!/^И далее:/.test(lines[j].trim())){
         // Если аккордовых строк подряд несколько (редкий случай) — все, кроме
         // последней, всё равно добавляем в список аккордов секции без позиций
         for(var k=i;k<j-1;k++){
@@ -7732,10 +7810,15 @@ function parseChordProText(raw){
             if(currentChords.indexOf(ch)<0)currentChords.push(ch);
           });
         }
-        var lastChordLine=lines[j-1]!==undefined?lines[j-1]:lines[i];
+        var lc=j-1;while(lc>i&&!lines[lc].trim())lc--;
+        var lastChordLine=lines[lc];
         currentLyrics.push(mergeChordLineWithText(lastChordLine,lines[j]).trim());
         i=j+1;
       } else {
+        // chords with no words under them (an ending, a turnaround): keep them
+        for(var q=i;q<j;q++){
+          if(lines[q].trim()) currentLyrics.push(mergeChordLineWithText(lines[q],''));
+        }
         i=j;
       }
       continue;
