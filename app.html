@@ -10,6 +10,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Bandlist</title>
@@ -588,6 +590,23 @@ body.guest-readonly [data-leader-only]{display:none!important;}
   .evx-grid{grid-template-columns:400px minmax(0,560px);gap:28px;}
 }
 @media (min-width:1200px){.evx-grid{grid-template-columns:420px minmax(0,600px);}}
+/* ===== Меню действий ⋮ ===== */
+.row-action-sheet{background:#1a1a1e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-top:1px solid rgba(255,255,255,.08)!important;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px))!important;}
+.row-action-sheet-handle{margin:0 auto 10px!important;background:rgba(255,255,255,.2)!important;}
+.row-action-sheet-title{font-size:13px!important;font-weight:500!important;color:#86868f!important;padding:0 20px 8px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row-action-item{padding:14px 22px!important;font-size:15px!important;gap:14px!important;color:#ececf0!important;}
+.row-action-item svg{color:#a9a9b2;width:18px;height:18px;}
+.row-action-item:hover{background:rgba(255,255,255,.05);}
+.row-action-item.danger,.row-action-item.danger svg{color:#e0574a!important;}
+.row-action-sep{height:1px;background:rgba(255,255,255,.07);margin:4px 0;}
+.row-action-sheet-overlay.as-menu{background:transparent!important;}
+.row-action-sheet.as-menu{bottom:auto!important;right:auto!important;width:240px!important;transform:none!important;transition:none!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:12px!important;padding:6px!important;box-shadow:0 12px 32px rgba(0,0,0,.5)!important;display:none;}
+.row-action-sheet.as-menu.open{display:block;}
+.row-action-sheet.as-menu .row-action-sheet-handle{display:none;}
+.row-action-sheet.as-menu .row-action-sheet-title{padding:6px 10px 6px!important;font-size:12px!important;text-align:left!important;}
+.row-action-sheet.as-menu .row-action-item{padding:9px 10px!important;font-size:14px!important;border-radius:8px;gap:10px!important;}
+.row-action-sheet.as-menu .row-action-item svg{width:16px;height:16px;}
+.row-action-sheet.as-menu .row-action-sep{margin:4px 6px;}
 /* Репертуар: на телефоне тональность и темп в одну строку; на широком экране — таблица с колонками */
 #viewRep{container-type:inline-size;container-name:rep;}
 .rep-key{width:auto;min-width:36px;white-space:nowrap;text-align:right;}
@@ -5150,26 +5169,51 @@ function repTableCells(s){
 }
 // Универсальный bottom sheet для меню действий над песней (⋮), вместо мелкого
 // прижатого к кнопке дропдауна — как в референсных приложениях (Moises и т.п.)
+// Запоминаем, на что нажали последним — от этой кнопки на широком экране раскрывается меню
+var _rowMenuAnchor=null;
+document.addEventListener('pointerdown',function(e){
+  var b=e.target&&e.target.closest&&e.target.closest('button,[onclick],.row-menu-btn,.pf-more');
+  if(b)_rowMenuAnchor=b;
+},true);
 function openRowActionSheet(title,items){
   var titleEl=document.getElementById("rowActionTitle");
   var itemsEl=document.getElementById("rowActionItems");
-  if(!titleEl||!itemsEl)return;
+  var sheet=document.getElementById("rowActionSheet");
+  if(!titleEl||!itemsEl||!sheet)return;
   titleEl.textContent=title;
   itemsEl.innerHTML="";
-  items.forEach(function(it){
+  items.forEach(function(it,idx){
+    if(it.danger&&idx>0){var sep=document.createElement("div");sep.className="row-action-sep";itemsEl.appendChild(sep);}
     var row=document.createElement("div");
     row.className="row-action-item"+(it.danger?" danger":"");
     row.innerHTML=it.icon+"<span>"+it.label+"</span>";
     row.addEventListener("click",function(){closeRowActionSheet();it.onClick&&it.onClick();});
     itemsEl.appendChild(row);
   });
+  // Широкий экран: компактное меню рядом с кнопкой ⋮ (как контекстное меню на Mac).
+  // Телефон: шторка снизу.
+  var a=_rowMenuAnchor;
+  var useMenu=window.innerWidth>=700&&a&&document.body.contains(a)&&a.getBoundingClientRect().width>0;
+  sheet.classList.toggle("as-menu",!!useMenu);
+  document.getElementById("rowActionOverlay").classList.toggle("as-menu",!!useMenu);
+  sheet.style.removeProperty("left");sheet.style.removeProperty("top");
+  if(useMenu){
+    sheet.style.visibility="hidden";sheet.classList.add("open");
+    var r=a.getBoundingClientRect(),w=sheet.offsetWidth,h=sheet.offsetHeight;
+    var left=Math.min(Math.max(8,r.right-w),window.innerWidth-w-8);
+    var top=r.bottom+6;if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-6);
+    sheet.style.setProperty("left",left+"px","important");sheet.style.setProperty("top",top+"px","important");sheet.style.visibility="";
+  }
   document.getElementById("rowActionOverlay").classList.add("open");
-  document.getElementById("rowActionSheet").classList.add("open");
+  sheet.classList.add("open");
 }
 function closeRowActionSheet(){
   document.getElementById("rowActionOverlay").classList.remove("open");
   document.getElementById("rowActionSheet").classList.remove("open");
 }
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var sh=document.getElementById('rowActionSheet');if(sh&&sh.classList.contains('open'))closeRowActionSheet();}
+});
 function openRepRowMenu(sid,btn){
   var s=findR(sid);if(!s)return;
   var editIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>';
