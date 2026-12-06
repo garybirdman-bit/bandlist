@@ -2135,7 +2135,7 @@ function showStatusPicker(s,noteSq){
     statuses.map(function(st){
       var active=s.status===st.id;
       return '<button data-stid="'+st.id+'" style="height:38px;min-width:0;width:100%;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid '+(active?'var(--tx2)':'transparent')+';background:'+(active?'var(--s2)':'var(--s1)')+';color:'+(active?'#fff':'var(--tx2)')+';font-family:Golos Text,sans-serif;font-size:11px;font-weight:'+(active?'600':'500')+';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;">'+
-              '<div style="width:6px;height:6px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">'+st.label+'</span></button>';
+              '<div style="width:6px;height:6px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">'+esc(st.label)+'</span></button>';
     }).join('')+
     '</div>';
 
@@ -2221,9 +2221,35 @@ var DEF={
   ]
 };
 
+/* Данные группы пишут все участники, поэтому служебные поля (id, цвета, числа)
+   перед выводом приводим к безопасному виду. Нормальные значения не меняются.
+   Обычные тексты здесь не трогаем — они экранируются в месте вывода. */
+function sanitizeData(root){
+  var ID_KEYS={id:1,concertId:1,active:1,status:1};
+  var NUM_KEYS={tempo:1,duration:1,b:1,rating:1,chordProTranspose:1};
+  function cleanId(v){return typeof v==="object"?"":typeof v==="string"?v.replace(/[^A-Za-z0-9_.\-]/g,""):v;}
+  function cleanColor(v){return typeof v==="string"&&/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s%]+\)|var\(--[\w\-]+\)|)$/.test(v)?v:"#aaaaaa";}
+  function cleanNum(v){return typeof v==="number"||typeof v==="boolean"||(typeof v==="string"&&isFinite(Number(v)))?v:0;}
+  (function walk(o){
+    if(!o||typeof o!=="object")return;
+    Object.keys(o).forEach(function(k){
+      var v=o[k];
+      if(v===null||v===undefined)return;
+      if(ID_KEYS[k])o[k]=cleanId(v);
+      else if(k==="color")o[k]=cleanColor(v);
+      else if(NUM_KEYS[k])o[k]=cleanNum(v);
+      else if(k==="songs"&&typeof v==="object")Object.keys(v).forEach(function(i){
+        if(typeof v[i]==="string")v[i]=cleanId(v[i]);else walk(v[i]);
+      });
+      else walk(v);
+    });
+  })(root);
+  return root;
+}
+
 var D;
 try{
-  D=JSON.parse(localStorage.getItem("bandlist_v3"));
+  D=sanitizeData(JSON.parse(localStorage.getItem("bandlist_v3")));
   if(!D||!D.concerts||!D.repertoire)throw 0;
   if(!D.events)D.events=[];
   // version check: if any song still has old chordsBySection but no chordBlocks, migrate
@@ -2653,7 +2679,7 @@ function attachGroupListeners(){
     }
     var localTracks={};
     D.repertoire.forEach(function(s){if(s.trackData)localTracks[s.id]={data:s.trackData,name:s.trackName};});
-    D=remote;
+    D=sanitizeData(remote);
     if(!D.repertoire)D.repertoire=[];
     if(!D.concerts)D.concerts=DEF.concerts;
     if(!D.events)D.events=[];
@@ -2770,9 +2796,9 @@ function renderExistingGroups(){
     var codes=Object.keys(groups);
     var html="";
     codes.forEach(function(code){
-      html+='<div class="group-card" onclick="selectExistingGroup(\''+code+'\')">'+
-        '<div class="group-card-icon">'+code.charAt(0)+'</div>'+
-        '<div class="group-card-info"><h4>'+code+'</h4><span>'+authT("Продолжить","Continue")+'</span></div></div>';
+      html+='<div class="group-card" data-code="'+esc(code)+'" onclick="selectExistingGroup(this.dataset.code)">'+
+        '<div class="group-card-icon">'+esc(code.charAt(0))+'</div>'+
+        '<div class="group-card-info"><h4>'+esc(code)+'</h4><span>'+authT("Продолжить","Continue")+'</span></div></div>';
     });
     wrap.innerHTML=html;
   }).catch(function(){wrap.innerHTML="";});
@@ -2978,15 +3004,14 @@ function renderGmpMembers(members,presence){
     } else {
       meta=LANG==="en"?"Never connected":"Ещё не заходил(а)";
     }
-    var role=m.role||"member";
-    var roleLbl=roleLabels[role]||roleLabels.member;
+    var role=roleLabels.hasOwnProperty(m.role)?m.role:"member";
+    var roleLbl=roleLabels[role];
     // Лидер и админы могут менять роль участников (не самого себя, не лидера)
     var isCreator=window._gmpCreatedBy&&uid===window._gmpCreatedBy;
     var canManage=(currentRole==="leader"||currentRole==="admin")&&currentUser&&uid!==currentUser.uid&&!isCreator;
     var canChangeRole=canManage&&role!=="leader";
-    var nameAttr=esc(name).replace(/['"\\]/g,"");
     var isMe=currentUser&&uid===currentUser.uid;
-    return '<div class="gmp-member-row'+(canManage?' click':'')+'"'+(canManage?' onclick="openMemberMenu(\''+uid+'\',\''+role+'\',\''+nameAttr+'\')"':'')+'>'+
+    return '<div class="gmp-member-row'+(canManage?' click':'')+'"'+(canManage?' data-uid="'+esc(uid)+'" data-role="'+role+'" data-name="'+esc(name)+'" onclick="openMemberMenu(this.dataset.uid,this.dataset.role,this.dataset.name)"':'')+'>'+
       '<div class="gmp-avatar" style="'+avStyle(name)+'">'+esc(initial)+'<div class="gmp-status-dot '+(isOnline?'online':'offline')+'"></div></div>'+
       '<div class="gmp-member-info"><div class="gmp-member-name">'+esc(name)+(isMe?' <span class="pf-me">'+(LANG==="en"?"(you)":"(ты)")+'</span>':'')+'</div><div class="gmp-member-meta">'+meta+'</div></div>'+
       '<div class="pf-role pf-role-'+role+'">'+roleLbl+(canManage?'<span class="chev">›</span>':'')+'</div>'+
@@ -3131,11 +3156,11 @@ function renderGmpGroupsList(){
         var isActive=code===currentGroupId;
         var name=names[i]||(LANG==="en"?"Group":"Группа");
         window._gmpGroupMetas[code]={name:name,createdBy:metas[i].createdBy};
-        return '<div class="gmp-grp-row'+(isActive?'':' click')+'"'+(isActive?'':' onclick="gmpSwitchGroup(\''+code+'\')"')+'>'+
+        return '<div class="gmp-grp-row'+(isActive?'':' click')+'"'+(isActive?'':' data-code="'+esc(code)+'" onclick="gmpSwitchGroup(this.dataset.code)"')+'>'+
           '<div class="gmp-grp-ico" style="'+avStyle(name)+'">'+esc(name.charAt(0).toUpperCase())+'</div>'+
           '<div class="gmp-grp-info"><div class="gmp-grp-name">'+esc(name)+'</div>'+(isActive?'<div class="gmp-grp-code">'+(LANG==="en"?"Current group":"Текущая группа")+'</div>':'')+'</div>'+
           (isActive?'<span class="pf-grp-check">'+check+'</span>':'')+
-          '<button class="pf-more" onclick="event.stopPropagation();openGroupMenu(\''+code+'\')" title="'+(LANG==="en"?"More":"Ещё")+'">'+dots+'</button>'+
+          '<button class="pf-more" data-code="'+esc(code)+'" onclick="event.stopPropagation();openGroupMenu(this.dataset.code)" title="'+(LANG==="en"?"More":"Ещё")+'">'+dots+'</button>'+
         '</div>';
       }).join("");
     });
@@ -3483,7 +3508,7 @@ function updateProfileAvatar(){
   var btn=document.getElementById("profileAvatarBtn");
   if(!btn)return;
   if(currentUser&&currentUser.photoURL){
-    btn.innerHTML='<img src="'+currentUser.photoURL+'" alt="">';
+    btn.innerHTML='<img src="'+esc(currentUser.photoURL)+'" alt="">';
   } else {
     var name=(currentUser&&(currentUser.displayName||currentUser.email))||"";
     btn.textContent=name?name.charAt(0).toUpperCase():"И";
@@ -3598,7 +3623,7 @@ function bootstrapApp(){
 function secs(){return D.sections[D.active]||[];}
 function findR(id){return D.repertoire.find(function(s){return +s.id===+id;});}
 function findSecOf(sid){return secs().find(function(sec){return sec.songs.some(function(s){return s===sid;});});}
-function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 
 /* VIEW SWITCHING */
 function updateSetlistDuration(){
@@ -4133,7 +4158,7 @@ function toggleConcertPicker(){
   var items=[{id:null,name:LANG==='en'?'— None —':'— Нет —'}].concat(D.concerts.map(function(c){return {id:c.id,name:c.name};}));
   list.innerHTML=items.map(function(it){
     var sel=evSelectedConcertId===it.id;
-    return '<div class="cp-item" onclick="selectConcertOption('+(it.id===null?'null':it.id)+')"><span>'+it.name+'</span>'+(sel?checkSvg:'')+'</div>';
+    return '<div class="cp-item" onclick="selectConcertOption('+(it.id===null?'null':it.id)+')"><span>'+esc(it.name)+'</span>'+(sel?checkSvg:'')+'</div>';
   }).join('');
   list.style.display='block';
 }
@@ -4651,7 +4676,7 @@ function rAddFromModal(searchVal){
     var ddBtn=document.createElement("div");
     ddBtn.id="secPickerBtn";
     ddBtn.style.cssText="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--s1);border:1.5px solid var(--br);border-radius:8px;cursor:pointer;font-family:'Golos Text',sans-serif;font-size:15px;color:var(--tx);user-select:none;";
-    ddBtn.innerHTML='<span id="secPickerLabel">'+(selectedSec?selectedSec.name:'')+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;transition:transform .2s;color:var(--mu);"><polyline points="6,9 12,15 18,9"/></svg>';
+    ddBtn.innerHTML='<span id="secPickerLabel">'+esc(selectedSec?selectedSec.name:'')+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;transition:transform .2s;color:var(--mu);"><polyline points="6,9 12,15 18,9"/></svg>';
 
     var ddList=document.createElement("div");
     ddList.id="secPickerList";
@@ -5222,7 +5247,8 @@ function openRowActionSheet(title,items){
     if(it.danger&&idx>0){var sep=document.createElement("div");sep.className="row-action-sep";itemsEl.appendChild(sep);}
     var row=document.createElement("div");
     row.className="row-action-item"+(it.danger?" danger":"");
-    row.innerHTML=it.icon+"<span>"+it.label+"</span>";
+    row.innerHTML=it.icon+"<span></span>";
+    row.lastChild.textContent=it.label;
     row.addEventListener("click",function(){closeRowActionSheet();it.onClick&&it.onClick();});
     itemsEl.appendChild(row);
   });
@@ -6318,7 +6344,7 @@ function rEditTab(s){
   editSong={title:s.title,artist:s.artist,key:s.key,tempo:s.tempo,status:s.status,lyrics:s.lyrics};
   pb.innerHTML=
     '<div class="fl" style="margin-top:0">'+t('status')+'</div>'
-    +'<div class="status-row">'+getStatuses().map(function(st){var active=s.status===st.id;var c=st.color;var stl=active?'background:'+hexToRgba(c,.15)+';border-color:'+c+';color:'+c+';':'';return '<button class="st-btn" style="'+stl+'" onclick="editStatus(\''+st.id+'\')">'+st.label+'</button>';}).join("")+'</div>'
+    +'<div class="status-row">'+getStatuses().map(function(st){var active=s.status===st.id;var c=st.color;var stl=active?'background:'+hexToRgba(c,.15)+';border-color:'+c+';color:'+c+';':'';return '<button class="st-btn" style="'+stl+'" onclick="editStatus(\''+st.id+'\')">'+esc(st.label)+'</button>';}).join("")+'</div>'
     +'<div class="fl">'+t('title')+'</div><input class="fi" value="'+esc(s.title)+'" oninput="editSong.title=this.value">'
     +'<div class="fl">'+t('artist')+'</div><input class="fi" value="'+esc(s.artist)+'" oninput="editSong.artist=this.value">'
     +'<div class="fl">'+t('tempoBPM')+'</div><input class="fi" type="number" value="'+s.tempo+'" oninput="editSong.tempo=+this.value">'
