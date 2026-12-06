@@ -10137,6 +10137,7 @@ function toggleLiveMode(){
       if(cs&&cs.resetBuf) cs.resetBuf();
     });
     liveCardStates={};
+    _dg=null;_dgHide(); // диагностика (временно)
     liveAudioObjs={};
     liveActiveSongIdx=-1;
     detachLiveSync();
@@ -10306,6 +10307,7 @@ function _renderLiveCards(songs, containerId){
         // старт трека на одном таймере с щелчками метронома.
         // Трек загрузить не удалось — возвращаем кнопку и не держим очередь предзагрузки
         function _loadFailed(msg){
+          _dgStep(sid,cardState,'ошибка: '+(msg||'не загрузился'));
           loadStarted=false;loadCallbacks=[];
           playBtn.innerHTML=svgPlay;
           if(msg&&timeEl)timeEl.textContent=msg;
@@ -10323,6 +10325,7 @@ function _renderLiveCards(songs, containerId){
           loadStarted=true;
           // Определяем источник: локальный кэш или Storage URL
           var src=s.trackData||s.trackUrl||null;
+          if(!s.trackData)_dgStep(sid,cardState,'ищу копию трека на устройстве');
           if(!src){
             // Трек не в облаке и не в памяти — берём копию с этого устройства (IndexedDB)
             loadTrackIDB(s.id,function(rec){
@@ -10346,14 +10349,18 @@ function _renderLiveCards(songs, containerId){
           function _decodeTrackSrc(trackSrc){
             try{
               cardState.dbg.loadPct=(trackSrc===s.trackData)?null:0; // для локального трека процент не нужен
+              _dgStep(sid,cardState,String(trackSrc).indexOf('data:')===0?'читаю файл с устройства':'запрашиваю файл из облака');
               _fetchWithProgress(trackSrc,function(pct){
                 cardState.dbg.loadPct=pct;
+                _dgStep(sid,cardState,'скачиваю из облака '+pct+'%','dl');
               }).then(function(ab){
                 cardState.dbg.loadPct=null;
+                _dgStep(sid,cardState,'файл получен ('+(ab.byteLength/1048576).toFixed(1)+' МБ), распаковываю');
                 return getCtx().decodeAudioData(ab);
               }).then(function(buf){
                 trackBuf=buf;
                 cardState.trackDuration=buf.duration;
+                _dgStep(sid,cardState,'трек распакован');
                 // Если у песни изменены тональность/темп — заранее готовим обработчик, чтобы старт был мгновенным
                 if(fxWant().p||fxWant().r!==1){try{ensurePitchWorklet(getCtx()).catch(function(){});}catch(e){}}
                 cardState.dbg.created=true;
@@ -10474,6 +10481,7 @@ function _renderLiveCards(songs, containerId){
           if(!trackBuf){loadTrack(function(){startEverything(offset,noFx);});return;}
           var ctx=getCtx();
           if(ctx.state==='suspended'){
+            _dgStep(sid,cardState,'включаю аудио (было: suspended)');
             ctx.resume().then(function(){startEverything(offset,noFx);});
             return;
           }
@@ -10482,6 +10490,7 @@ function _renderLiveCards(songs, containerId){
           if(needFx&&!ctx._blPitchOk){
             // Обработчик ещё не загружен (первый раз) — грузим и стартуем; не вышло — играем оригинал
             playBtn.innerHTML=svgLoading;
+            _dgStep(sid,cardState,'загружаю обработчик тональности/темпа');
             ensurePitchWorklet(ctx).then(function(){startEverything(offset);}).catch(function(){
               _trackFxShowError(songObj.id);startEverything(offset,true);
             });
@@ -10534,6 +10543,7 @@ function _renderLiveCards(songs, containerId){
           srcNode.start(trackStart, Math.min(trackBuf.duration,offset+lat*fxRate));
           tStartCtx=trackStart-offW;
           cardState.tPlaying=true;
+          _dgStarted(sid,cardState,ctx,trackStart);
           playBtn.innerHTML=svgStop;
           // Обновляем sticky bar немедленно
           var lpBtn=document.getElementById('livePlayerPlayBtn');
@@ -10559,6 +10569,7 @@ function _renderLiveCards(songs, containerId){
 
         playBtn.addEventListener('click',function(e){
           if(e)e.stopPropagation();
+          _dgClick(sid,cardState,songObj.title||'',!!trackBuf,loadStarted);
           if(cardState.tPlaying){stopAll();return;}
           if(loadStarted&&!trackBuf){return;} // загрузка в процессе — игнорируем
           // Показываем индикатор загрузки сразу
@@ -10566,6 +10577,7 @@ function _renderLiveCards(songs, containerId){
           loadTrack(function(){startEverything(tOffset);});
         });
         cardState.togglePlay=function(){
+          _dgClick(sid,cardState,songObj.title||'',!!trackBuf,loadStarted);
           if(cardState.tPlaying){stopAll();return true;}
           if(loadStarted&&!trackBuf){return true;}
           if(!trackBuf) playBtn.innerHTML=svgLoading;
@@ -10805,6 +10817,86 @@ function _renderLiveCards(songs, containerId){
 } // end _renderLiveCards
 var _liveLoadQueue=[];
 var _liveLoadQueueBusy=false;
+// ===== ДИАГНОСТИКА ЗАПУСКА ТРЕКА (временно, удалить после исправления) =====
+// Только смотрит и показывает. Плашка появляется, лишь если трек не стартовал за 1,5 сек.
+var _dg=null;
+function _dgCtxInfo(own){
+  var all=0,run=0;
+  Object.keys(liveCardStates).forEach(function(k){var c=liveCardStates[k]&&liveCardStates[k].cardState;if(c&&c.actx&&c.actx.state!=='closed'){all++;if(c.actx.state==='running')run++;}});
+  return 'аудио этой песни: '+(own&&own.actx?own.actx.state:'не создано')+'; всего контекстов: '+all+', работают: '+run;
+}
+function _dgClick(sid,cs,title,hasBuf,loading){
+  try{
+    if(cs.tPlaying){_dg=null;_dgHide();return;}
+    var dot=document.getElementById('lcLoadDot_'+sid);
+    var lit=!!(dot&&dot.classList.contains('ready'));
+    if(_dg&&_dg.sid===sid&&!_dg.done){_dgStep(sid,cs,'повторное нажатие');return;}
+    if(_dg&&_dg.timer)clearInterval(_dg.timer);
+    _dgHide();
+    var a=_dg={sid:sid,title:title,t0:performance.now(),steps:[],done:false,shown:false};
+    a.head='огонёк: '+(lit?'горит':'не горит')+'; трек в памяти: '+(hasBuf?'да':'НЕТ')+'; загрузка идёт: '+(loading&&!hasBuf?'да':'нет');
+    a.ctx=_dgCtxInfo(cs);
+    if(loading&&!hasBuf)_dgStep(sid,cs,'нажатие пропущено, идёт загрузка'+(cs.dgLast?' ('+cs.dgLast+')':''));
+    a.timer=setInterval(function(){
+      if(_dg!==a||(a.done&&!a.shown)){clearInterval(a.timer);return;}
+      if(!a.done&&performance.now()-a.t0>1500){a.shown=true;}
+      if(a.shown)_dgRender();
+      if(a.done||performance.now()-a.t0>180000)clearInterval(a.timer);
+    },500);
+  }catch(e){}
+}
+function _dgStep(sid,cs,text,key){
+  try{
+    cs.dgLast=text;
+    var a=_dg;if(!a||a.sid!==sid||a.done)return;
+    var t=((performance.now()-a.t0)/1000).toFixed(1);
+    var last=a.steps[a.steps.length-1];
+    if(key&&last&&last.key===key)last.text=text; // проценты — в одной строке
+    else a.steps.push({t:t,text:text,key:key});
+    if(a.shown)_dgRender();
+  }catch(e){}
+}
+// Звук считаем пошедшим, только когда часы аудио реально дошли до начала трека
+function _dgStarted(sid,cs,ctx,trackStart){
+  try{
+    var a=_dg;if(!a||a.sid!==sid||a.done)return;
+    _dgStep(sid,cs,'команда старта отдана (аудио: '+ctx.state+')');
+    var lead=Math.max(0,trackStart-ctx.currentTime),w0=performance.now();
+    var iv=setInterval(function(){
+      if(_dg!==a||a.done||!cs.tPlaying){clearInterval(iv);if(_dg===a&&!a.done){a.done=true;}return;}
+      if(ctx.currentTime>=trackStart){
+        clearInterval(iv);
+        var waited=(performance.now()-a.t0)/1000-lead;
+        _dgStep(sid,cs,'звук пошёл'+(lead>0.5?' (из них отсчёт '+lead.toFixed(1)+' с)':''));
+        a.done=true;
+        if(waited>1.5)a.shown=true;
+        if(a.shown)_dgRender(); else _dgHide();
+      } else if(performance.now()-w0>(lead+1.5)*1000){
+        a.shown=true;
+        _dgStep(sid,cs,'жду аудиовыход: часы звука стоят (аудио: '+ctx.state+')','clock');
+      }
+    },100);
+  }catch(e){}
+}
+function _dgHide(){var el=document.getElementById('dgBox');if(el)el.remove();}
+function _dgRender(){
+  try{
+    var a=_dg;if(!a)return;
+    var el=document.getElementById('dgBox');
+    if(!el){
+      el=document.createElement('div');el.id='dgBox';
+      el.style.cssText='position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 64px);max-width:520px;margin:0 auto;z-index:2147483000;background:rgba(20,20,22,.96);border:1px solid #555;border-radius:12px;padding:10px 12px;color:#ddd;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;';
+      el.onclick=function(){if(_dg){_dg.done=true;_dg.shown=false;}el.remove();};
+      document.body.appendChild(el);
+    }
+    var last=a.steps[a.steps.length-1];
+    var total=a.done&&last?last.t:((performance.now()-a.t0)/1000).toFixed(1);
+    el.textContent='Диагностика · '+a.title+' · '+total+' с\n'+a.head+'\n'+a.ctx+'\n'
+      +a.steps.map(function(x){return x.t+' с — '+x.text;}).join('\n')
+      +'\n(сделайте снимок экрана; нажмите, чтобы скрыть)';
+  }catch(e){}
+}
+// ===== конец диагностики =====
 function _processLiveLoadQueue(){
   if(_liveLoadQueueBusy)return;
   var uniqueKey=_liveLoadQueue.shift();
