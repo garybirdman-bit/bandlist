@@ -2452,9 +2452,13 @@ function genGroupCodeUnique(cb){
    groups/{id}/inviteLinks = {member:ключ, admin:ключ} — текущие ссылки (лидер/админ может сбросить) */
 function ensureInviteLinks(code){
   if(!db||!code)return Promise.reject();
-  return db.ref("groups/"+code+"/inviteLinks").once("value").then(function(sn){
-    var v=sn.val()||{};
-    var canMgr=(currentRole==="leader"||currentRole==="admin");
+  var canMgr=(currentRole==="leader"||currentRole==="admin");
+  function readLink(role){return db.ref("groups/"+code+"/inviteLinks/"+role).once("value").then(function(sn){return sn.val();});}
+  // Админскую ссылку читают только лидер и админы (так же ограничено правилами базы)
+  return Promise.all([readLink("member"),canMgr?readLink("admin"):Promise.resolve(null)]).then(function(r){
+    var v={};
+    if(r[0])v.member=r[0];
+    if(r[1])v.admin=r[1];
     if(v.member&&(v.admin||!canMgr))return v;
     if(!canMgr)return v; // участник видит только то, что уже создано
     var up={};
@@ -2543,10 +2547,8 @@ function joinGroup(code,cb,token){
       var roleP=existingRole?Promise.resolve(existingRole)
         :(!token?Promise.resolve(null)
           :db.ref("groups/"+code+"/invites/"+token).once("value").then(function(iv){
-              var v=iv.val();if(v&&v.role)return v.role;
-              // старые админ-ссылки (до 30.10.2026)
-              return db.ref("groups/"+code+"/adminInvites/"+token).once("value").then(function(a){return a.exists()?"admin":null;}).catch(function(){return null;});
-            }).catch(function(){return null;}));
+              var v=iv.val();return v&&v.role?v.role:null;
+        }).catch(function(){return null;}));
       roleP.then(function(role){
         if(!role){cb&&cb(false,token?"badlink":"needlink");return;}
         var memberData={
@@ -3026,14 +3028,22 @@ function openMemberMenu(uid,role,name){
   var items=[];
   if(role==="member")items.push({icon:icUser,label:en?"Make admin":"Сделать админом",onClick:function(){gmpSetRole(uid,"admin");}});
   if(role==="admin")items.push({icon:icUser,label:en?"Make member":"Сделать участником",onClick:function(){gmpSetRole(uid,"member");}});
-  items.push({icon:icDel,label:en?"Remove from group":"Удалить из группы",danger:true,onClick:function(){gmpRemoveMember(uid,name);}});
+  items.push({icon:icDel,label:en?"Remove from group":"Удалить из группы",danger:true,onClick:function(){gmpRemoveMember(uid,name,role==="admin");}});
   openRowActionSheet(name,items);
 }
 function gmpSetRole(uid,role){
   if(!db||!currentGroupId)return;
-  db.ref("groups/"+currentGroupId+"/members/"+uid+"/role").set(role).catch(function(e){alert((LANG==="en"?"Couldn't change role: ":"Не удалось изменить роль: ")+e.message);});
+  var gid=currentGroupId;
+  db.ref("groups/"+gid+"/members/"+uid+"/role").set(role).then(function(){
+    // role "member" здесь всегда означает, что человек перестал быть админом
+    if(role==="member")_renewAdminLink(gid);
+  }).catch(function(e){alert((LANG==="en"?"Couldn't change role: ":"Не удалось изменить роль: ")+e.message);});
 }
-function gmpRemoveMember(uid,name){
+// Бывший админ мог сохранить админскую ссылку — заменяем её новой
+function _renewAdminLink(gid){
+  resetInviteLink(gid,"admin").catch(function(e){console.error("admin link reset failed",e);});
+}
+function gmpRemoveMember(uid,name,wasAdmin){
   var en=LANG==='en';
   showConfirmSheet(
     (en?'Remove ':'Удалить ')+(name||(en?'this member':'участника'))+(en?' from the group?':' из группы?'),
@@ -3044,7 +3054,7 @@ function gmpRemoveMember(uid,name){
       // Отмечаем как удалённого: по одному коду группы он больше не войдёт
       // (вернуть можно только по новой ссылке «Пригласить как админа»)
       db.ref('groups/'+gid+'/banned/'+uid).set(true).catch(function(){});
-      db.ref('groups/'+gid+'/members/'+uid).remove();
+      db.ref('groups/'+gid+'/members/'+uid).remove().then(function(){if(wasAdmin)_renewAdminLink(gid);});
       db.ref('groups/'+gid+'/presence/'+uid).remove().catch(function(){});
       db.ref('users/'+uid+'/groups/'+gid).remove().catch(function(){});
     }
@@ -3251,16 +3261,20 @@ function _gmpConfirmDelete(code,name,members,moveTo){
     en?"Delete":"Удалить",
     function(){
       var step=moveTo?_gmpMoveSongs(code,moveTo.code):Promise.resolve(0);
-      step.then(function(moved){
+      var folder="groups/"+code+"/tracks/";
+      var trackPaths=moveTo?Promise.resolve([]):db.ref("groups/"+code+"/data/repertoire").once("value").then(function(sn){
+        var v=sn.val()||{};
+        return Object.keys(v).map(function(k){return v[k]&&v[k].trackStoragePath;}).filter(function(p){return typeof p==="string"&&p.indexOf(folder)===0;});
+      }).catch(function(){return [];});
+      Promise.all([step,trackPaths]).then(function(res){
+        var moved=res[0],paths=res[1];
         var updates={};
         Object.keys(members).forEach(function(u){updates["users/"+u+"/groups/"+code]=null;});
         updates["users/"+currentUser.uid+"/groups/"+code]=null;
         updates["groups/"+code]=null;
-        if(!moveTo){
-          try{firebase.storage().ref("groups/"+code+"/tracks").listAll().then(function(res){
-            res.items.forEach(function(it){it.delete().catch(function(){});});
-          }).catch(function(){});}catch(e){}
-        }
+        paths.forEach(function(p){
+          try{firebase.storage().ref(p).delete().catch(function(){});}catch(e){}
+        });
         return db.ref().update(updates).then(function(){
           if(moveTo&&code===currentGroupId){_gmpAfterLeave(code,moveTo.code);}else{_gmpAfterLeave(code);}
           if(moveTo)showUndoToast((en?moved+' songs moved to "':'Перенесено песен: '+moved+' → «')+moveTo.name+(en?'"':'»'));
