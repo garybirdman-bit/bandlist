@@ -957,6 +957,9 @@ textarea.fi.tall{min-height:120px;}
 
 /* MAP SHEET */
 .map-sheet{position:fixed;bottom:0;left:0;right:0;background:#202020;border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
+/* Нижние панели на широком экране: содержимое в центральной колонке до 640px, на телефоне без изменений */
+@media (min-width:700px){#statusPickerSheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet,.map-sheet{padding-left:max(20px,calc((100% - 640px)/2))!important;padding-right:max(20px,calc((100% - 640px)/2))!important;}#statusPickerSheet>div:first-child,#statusMgrSheet>div:first-child,#statusEditSheet>div:first-child,#deviceRoleSheet>div:first-child,#confirmSheet>div:first-child,.map-sheet-handle,.row-action-sheet-handle{display:none!important;}}
+
 .map-sheet.open{transform:translateY(0);}
 .map-sheet-handle{width:36px;height:4px;background:#3a3a46;border-radius:8px;margin:0 auto 12px;}
 .map-sheet-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:10px;}
@@ -2123,19 +2126,19 @@ function showStatusPicker(s,noteSq){
 
   var overlay=document.createElement('div');
   overlay.id='statusPickerOverlay';
-  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:350;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:350;';
   var sheet=document.createElement('div');
   sheet.id='statusPickerSheet';
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));z-index:351;box-shadow:0 -8px 30px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,0.06);';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:351;box-shadow:0 -8px 30px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,0.06);';
 
   var statuses=getStatuses();
   sheet.innerHTML='<div style="width:36px;height:4px;background:rgba(255,255,255,0.3);border-radius:3px;margin:0 auto 16px;"></div>'+
-    '<div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.6);font-family:Golos Text,sans-serif;text-transform:uppercase;margin-bottom:12px;text-align:center;">'+(LANG==='en'?'STATUS':'СТАТУС')+'</div>'+
-    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;">'+
+    '<div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.6);font-family:Golos Text,sans-serif;text-transform:uppercase;margin-bottom:20px;text-align:center;">'+(LANG==='en'?'STATUS':'СТАТУС')+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;">'+
     statuses.map(function(st){
       var active=s.status===st.id;
-      return '<button data-stid="'+st.id+'" style="height:38px;min-width:0;width:100%;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid '+(active?'var(--tx2)':'transparent')+';background:'+(active?'var(--s2)':'var(--s1)')+';color:'+(active?'#fff':'var(--tx2)')+';font-family:Golos Text,sans-serif;font-size:11px;font-weight:'+(active?'600':'500')+';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;">'+
-              '<div style="width:6px;height:6px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">'+esc(st.label)+'</span></button>';
+      return '<button data-stid="'+st.id+'" style="height:46px;min-width:0;width:100%;box-sizing:border-box;padding:0 14px;border-radius:10px;border:1px solid '+(active?'var(--tx2)':'transparent')+';background:'+(active?'var(--s2)':'var(--s1)')+';color:'+(active?'#fff':'var(--tx2)')+';font-family:Golos Text,sans-serif;font-size:14px;font-weight:'+(active?'600':'500')+';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;">'+
+              '<div style="width:10px;height:10px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">'+esc(st.label)+'</span></button>';
     }).join('')+
     '</div>';
 
