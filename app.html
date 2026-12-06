@@ -956,7 +956,7 @@ textarea.fi.tall{min-height:120px;}
 .mc-other {background:#C8C8C8;}
 
 /* MAP SHEET */
-.map-sheet{position:fixed;bottom:0;left:0;right:0;background:#202020;border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
+.map-sheet{position:fixed;bottom:0;left:0;right:0;background:rgba(32,32,34,0.72);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
 /* Нижние панели на широком экране: содержимое в центральной колонке до 640px, на телефоне без изменений */
 @media (min-width:700px){#statusPickerSheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet,.map-sheet{padding-left:max(20px,calc((100% - 640px)/2))!important;padding-right:max(20px,calc((100% - 640px)/2))!important;}#statusPickerSheet>div:first-child,#statusMgrSheet>div:first-child,#statusEditSheet>div:first-child,#deviceRoleSheet>div:first-child,#confirmSheet>div:first-child,.map-sheet-handle,.row-action-sheet-handle{display:none!important;}}
 
@@ -1349,7 +1349,7 @@ textarea.fi.tall{min-height:120px;}
   <div id="rowActionItems"></div>
 </div>
 <div id="statusMgrOverlay" onclick="closeStatusManager()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:300;"></div>
-<div id="statusMgrSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:301;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;">
+<div id="statusMgrSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:301;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#888;text-align:center;margin-bottom:20px;" id="statusMgrTitle">СТАТУСЫ</div>
   <div id="statusMgrList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 auto 16px;max-width:640px;"></div>
@@ -1358,7 +1358,7 @@ textarea.fi.tall{min-height:120px;}
 
 <!-- Add/Edit Status Sheet -->
 <div id="statusEditOverlay" onclick="closeStatusEdit()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:310;"></div>
-<div id="statusEditSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:311;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
+<div id="statusEditSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:311;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;color:#bbb;text-align:center;margin-bottom:20px;" id="statusEditTitle">НОВЫЙ СТАТУС</div>
   <div style="font-size:11px;color:#888;font-family:'Golos Text',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;" id="statusEditNameLbl">НАЗВАНИЕ</div>
@@ -1927,7 +1927,7 @@ function openShareImportSheet(title,text){
   var overlay=document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:600;';
   var sheet=document.createElement('div');
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:601;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:601;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;';
 
   var parsed=parseChordProFromText(text);
   var parsedTitle=title||extractTitleFromChordPro(parsed);
@@ -2129,7 +2129,7 @@ function showStatusPicker(s,noteSq){
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:350;';
   var sheet=document.createElement('div');
   sheet.id='statusPickerSheet';
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:351;box-shadow:0 -8px 30px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,0.06);';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:351;box-shadow:0 -8px 30px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,0.06);';
 
   var statuses=getStatuses();
   sheet.innerHTML='<div style="width:36px;height:4px;background:rgba(255,255,255,0.3);border-radius:3px;margin:0 auto 16px;"></div>'+
@@ -3066,7 +3066,7 @@ function gmpRemoveMember(uid,name,wasAdmin){
 function gmpChangeRole(uid,currentRoleOfMember){
   var en=LANG==='en';
   var sheet=document.createElement('div');
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:400;box-shadow:0 -8px 30px rgba(0,0,0,.4);';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:400;box-shadow:0 -8px 30px rgba(0,0,0,.4);';
   var overlay=document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:399;';
   function close(){document.body.removeChild(sheet);document.body.removeChild(overlay);}
@@ -8758,7 +8758,7 @@ if('serviceWorker' in navigator){
 
 <!-- Device Role Sheet — выбор роли устройства при входе в Live -->
 <div id="deviceRoleOverlay" onclick="closeDeviceRoleSheet()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:230;"></div>
-<div id="deviceRoleSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:231;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
+<div id="deviceRoleSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:231;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#888;text-align:center;margin-bottom:20px;" id="deviceRoleSheetTitle">РОЛЬ УСТРОЙСТВА</div>
   <div style="display:flex;gap:12px;">
@@ -11525,7 +11525,7 @@ function undoLast(){
 
 </body>
 <div id="confirmSheetOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;"></div>
-<div id="confirmSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:24px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:401;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
+<div id="confirmSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.7);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:24px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:401;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div id="confirmSheetMsg" style="font-family:'Golos Text',sans-serif;font-size:16px;color:#fff;text-align:center;margin-bottom:24px;"></div>
   <button id="confirmSheetOk" style="width:100%;padding:14px;background:#c0392b;border:none;border-radius:12px;color:#fff;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;"></button>
