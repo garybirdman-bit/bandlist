@@ -4505,6 +4505,16 @@ function delConcert(id){
     showUndoToast(LANG==='en'?'"'+name+'" deleted':'«'+name+'» удалён');
   });
 }
+function glassStyle(p,cancelB,okB){
+  [].forEach.call(p.querySelectorAll("input"),function(i){
+    var st=i.style;st.background="var(--s1)";st.border="1px solid var(--br)";st.borderRadius="10px";st.padding="12px 14px";st.fontSize="15px";st.color="#fff";st.fontFamily="'Golos Text',sans-serif";st.fontWeight="400";st.outline="none";st.boxSizing="border-box";
+  });
+  [].forEach.call(p.querySelectorAll("div"),function(d){
+    if(d.style.fontSize==="10px"&&d.style.textTransform==="uppercase"){d.style.fontSize="11px";d.style.color="#888";d.style.letterSpacing="1px";}
+  });
+  if(cancelB){var c=cancelB.style;c.background="rgba(255,255,255,0.07)";c.border="none";c.borderRadius="12px";c.color="#bbb";c.fontFamily="'Golos Text',sans-serif";c.fontSize="12px";c.fontWeight="500";c.letterSpacing="1.5px";c.textTransform="uppercase";}
+  if(okB){var o=okB.style;o.background="#fff";o.border="none";o.borderRadius="12px";o.color="#000";o.fontFamily="'Golos Text',sans-serif";o.fontSize="12px";o.fontWeight="600";o.letterSpacing="1.5px";o.textTransform="uppercase";}
+}
 function glassify(ov,ttlEl,btns){
   var z=Math.max(300,parseInt(ov.style.zIndex)||0);
   ov.style.cssText="position:fixed;inset:0;z-index:"+z+";background:rgba(0,0,0,0);display:flex;justify-content:center;align-items:flex-end;";
@@ -4517,6 +4527,7 @@ function glassify(ov,ttlEl,btns){
     btns[0].parentNode.insertBefore(row,btns[0]);
     btns.forEach(function(b){b.style.flex="1";b.style.width="auto";b.style.margin="0";b.style.height="46px";b.style.padding="0 6px";b.style.display="flex";b.style.alignItems="center";b.style.justifyContent="center";row.appendChild(b);});
   }
+  glassStyle(p,btns&&btns[0],btns&&btns[1]);
   ov.appendChild(p);
   ov.addEventListener("mousedown",function(e){if(e.target===ov)ov.remove();});
 }
@@ -7029,6 +7040,7 @@ document.addEventListener("DOMContentLoaded",function(){
   var okBtn=document.getElementById("secDialogOkBtn");
   var cancelBtn=document.getElementById("secDialogCancelBtn");
   var inp=document.getElementById("secDialogInp");
+  var sd=document.getElementById("secDialog");if(sd&&cancelBtn&&okBtn)glassStyle(sd,cancelBtn,okBtn);
   if(okBtn)okBtn.addEventListener("click",secDialogOk);
   if(cancelBtn)cancelBtn.addEventListener("click",secDialogCancel);
   if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter")secDialogOk();});
