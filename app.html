@@ -957,9 +957,10 @@ textarea.fi.tall{min-height:120px;}
 
 /* MAP SHEET */
 .map-sheet{position:fixed;bottom:0;left:0;right:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
-.glass-sheet{width:100%;max-width:640px;box-sizing:border-box;max-height:90%;overflow-y:auto;background:rgba(28,29,31,0.45);-webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));}
-.glass-top{margin:max(12vh,env(safe-area-inset-top,0px)) auto 0;max-height:80%;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px 20px;}
-@media (max-width:699px){.glass-top{width:calc(100% - 24px);}}
+.glass-sheet{width:100%;max-width:640px;box-sizing:border-box;max-height:90%;overflow-y:auto;background:rgba(28,29,31,0.45);-webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.4);}
+.glass-handle{width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;}
+.glass-ttl{font-family:'Golos Text',sans-serif!important;font-size:11px!important;font-weight:600!important;letter-spacing:2px!important;color:#bbb!important;text-align:center!important;text-transform:uppercase;margin-bottom:20px!important;flex:1;}
+@media (min-width:700px){.glass-handle{display:none;}}
 /* Нижние панели на широком экране: содержимое в центральной колонке до 640px, на телефоне без изменений */
 @media (min-width:700px){#statusPickerSheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet,.map-sheet{padding-left:max(20px,calc((100% - 640px)/2))!important;padding-right:max(20px,calc((100% - 640px)/2))!important;}#statusPickerSheet>div:first-child,#statusMgrSheet>div:first-child,#statusEditSheet>div:first-child,#deviceRoleSheet>div:first-child,#confirmSheet>div:first-child,.map-sheet-handle,.row-action-sheet-handle{display:none!important;}}
 
@@ -1298,12 +1299,11 @@ textarea.fi.tall{min-height:120px;}
     <div id="staticAddSec" style="display:none;">
       <button class="add-sec-btn" data-editable onclick="openAddSec()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="addSecBtnTxt">Добавить отделение</span></button>
     </div>
-    <div id="secDialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0);z-index:200;" onclick="if(event.target===this)secDialogCancel()"><div class="glass-sheet glass-top">
-      <div style="font-family:'Golos Text',sans-serif;font-size:22px;color:#fff;margin-bottom:20px;" id="secDialogTitle">Новое отделение</div>
+    <div id="secDialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0);z-index:300;align-items:flex-end;justify-content:center;" onclick="if(event.target===this)secDialogCancel()"><div class="glass-sheet"><div class="glass-handle"></div>
+      <div style="font-family:'Golos Text',sans-serif;font-size:22px;color:#fff;margin-bottom:20px;" class="glass-ttl" id="secDialogTitle">Новое отделение</div>
       <div style="font-size:10px;letter-spacing:2px;color:#b0aaa4;margin-bottom:8px;text-transform:uppercase;" id="secDialogNameLbl">Название</div>
       <input id="secDialogInp" style="width:100%;background:#2a2a2a;border:2px solid var(--tx2);border-radius:8px;color:#fff;padding:12px;font-size:16px;outline:none;box-sizing:border-box;" placeholder="1 отделение">
-      <button id="secDialogOkBtn" style="width:100%;margin-top:16px;padding:14px;background:#fff;border:none;border-radius:8px;color:#111015;font-size:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ДОБАВИТЬ</button>
-      <button id="secDialogCancelBtn" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #32323e;border-radius:8px;color:#888;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ОТМЕНА</button>
+      <div style="display:flex;gap:12px;margin-top:16px;"><button id="secDialogCancelBtn" style="flex:1;height:46px;padding:0 6px;background:none;border:1px solid #32323e;border-radius:8px;color:#888;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ОТМЕНА</button><button id="secDialogOkBtn" style="flex:1;height:46px;padding:0 6px;background:#fff;border:none;border-radius:8px;color:#111015;font-size:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ДОБАВИТЬ</button></div>
     </div></div>
   </div>
 </div>
@@ -4504,11 +4504,18 @@ function delConcert(id){
     showUndoToast(LANG==='en'?'"'+name+'" deleted':'«'+name+'» удалён');
   });
 }
-function glassify(ov,top){
-  var z=ov.style.zIndex||100;
-  ov.style.cssText="position:fixed;inset:0;z-index:"+z+";background:rgba(0,0,0,0);display:flex;justify-content:center;align-items:"+(top?"flex-start":"flex-end")+";";
-  var p=document.createElement("div");p.className="glass-sheet"+(top?" glass-top":"");
+function glassify(ov,ttlEl,btns){
+  var z=Math.max(300,parseInt(ov.style.zIndex)||0);
+  ov.style.cssText="position:fixed;inset:0;z-index:"+z+";background:rgba(0,0,0,0);display:flex;justify-content:center;align-items:flex-end;";
+  var p=document.createElement("div");p.className="glass-sheet";
+  var h=document.createElement("div");h.className="glass-handle";p.appendChild(h);
   while(ov.firstChild)p.appendChild(ov.firstChild);
+  if(ttlEl){ttlEl.className="glass-ttl";}
+  if(btns&&btns.length){
+    var row=document.createElement("div");row.style.cssText="display:flex;gap:12px;margin-top:16px;";
+    btns[0].parentNode.insertBefore(row,btns[0]);
+    btns.forEach(function(b){b.style.flex="1";b.style.width="auto";b.style.margin="0";b.style.height="46px";b.style.padding="0 6px";b.style.display="flex";b.style.alignItems="center";b.style.justifyContent="center";row.appendChild(b);});
+  }
   ov.appendChild(p);
   ov.addEventListener("mousedown",function(e){if(e.target===ov)ov.remove();});
 }
@@ -4535,7 +4542,7 @@ function openConcert(){
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){var name=inp.value.trim();if(!name)return;nConcert.name=name;ov.remove();doSubmitConcert(null);}});
   cancelBtn.addEventListener("click",function(){ov.remove();});
   ov.appendChild(ttl);ov.appendChild(lbl);ov.appendChild(inp);ov.appendChild(okBtn);ov.appendChild(cancelBtn);
-  glassify(ov,true);document.body.appendChild(ov);
+  glassify(ov,ttl,[cancelBtn,okBtn]);document.body.appendChild(ov);
   setTimeout(function(){inp.focus();},100);
 }
 function submitConcert(){doSubmitConcert(null);}
@@ -4563,7 +4570,7 @@ function buildSecModal(title,btnText,defaultName,editId){
   var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;";
   var ttl=document.createElement("div");ttl.style.cssText="font-family:'Golos Text',sans-serif;font-size:22px;font-weight:600;color:#f0ece4;";ttl.textContent=title;
   var cls=document.createElement("button");cls.style.cssText="background:#2a2a2a;border:none;color:#d0ccc4;border-radius:50%;width:32px;height:32px;font-size:13px;cursor:pointer;";cls.textContent="✕";
-  cls.addEventListener("click",function(){ov.remove();});
+  cls.style.display="none";cls.addEventListener("click",function(){ov.remove();});
   hdr.appendChild(ttl);hdr.appendChild(cls);ov.appendChild(hdr);
   // label
   var lbl=document.createElement("div");lbl.style.cssText="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b0aaa4;margin-bottom:7px;";lbl.textContent="Название";ov.appendChild(lbl);
@@ -4581,7 +4588,10 @@ function buildSecModal(title,btnText,defaultName,editId){
   btn.textContent=btnText;
   btn.addEventListener("click",function(){doSubmitSec(ov);});
   ov.appendChild(btn);
-  glassify(ov,true);document.body.appendChild(ov);
+  var cbtn=document.createElement("button");cbtn.textContent=LANG==="en"?"Cancel":"Отмена";
+  cbtn.style.cssText="border:1px solid var(--br);border-radius:8px;background:none;color:var(--mu);font-family:'Golos Text',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;";
+  cbtn.addEventListener("click",function(){ov.remove();});ov.appendChild(cbtn);
+  glassify(ov,ttl,[cbtn,btn]);document.body.appendChild(ov);
   setTimeout(function(){inp.focus();if(editId)inp.select();},100);
 }
 function doSubmitSec(ov){
@@ -4607,7 +4617,7 @@ function openAddSec(){
   inp.value=LANG==="en"?"Section "+n:n+" отделение";
   d.dataset.editId="";
   document.getElementById("secDialogTitle").textContent=LANG==="en"?"New section":"Новое отделение";
-  d.style.display="block";
+  d.style.display="flex";
   setTimeout(function(){inp.focus();inp.select();},100);
 }
 function openRenameSec(secId){
@@ -4617,7 +4627,7 @@ function openRenameSec(secId){
   inp.value=sec.name;
   d.dataset.editId=String(secId);
   document.getElementById("secDialogTitle").textContent=LANG==="en"?"Rename":"Переименовать";
-  d.style.display="block";
+  d.style.display="flex";
   setTimeout(function(){inp.focus();inp.select();},100);
 }
 function secDialogOk(){
@@ -5747,7 +5757,7 @@ function showFormSectionPicker(sid){
   cancelBtn.addEventListener("click",function(){ov.remove();});
   ov.appendChild(cancelBtn);
 
-  glassify(ov,true);document.body.appendChild(ov);
+  glassify(ov,title);document.body.appendChild(ov);
 }
 
 function renderLyricsLine(line){
@@ -6328,7 +6338,7 @@ function showSectionPicker(s){
   cancelBtn.addEventListener("click",function(){ov.remove();});
 
   ov.appendChild(title);ov.appendChild(grid);ov.appendChild(customRow);ov.appendChild(cancelBtn);
-  glassify(ov,true);document.body.appendChild(ov);
+  glassify(ov,title);document.body.appendChild(ov);
 }
 
 function saveCS(sid,fi,val){var s=findR(sid);if(!s)return;if(!s.chordsBySection)s.chordsBySection={};s.chordsBySection[fi]=val;save();}
