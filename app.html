@@ -9696,6 +9696,24 @@ function startSyncClick(){
   },25);
 }
 
+var LIVE_CTX_AHEAD=3; // сколько песен в каждую сторону от текущей держим с готовым аудио-контекстом
+function _liveCtxWindow(){
+  try{
+    var cards=document.querySelectorAll('.lc');
+    var idx=Math.max(0,liveActiveSongIdx),i,st,cs;
+    // сначала освобождаем лишние, потом готовим нужные — чтобы контекстов никогда не было слишком много
+    for(i=0;i<cards.length;i++){
+      if(Math.abs(i-idx)<=LIVE_CTX_AHEAD)continue;
+      cs=liveCardStates[cards[i].dataset.songId];st=cs&&cs.cardState;
+      if(st&&st.releaseCtx)st.releaseCtx();
+    }
+    for(i=0;i<cards.length;i++){
+      if(Math.abs(i-idx)>LIVE_CTX_AHEAD)continue;
+      cs=liveCardStates[cards[i].dataset.songId];st=cs&&cs.cardState;
+      if(st&&st.prepareCtx&&st.hasTrack&&st.hasTrack()&&(!st.actx||st.actx.state==='closed'))st.prepareCtx();
+    }
+  }catch(e){}
+}
 function setLiveSong(idx){
   var cards=document.querySelectorAll('.lc');
   var prevCard=cards[liveActiveSongIdx];
@@ -9720,6 +9738,7 @@ function setLiveSong(idx){
     var cs=liveCardStates[c.dataset.songId];
     if(cs&&cs.cardState&&cs.cardState.ensureLoaded)cs.cardState.ensureLoaded();
   });
+  _liveCtxWindow();
   showLivePlayerBarForCurrentSong();
   // Live Sync: лидер при смене активной песни сбрасывает синхронное состояние
   // на новую песню (playing:false — переключение песни не запускает плеер сам).
@@ -10451,6 +10470,7 @@ function _renderLiveCards(songs, containerId){
                 // Если у песни изменены тональность/темп — заранее готовим обработчик, чтобы старт был мгновенным
                 if(fxWant().p||fxWant().r!==1){try{ensurePitchWorklet(getCtx()).catch(function(){});}catch(e){}}
                 cardState.dbg.created=true;
+                try{_liveCtxWindow();}catch(e){} // лишние контексты закрываем сразу после загрузки трека
                 // Если скачали из Storage — кэшируем в IDB
                 if(!s.trackData&&s.trackUrl&&trackSrc===s.trackUrl){
                   fetch(s.trackUrl).then(function(r){return r.blob();}).then(function(blob){
@@ -10482,6 +10502,22 @@ function _renderLiveCards(songs, containerId){
           }
         }
         cardState.ensureLoaded=function(cb){loadTrack(cb);};
+        // Аудио-контексты: телефон держит ограниченное число одновременно работающих (около 10),
+        // поэтому «на готове» держим только песни вокруг текущей (см. _liveCtxWindow)
+        cardState.hasTrack=function(){return !!trackBuf;};
+        cardState.releaseCtx=function(){
+          if(cardState.tPlaying)return;          // играющую не трогаем
+          if(loadStarted&&!trackBuf)return;      // трек ещё декодируется на этом контексте
+          var c=cardState.actx;
+          if(c&&c.state!=='closed'){try{c.close();}catch(e){}}
+          cardState.actx=null;
+        };
+        cardState.prepareCtx=function(){
+          try{
+            var c=getCtx();
+            if(fxWant().p||fxWant().r!==1)ensurePitchWorklet(c).catch(function(){});
+          }catch(e){}
+        };
         cardState._setVol=function(v){if(typeof v==='number'&&isFinite(v)){trackVol=v;if(curGain)curGain.gain.value=v;}};
 
         function updateUI(){
