@@ -364,11 +364,11 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .sec-btn.red{color:var(--tx2);opacity:.9;}
 .add-sec-row{padding:0 0 20px;}
 .drop-placeholder{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:var(--s1);border:1.5px dashed var(--br);border-radius:10px;height:44px;color:var(--mu);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:all .2s;width:calc(100% - 48px);}
-.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:var(--s1);border:none;border-radius:10px;height:44px;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:calc(100% - 48px);}
-.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:transparent;border:1px solid var(--br);border-radius:8px;height:44px;color:var(--mu);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:calc(100% - 48px);}
-.sec-add-song:hover,.sec-add-song:active{border-color:var(--mu);color:var(--tx2);background:var(--s2);}
+.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;height:46px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s;width:calc(100% - 48px);}
+.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;height:46px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s;width:calc(100% - 48px);}
+.sec-add-song:hover,.sec-add-song:active{background:rgba(255,255,255,0.12);color:#fff;}
 .drop-placeholder.drag-over{border-color:var(--tx2);background:rgba(255,255,255,0.06);color:var(--tx2);}
-.add-sec-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:var(--s1);border:none;border-radius:10px;height:44px;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:calc(100% - 48px);}
+.add-sec-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;height:46px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s;width:calc(100% - 48px);}
 
 /* SONG ROWS */
 .row{display:flex;align-items:center;gap:13px;padding:8px 12px;position:relative;margin:0 12px;background:transparent;min-height:0;}
@@ -779,7 +779,7 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .fn-inp:focus{border-bottom-color:var(--tx2);}
 .ftbtn{width:26px;height:26px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tx2);font-size:13px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
 .ftval{font-family:'Golos Text',sans-serif;font-size:17px;color:var(--tx);min-width:26px;text-align:center;flex-shrink:0;font-weight:600;}
-.form-add-btn{width:100%;padding:14px;border:1px dashed var(--tx2);border-radius:8px;background:rgba(255,255,255,0.08);color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:8px;font-weight:500;}
+.form-add-btn{width:100%;height:46px;padding:0 14px;border:none;border-radius:12px;background:rgba(255,255,255,0.07);color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;margin-top:8px;font-weight:400;}
 
 /* LYRICS */
 .lyr{font-size:14px;line-height:2;font-weight:300;color:var(--tx2);}
@@ -804,7 +804,7 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .chord-sec-del{background:none;border:none;color:var(--mu2);font-size:12px;cursor:pointer;padding:2px 6px;}
 .chord-sec-ta{background:none;border:none;border-top:1px solid var(--br);color:#ffffff !important;padding:10px 14px;font-size:18px;font-family:'Courier New',monospace;outline:none;resize:none;min-height:44px;line-height:1.7;width:100%;opacity:1;-webkit-text-fill-color:#ffffff;}
 .chord-sec-ta:focus{background:var(--s2);}
-.chord-add-btn{width:100%;padding:11px;border:1px dashed var(--s3);border-radius:8px;background:transparent;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:4px;}
+.chord-add-btn{width:100%;height:42px;padding:0 14px;border:none;border-radius:12px;background:rgba(255,255,255,0.07);color:#bbb;font-family:'Golos Text',sans-serif;font-size:13px;cursor:pointer;margin-top:4px;}
 
 /* ChordPro рендер */
 .cpro-wrap{padding:4px 0 12px;font-family:'Golos Text',sans-serif;}
@@ -944,8 +944,12 @@ textarea.fi.tall{min-height:120px;}
 .map-blk-num{font-size:8px;font-weight:600;color:rgba(0,0,0,0.3);position:absolute;top:3px;left:4px;}
 .map-blk-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(0,0,0,0.5);text-align:center;padding:2px;line-height:1.2;}
 .map-blk-del{width:24px;height:24px;border-radius:50%;border:none;background:#2a2a2a;color:#777;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:3px;}
-.map-blk-add{width:44px;height:44px;border-radius:8px;border:1.5px dashed #3a3a46;background:transparent;color:#555;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-.map-blk-add:active{border-color:var(--tx2);color:var(--tx2);}
+.map-blk-add{width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,0.07);color:#bbb;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.map-blk-add:active{background:rgba(255,255,255,0.12);color:#fff;}
+#statsContent div[style*="letter-spacing:1.5px"]{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#86868f!important;margin:0 0 8px 2px!important;}
+#statsContent div[style*="background:var(--s1)"]{background:#232328!important;}
+#statsContent div[style*="border-radius:10px;overflow:hidden"]{border-radius:12px!important;}
+#statsContent div[style*="text-transform:uppercase;margin-top:4px"]{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#86868f!important;}
 .mc-intro {background:#E8C49A;}
 .mc-verse {background:#B8D4A8;}
 .mc-chorus{background:#9BB5D8;}
@@ -1085,7 +1089,7 @@ textarea.fi.tall{min-height:120px;}
 .group-card-icon{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:var(--tx2);font-weight:700;font-size:16px;flex-shrink:0;}
 .group-card-info h4{font-size:14px;color:var(--tx);font-family:'Golos Text',sans-serif;}
 .group-card-info span{font-size:11.5px;color:var(--mu);font-family:'Golos Text',sans-serif;letter-spacing:.5px;}
-#groupCodeDisplay{text-align:center;padding:24px;background:var(--s2);border:1.5px dashed var(--tx2);border-radius:8px;margin:18px 0;}
+#groupCodeDisplay{text-align:center;padding:24px;background:#232328;border:none;border-radius:14px;margin:18px 0;}
 #groupCodeDisplay .code{font-family:'Golos Text',sans-serif;font-size:24px;font-weight:700;letter-spacing:4px;color:var(--tx2);margin-bottom:12px;}
 .auth-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:auth-spin .7s linear infinite;}
 @keyframes auth-spin{to{transform:rotate(360deg);}}
@@ -1415,12 +1419,16 @@ textarea.fi.tall{min-height:120px;}
 
 <!-- Карточка события: создание/редактирование, привязка сетлиста -->
 <!-- Дашборд статистики: концерты, топ песен, площадки — считается из архива событий -->
-<div id="statsDashboard" style="display:none;position:fixed;inset:0;background:#111015;z-index:200;flex-direction:column;overflow-y:auto;padding:24px 20px 40px;box-sizing:border-box;">
-  <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
-    <button onclick="closeStatsDashboard()" style="background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;">‹</button>
-    <div style="font-family:'Golos Text',sans-serif;font-size:17px;font-weight:600;color:#fff;" id="statsTitle">Статистика</div>
+<div id="statsDashboard" class="es-ov" style="display:none;z-index:200;">
+ <div class="es-modal">
+  <div class="es-hd">
+    <div class="es-hd-t">
+      <div class="es-title" id="statsTitle" style="font-size:20px;">Статистика</div>
+    </div>
+    <button class="es-x" onclick="closeStatsDashboard()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
-  <div id="statsContent"></div>
+  <div class="es-body" style="padding-bottom:32px;"><div id="statsContent"></div></div>
+ </div>
 </div>
 
 <div id="eventEditor" class="es-ov" style="display:none;z-index:200;">
@@ -4531,6 +4539,24 @@ function glassStyle(p,cancelB,okB){
   if(cancelB){var c=cancelB.style;c.background="rgba(255,255,255,0.07)";c.border="none";c.borderRadius="12px";c.color="#bbb";c.fontFamily="'Golos Text',sans-serif";c.fontSize="12px";c.fontWeight="500";c.letterSpacing="1.5px";c.textTransform="uppercase";}
   if(okB){var o=okB.style;o.background="#fff";o.border="none";o.borderRadius="12px";o.color="#000";o.fontFamily="'Golos Text',sans-serif";o.fontSize="12px";o.fontWeight="600";o.letterSpacing="1.5px";o.textTransform="uppercase";}
 }
+function esify(ov,hdr,ttl,cls,foot){
+  var m=document.createElement("div");m.className="es-modal";
+  hdr.removeAttribute("style");hdr.className="es-hd";
+  var t=document.createElement("div");t.className="es-hd-t";
+  ttl.removeAttribute("style");ttl.className="es-title";ttl.style.fontSize="20px";
+  hdr.insertBefore(t,ttl);t.appendChild(ttl);
+  cls.removeAttribute("style");cls.className="es-x";
+  cls.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+  var b=document.createElement("div");b.className="es-body";
+  [].slice.call(ov.children).forEach(function(c){
+    if(c===hdr)return;
+    if(foot&&foot.indexOf(c)>=0)return;
+    b.appendChild(c);
+  });
+  m.appendChild(hdr);m.appendChild(b);
+  if(foot&&foot.length){var ft=document.createElement("div");ft.className="es-ft";foot.forEach(function(f){ft.appendChild(f);});m.appendChild(ft);}
+  ov.appendChild(m);
+}
 function glassify(ov,ttlEl,btns){
   var z=Math.max(300,parseInt(ov.style.zIndex)||0);
   ov.style.cssText="position:fixed;inset:0;z-index:"+z+";background:rgba(0,0,0,0);display:flex;justify-content:center;align-items:flex-end;";
@@ -5937,15 +5963,12 @@ function enterLyricsTapMode(){
   if(!ov){
     ov=document.createElement('div');
     ov.id='lyricsTapOv';
-    ov.style.cssText='position:fixed;inset:0;background:#111015;z-index:250;display:flex;flex-direction:column;';
+    ov.className='es-ov';ov.style.cssText='z-index:250;display:flex;';
     document.body.appendChild(ov);
   }
-  var h='<div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">'
-    +'<div><div style="font-size:16px;font-weight:600;color:#f0ece4;">'+esc(s.title||'')+'</div>'
-    +'<div style="font-size:10px;color:var(--tx2);letter-spacing:2px;font-family:Golos Text,sans-serif;margin-top:2px;">РЕЖИМ РАЗМЕТКИ</div></div>'
-    +'<button onclick="exitLyricsTap()" style="background:rgba(192,57,43,0.15);border:1px solid #c0392b;border-radius:10px;color:#e05252;height:38px;padding:0 16px;font-size:12px;font-weight:600;font-family:Golos Text,sans-serif;cursor:pointer;">✕ Выйти</button>'
-    +'</div>'
-    +'<div style="padding:14px 16px 0;background:var(--bg);flex-shrink:0;">'
+  var h='<div class="es-hd"><div class="es-hd-t"><div class="es-sub">'+(LANG==='en'?'Section marking':'Режим разметки')+'</div><div class="es-title">'+esc(s.title||'')+'</div></div>'
+    +'<button class="es-x" onclick="exitLyricsTap()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>'
+    +'<div style="padding:16px 20px 0;flex-shrink:0;">'
     +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">'
     +'<button onclick="lyricsTapTogglePlay()" id="lyricsTapBtn" style="width:36px;height:36px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">'
     +'<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><polygon points="3,2 16,9 3,16" fill="var(--tx2)"/></svg></button>'
@@ -5956,27 +5979,27 @@ function enterLyricsTapMode(){
     +'</div></div>'
     +'<span id="lyricsTapTime" style="font-size:13px;color:var(--tx2);font-family:Golos Text,sans-serif;min-width:36px;text-align:right;">0:00</span>'
     +'</div>'
-    +'<div id="lyricsTapHint" style="font-size:11px;color:#555;font-family:Golos Text,sans-serif;min-height:0;margin-bottom:0;"></div>'
+    +'<div id="lyricsTapHint" style="font-size:12px;color:#86868f;font-family:Golos Text,sans-serif;min-height:0;margin-bottom:0;"></div>'
     +'<div style="display:flex;gap:8px;margin-top:2px;">'
-    +'<button id="lyricsTapUndoBtn" onclick="lyricsTapUndo()" style="flex:1;height:38px;background:var(--s1);border:none;border-radius:10px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:12px;font-weight:600;cursor:pointer;">Отменить</button>'
-    +'<button onclick="lyricsTapReset()" style="flex:1;height:38px;background:var(--s1);border:none;border-radius:10px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:12px;font-weight:600;cursor:pointer;">Сбросить</button>'
+    +'<button id="lyricsTapUndoBtn" onclick="lyricsTapUndo()" style="flex:1;height:42px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#ddd;font-family:Golos Text,sans-serif;font-size:14px;cursor:pointer;">Отменить</button>'
+    +'<button onclick="lyricsTapReset()" style="flex:1;height:42px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#ddd;font-family:Golos Text,sans-serif;font-size:14px;cursor:pointer;">Сбросить</button>'
     +'</div>'
     +'</div>'
-    +'<div style="flex:1;overflow-y:auto;padding:16px;"><div style="display:flex;flex-direction:column;gap:10px;">';
+    +'<div class="es-body" style="padding-top:16px;"><div style="display:flex;flex-direction:column;gap:10px;">';
   secs.forEach(function(sec){
     var hasTap=sec.time!==null;
     var tStr=hasTap?fmtLyricsTime(sec.time):'';
     h+='<button id="lhd_'+sec.idx+'" data-idx="'+sec.idx+'" data-name="'+esc(sec.name)+'" class="tap-sec-btn" style="'
       +'width:100%;min-height:56px;padding:14px 20px;display:flex;align-items:center;gap:12px;'
-      +'background:var(--s1);border:1.5px solid '+(hasTap?'#2dd4bf':'transparent')+';'
-      +'border-radius:10px;cursor:pointer;text-align:left;">'
+      +'background:#232328;border:1.5px solid '+(hasTap?'#2dd4bf':'transparent')+';'
+      +'border-radius:12px;cursor:pointer;text-align:left;">'
       +'<div id="dot_'+sec.idx+'" style="width:8px;height:8px;border-radius:50%;background:'+(hasTap?'#2dd4bf':'#3a3a46')+';flex-shrink:0;"></div>'
       +'<span id="name_'+sec.idx+'" style="font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:'+(hasTap?'var(--tx)':'#888')+';font-family:Golos Text,sans-serif;">'+esc(sec.name)+'</span>'
       +'<span id="time_'+sec.idx+'" style="margin-left:auto;font-size:12px;color:'+(hasTap?'#2dd4bf':'#888')+';font-family:Golos Text,sans-serif;font-weight:'+(hasTap?'700':'400')+';">'+(hasTap?tStr:(LANG==='en'?'tap →':'тап →'))+'</span>'
       +'</button>';
   });
   h+='</div></div>';
-  ov.innerHTML=h;
+  ov.innerHTML='<div class="es-modal">'+h+'</div>';
 
   // Глобальный обработчик на весь оверлей — держим экран включённым при тапе.
   // Саму разметку (лишний вызов lyricsTapSection) сюда раньше дублировали —
@@ -8380,7 +8403,7 @@ function openLyricsTextEditor(songId){
 function openImportModal(explicitSongId){
   var old=document.getElementById('importOv');if(old)old.remove();
   var ov=document.createElement('div');ov.id='importOv';
-  ov.style.cssText='position:fixed;inset:0;background:#111015;z-index:260;display:flex;flex-direction:column;padding:22px 16px;overflow-y:auto;';
+  ov.className='es-ov';ov.style.cssText='z-index:260;display:flex;';
 
   var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;';
   var ttl=document.createElement('div');ttl.style.cssText='font-family:Golos Text,sans-serif;font-size:20px;font-weight:500;color:#fff;';
@@ -8390,19 +8413,18 @@ function openImportModal(explicitSongId){
   hdr.appendChild(ttl);hdr.appendChild(cls);ov.appendChild(hdr);
 
   var hint=document.createElement('div');
-  hint.style.cssText='font-family:Golos Text,sans-serif;font-size:11px;color:#555;letter-spacing:1px;margin-bottom:10px;line-height:1.6;';
+  hint.className='ui-sl';
   hint.textContent=LANG==='en'?'Paste song text with chords':'Вставь текст песни с аккордами';
-  hint.style.color='var(--tx2)';
   ov.appendChild(hint);
 
   var ta=document.createElement('textarea');
-  ta.style.cssText='width:100%;background:#22222a;border:1px solid #3a3a46;border-radius:8px;color:#d0ccc4;padding:12px;font-size:12px;font-family:Courier New,monospace;outline:none;resize:none;min-height:200px;line-height:1.8;';
+  ta.className='ui-inp';ta.style.cssText='height:auto;min-height:260px;padding:14px;font-size:13px;font-family:Courier New,monospace;line-height:1.8;resize:none;';
   ta.placeholder=LANG==='en'?'[Verse]:\n[Am]Song text [F]here\n\n[Chorus]:\n[C]Chorus [G]text':'[Куплет]:\n[Am]Текст песни [F]здесь\n\n[Припев]:\n[C]Текст [G]припева';
   ov.appendChild(ta);
 
   var okBtn=document.createElement('button');
-  okBtn.style.cssText='width:100%;margin-top:12px;padding:12px;border:1px solid var(--tx2);border-radius:8px;background:transparent;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;';
-  okBtn.textContent=LANG==='en'?'PARSE & IMPORT':'РАСПОЗНАТЬ И ИМПОРТИРОВАТЬ';
+  okBtn.className='ui-primary';
+  okBtn.textContent=LANG==='en'?'Parse & import':'Распознать и импортировать';
   okBtn.onclick=function(){
     var raw=ta.value.trim();
     if(!raw)return;
@@ -8476,11 +8498,12 @@ function openImportModal(explicitSongId){
   ov.appendChild(okBtn);
 
   var cancelBtn=document.createElement('button');
-  cancelBtn.style.cssText='width:100%;margin-top:8px;padding:10px;border:none;background:none;color:#444;font-family:Golos Text,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;';
-  cancelBtn.textContent=LANG==='en'?'CANCEL':'ОТМЕНА';
+  cancelBtn.style.cssText="height:40px;padding:0 18px;border:none;border-radius:11px;background:rgba(255,255,255,0.07);color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;";
+  cancelBtn.textContent=LANG==='en'?'Cancel':'Отмена';
   cancelBtn.onclick=function(){ov.remove();};
   ov.appendChild(cancelBtn);
 
+  esify(ov,hdr,ttl,cls,[cancelBtn,okBtn]);
   document.body.appendChild(ov);
   setTimeout(function(){ta.focus();},100);
 }
@@ -8897,7 +8920,7 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-mix-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#1c1c22;border:2px solid #8a8a92;cursor:pointer;box-sizing:border-box;}
 .lc-mix-slider::-moz-range-track{height:2px;background:#4a4a52;border-radius:2px;}
 .lc-al{margin:-6px 0 18px;}
-.lc-al-open{width:100%;height:40px;border-radius:10px;border:1px dashed #3a3a40;background:none;color:#c9c5bd;font-size:13px;font-family:'Golos Text',sans-serif;cursor:pointer;}
+.lc-al-open{width:100%;height:40px;border-radius:12px;border:none;background:rgba(255,255,255,0.07);color:#c9c5bd;font-size:13px;font-family:'Golos Text',sans-serif;cursor:pointer;}
 .lc-al-info{font-size:12px;color:#8a857f;font-family:'Golos Text',sans-serif;margin-top:8px;}
 .lc-al-info:empty{display:none;}
 .lc-al-info b{color:#2dd4bf;font-weight:600;}
@@ -11550,26 +11573,26 @@ function undoLast(){
 }
 </script>
 <!-- ChordPro Import Browser -->
-<div id="chordImportOverlay" style="display:none;position:fixed;inset:0;background:#111015;z-index:500;flex-direction:column;">
-  <div style="display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #202020;flex-shrink:0;background:#111116;">
-    <button onclick="closeChordImportBrowser()" style="background:none;border:none;color:#aaa;font-size:13px;cursor:pointer;padding:0 8px 0 0;flex-shrink:0;">✕</button>
-    <input id="chordImportUrl" type="url" style="flex:1;background:#202020;border:1px solid #2a2a32;border-radius:8px;padding:8px 12px;color:#fff;font-family:'Golos Text',sans-serif;font-size:13px;outline:none;" placeholder="https://tabs.ultimate-guitar.com/...">
-    <button onclick="chordImportGo()" style="background:#fff;border:none;border-radius:8px;padding:8px 14px;color:#000;font-family:'Golos Text',sans-serif;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;">GO</button>
+<div id="chordImportOverlay" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:500;flex-direction:column;">
+  <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;">
+    <button class="es-x" onclick="closeChordImportBrowser()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <input id="chordImportUrl" type="url" class="ui-inp" style="flex:1;height:40px;font-size:14px;" placeholder="https://tabs.ultimate-guitar.com/...">
+    <button class="ui-primary" onclick="chordImportGo()" style="height:40px;padding:0 16px;flex-shrink:0;">Go</button>
   </div>
   <!-- Быстрые ссылки -->
-  <div style="display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #202020;flex-shrink:0;overflow-x:auto;">
-    <button onclick="chordImportNavigate('https://tabs.ultimate-guitar.com')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">Ultimate Guitar</button>
-    <button onclick="chordImportNavigate('https://www.e-chords.com')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">E-Chords</button>
-    <button onclick="chordImportNavigate('https://www.chordie.com')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">Chordie</button>
-    <button onclick="chordImportNavigate('https://amdm.ru')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">AMDM.ru</button>
-    <button onclick="chordImportNavigate('https://mychords.net')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">MyChords</button>
+  <div style="display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;overflow-x:auto;">
+    <button onclick="chordImportNavigate('https://tabs.ultimate-guitar.com')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">Ultimate Guitar</button>
+    <button onclick="chordImportNavigate('https://www.e-chords.com')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">E-Chords</button>
+    <button onclick="chordImportNavigate('https://www.chordie.com')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">Chordie</button>
+    <button onclick="chordImportNavigate('https://amdm.ru')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">AMDM.ru</button>
+    <button onclick="chordImportNavigate('https://mychords.net')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">MyChords</button>
   </div>
   <!-- iframe -->
   <iframe id="chordImportFrame" style="flex:1;border:none;background:#fff;" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"></iframe>
   <!-- Кнопка парсинга -->
-  <div style="padding:12px 14px;border-top:1px solid #202020;background:#111116;flex-shrink:0;">
-    <div id="chordImportHint" style="font-size:11px;color:#555;font-family:'Golos Text',sans-serif;margin-bottom:8px;text-align:center;">Найдите песню и нажмите «Импортировать аккорды»</div>
-    <button onclick="chordImportParse()" style="width:100%;padding:14px;background:#fff;border:none;border-radius:12px;color:#000;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:600;cursor:pointer;">Импортировать аккорды</button>
+  <div style="padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;">
+    <div id="chordImportHint" style="font-size:12px;color:#86868f;font-family:'Golos Text',sans-serif;margin-bottom:10px;text-align:center;">Найдите песню и нажмите «Импортировать аккорды»</div>
+    <button class="ui-primary" onclick="chordImportParse()" style="width:100%;height:46px;">Импортировать аккорды</button>
   </div>
 </div>
 
