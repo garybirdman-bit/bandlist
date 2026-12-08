@@ -2595,6 +2595,7 @@ function setActiveGroup(code){
   _lastSentJson=null;
   _pendingSentJson=[];
   currentGroupId=code;
+  try{_liveRoleLate();}catch(e){} // Live уже открыт, а группа определилась позже — показать выбор роли
   try{localStorage.setItem("bandlist_groupId",code);}catch(e){}
   // Важно: при следующем запуске приложение читает именно это поле из Firebase
   // (bootstrapApp → users/{uid}/activeGroup), а не localStorage — без этой записи
@@ -9047,7 +9048,12 @@ function updateDeviceRoleSheetActive(){
     btn.style.background=active?'#2a2a2a':'#202020';
   });
 }
+var _liveRoleAsked=false;
+function _liveRoleLate(){
+  if(liveActive&&!_liveRoleAsked&&currentGroupId){_liveRoleAsked=true;blRep('группа определилась позже — показываю выбор роли');openDeviceRoleSheet();}
+}
 function setDeviceRole(role){
+  _liveRoleAsked=true;
   liveDeviceRole=role; blRep('выбрана роль: '+role);
   updateDeviceRoleBadge();
   updateDeviceRoleSheetActive();
@@ -10192,7 +10198,8 @@ function toggleLiveMode(){
     updateLiveSyncFollowerUI(); // на случай если роль осталась от прошлого захода — пересчитываем сразу, не дожидаясь выбора
     logEvent('live_session_started',{has_group:!!currentGroupId}); blRep('вход в Live: '+blRepState());
     // Показываем выбор роли при каждом входе в Live (если есть группа)
-    if(currentGroupId) setTimeout(openDeviceRoleSheet, 300); // и при автоматическом входе тоже — выбор роли всегда
+    _liveRoleAsked=false;
+    if(currentGroupId){_liveRoleAsked=true;setTimeout(openDeviceRoleSheet, 300);} // и при автоматическом входе тоже — выбор роли всегда
     if(liveDeviceRole==='master') _claimLiveMaster();
   } else {
     if(btn){
