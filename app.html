@@ -204,12 +204,10 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .gmp-member-meta{font-size:12px;color:var(--mu2);margin-top:1px;}
 .gmp-role-badge{font-family:'Golos Text',sans-serif;font-size:9.5px;letter-spacing:0.5px;text-transform:uppercase;font-weight:600;color:var(--mu2);border:1px solid var(--br);border-radius:5px;padding:3px 7px;flex-shrink:0;}
 .ev-contact-row{display:flex;gap:8px;}
-.ev-contact-row input{flex:1;min-width:0;height:46px;background:#232328;border:1px solid transparent;border-radius:11px;color:#fff;padding:0 14px;font-size:16px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;transition:border-color .15s;}
-.ev-contact-row input:focus{border-color:rgba(255,255,255,.3);}
-.ev-contact-row input::placeholder{color:#64646d;}
-.ev-contact-row .ev-contact-rm{flex-shrink:0;width:46px;height:46px;background:rgba(255,255,255,0.07);border:none;border-radius:11px;color:#bbb;font-size:18px;cursor:pointer;}
-.ev-view-contact{display:flex;align-items:center;gap:12px;background:#232328;border:none;border-radius:12px;padding:11px 14px;cursor:pointer;}
-.ev-view-contact .cc-icon{width:34px;height:34px;border-radius:50%;background:#2e2e34;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ev-contact-row input{flex:1;min-width:0;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:12px;font-size:14px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;}
+.ev-contact-row .ev-contact-rm{flex-shrink:0;width:40px;background:none;border:1.5px solid var(--br);border-radius:8px;color:var(--mu2);font-size:16px;cursor:pointer;}
+.ev-view-contact{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:11px 14px;cursor:pointer;}
+.ev-view-contact .cc-icon{width:34px;height:34px;border-radius:50%;background:var(--s3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .ev-view-contact .cc-info{flex:1;min-width:0;}
 .ev-view-contact .cc-name{font-size:14px;font-weight:600;color:var(--tx);}
 .ev-view-contact .cc-phone{font-size:12px;color:var(--mu2);margin-top:1px;}
@@ -364,11 +362,11 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .sec-btn.red{color:var(--tx2);opacity:.9;}
 .add-sec-row{padding:0 0 20px;}
 .drop-placeholder{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:var(--s1);border:1.5px dashed var(--br);border-radius:10px;height:44px;color:var(--mu);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:all .2s;width:calc(100% - 48px);}
-.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;height:46px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s;width:calc(100% - 48px);}
-.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;height:46px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s;width:calc(100% - 48px);}
-.sec-add-song:hover,.sec-add-song:active{background:rgba(255,255,255,0.12);color:#fff;}
+.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:var(--s1);border:none;border-radius:10px;height:44px;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:calc(100% - 48px);}
+.sec-add-song{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:transparent;border:1px solid var(--br);border-radius:8px;height:44px;color:var(--mu);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:calc(100% - 48px);}
+.sec-add-song:hover,.sec-add-song:active{border-color:var(--mu);color:var(--tx2);background:var(--s2);}
 .drop-placeholder.drag-over{border-color:var(--tx2);background:rgba(255,255,255,0.06);color:var(--tx2);}
-.add-sec-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;height:46px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s;width:calc(100% - 48px);}
+.add-sec-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 24px 8px;background:var(--s1);border:none;border-radius:10px;height:44px;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:calc(100% - 48px);}
 
 /* SONG ROWS */
 .row{display:flex;align-items:center;gap:13px;padding:8px 12px;position:relative;margin:0 12px;background:transparent;min-height:0;}
@@ -779,7 +777,7 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .fn-inp:focus{border-bottom-color:var(--tx2);}
 .ftbtn{width:26px;height:26px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tx2);font-size:13px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
 .ftval{font-family:'Golos Text',sans-serif;font-size:17px;color:var(--tx);min-width:26px;text-align:center;flex-shrink:0;font-weight:600;}
-.form-add-btn{width:100%;height:46px;padding:0 14px;border:none;border-radius:12px;background:rgba(255,255,255,0.07);color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;margin-top:8px;font-weight:400;}
+.form-add-btn{width:100%;padding:14px;border:1px dashed var(--tx2);border-radius:8px;background:rgba(255,255,255,0.08);color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:8px;font-weight:500;}
 
 /* LYRICS */
 .lyr{font-size:14px;line-height:2;font-weight:300;color:var(--tx2);}
@@ -804,7 +802,7 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .chord-sec-del{background:none;border:none;color:var(--mu2);font-size:12px;cursor:pointer;padding:2px 6px;}
 .chord-sec-ta{background:none;border:none;border-top:1px solid var(--br);color:#ffffff !important;padding:10px 14px;font-size:18px;font-family:'Courier New',monospace;outline:none;resize:none;min-height:44px;line-height:1.7;width:100%;opacity:1;-webkit-text-fill-color:#ffffff;}
 .chord-sec-ta:focus{background:var(--s2);}
-.chord-add-btn{width:100%;height:42px;padding:0 14px;border:none;border-radius:12px;background:rgba(255,255,255,0.07);color:#bbb;font-family:'Golos Text',sans-serif;font-size:13px;cursor:pointer;margin-top:4px;}
+.chord-add-btn{width:100%;padding:11px;border:1px dashed var(--s3);border-radius:8px;background:transparent;color:var(--tx2);font-family:'Golos Text',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:4px;}
 
 /* ChordPro рендер */
 .cpro-wrap{padding:4px 0 12px;font-family:'Golos Text',sans-serif;}
@@ -944,12 +942,8 @@ textarea.fi.tall{min-height:120px;}
 .map-blk-num{font-size:8px;font-weight:600;color:rgba(0,0,0,0.3);position:absolute;top:3px;left:4px;}
 .map-blk-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(0,0,0,0.5);text-align:center;padding:2px;line-height:1.2;}
 .map-blk-del{width:24px;height:24px;border-radius:50%;border:none;background:#2a2a2a;color:#777;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:3px;}
-.map-blk-add{width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,0.07);color:#bbb;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-.map-blk-add:active{background:rgba(255,255,255,0.12);color:#fff;}
-#statsContent div[style*="letter-spacing:1.5px"]{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#86868f!important;margin:0 0 8px 2px!important;}
-#statsContent div[style*="background:var(--s1)"]{background:#232328!important;}
-#statsContent div[style*="border-radius:10px;overflow:hidden"]{border-radius:12px!important;}
-#statsContent div[style*="text-transform:uppercase;margin-top:4px"]{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#86868f!important;}
+.map-blk-add{width:44px;height:44px;border-radius:8px;border:1.5px dashed #3a3a46;background:transparent;color:#555;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.map-blk-add:active{border-color:var(--tx2);color:var(--tx2);}
 .mc-intro {background:#E8C49A;}
 .mc-verse {background:#B8D4A8;}
 .mc-chorus{background:#9BB5D8;}
@@ -962,15 +956,7 @@ textarea.fi.tall{min-height:120px;}
 .mc-other {background:#C8C8C8;}
 
 /* MAP SHEET */
-.map-sheet{position:fixed;bottom:0;left:0;right:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
-.glass-sheet{width:100%;box-sizing:border-box;max-height:90%;overflow-y:auto;background:rgba(28,29,31,0.45);-webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.4);}
-@media (min-width:700px){.glass-sheet{padding-left:max(20px,calc((100% - 640px)/2));padding-right:max(20px,calc((100% - 640px)/2));}}
-.glass-handle{width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;}
-.glass-ttl{font-family:'Golos Text',sans-serif!important;font-size:11px!important;font-weight:600!important;letter-spacing:2px!important;color:#bbb!important;text-align:center!important;text-transform:uppercase;margin-bottom:20px!important;flex:1;}
-@media (min-width:700px){.glass-handle{display:none;}}
-/* Нижние панели на широком экране: содержимое в центральной колонке до 640px, на телефоне без изменений */
-@media (min-width:700px){#statusPickerSheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet,.map-sheet{padding-left:max(20px,calc((100% - 640px)/2))!important;padding-right:max(20px,calc((100% - 640px)/2))!important;}#statusPickerSheet>div:first-child,#statusMgrSheet>div:first-child,#statusEditSheet>div:first-child,#deviceRoleSheet>div:first-child,#confirmSheet>div:first-child,.map-sheet-handle,.row-action-sheet-handle{display:none!important;}}
-
+.map-sheet{position:fixed;bottom:0;left:0;right:0;background:#202020;border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
 .map-sheet.open{transform:translateY(0);}
 .map-sheet-handle{width:36px;height:4px;background:#3a3a46;border-radius:8px;margin:0 auto 12px;}
 .map-sheet-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:10px;}
@@ -1089,7 +1075,7 @@ textarea.fi.tall{min-height:120px;}
 .group-card-icon{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:var(--tx2);font-weight:700;font-size:16px;flex-shrink:0;}
 .group-card-info h4{font-size:14px;color:var(--tx);font-family:'Golos Text',sans-serif;}
 .group-card-info span{font-size:11.5px;color:var(--mu);font-family:'Golos Text',sans-serif;letter-spacing:.5px;}
-#groupCodeDisplay{text-align:center;padding:24px;background:#232328;border:none;border-radius:14px;margin:18px 0;}
+#groupCodeDisplay{text-align:center;padding:24px;background:var(--s2);border:1.5px dashed var(--tx2);border-radius:8px;margin:18px 0;}
 #groupCodeDisplay .code{font-family:'Golos Text',sans-serif;font-size:24px;font-weight:700;letter-spacing:4px;color:var(--tx2);margin-bottom:12px;}
 .auth-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:auth-spin .7s linear infinite;}
 @keyframes auth-spin{to{transform:rotate(360deg);}}
@@ -1306,12 +1292,13 @@ textarea.fi.tall{min-height:120px;}
     <div id="staticAddSec" style="display:none;">
       <button class="add-sec-btn" data-editable onclick="openAddSec()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="addSecBtnTxt">Добавить отделение</span></button>
     </div>
-    <div id="secDialog" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0);z-index:300;align-items:flex-end;justify-content:center;" onclick="if(event.target===this)secDialogCancel()"><div class="glass-sheet"><div class="glass-handle"></div>
-      <div style="font-family:'Golos Text',sans-serif;font-size:22px;color:#fff;margin-bottom:20px;" class="glass-ttl" id="secDialogTitle">Новое отделение</div>
+    <div id="secDialog" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#111015;z-index:200;padding:30px 20px;box-sizing:border-box;">
+      <div style="font-family:'Golos Text',sans-serif;font-size:22px;color:#fff;margin-bottom:20px;" id="secDialogTitle">Новое отделение</div>
       <div style="font-size:10px;letter-spacing:2px;color:#b0aaa4;margin-bottom:8px;text-transform:uppercase;" id="secDialogNameLbl">Название</div>
       <input id="secDialogInp" style="width:100%;background:#2a2a2a;border:2px solid var(--tx2);border-radius:8px;color:#fff;padding:12px;font-size:16px;outline:none;box-sizing:border-box;" placeholder="1 отделение">
-      <div style="display:flex;gap:12px;margin-top:16px;"><button id="secDialogCancelBtn" style="flex:1;height:46px;padding:0 6px;background:none;border:1px solid #32323e;border-radius:8px;color:#888;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ОТМЕНА</button><button id="secDialogOkBtn" style="flex:1;height:46px;padding:0 6px;background:#fff;border:none;border-radius:8px;color:#111015;font-size:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ДОБАВИТЬ</button></div>
-    </div></div>
+      <button id="secDialogOkBtn" style="width:100%;margin-top:16px;padding:14px;background:#fff;border:none;border-radius:8px;color:#111015;font-size:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ДОБАВИТЬ</button>
+      <button id="secDialogCancelBtn" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #32323e;border-radius:8px;color:#888;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">ОТМЕНА</button>
+    </div>
   </div>
 </div>
 
@@ -1358,17 +1345,17 @@ textarea.fi.tall{min-height:120px;}
   <div class="row-action-sheet-title" id="rowActionTitle"></div>
   <div id="rowActionItems"></div>
 </div>
-<div id="statusMgrOverlay" onclick="closeStatusManager()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0));z-index:300;"></div>
-<div id="statusMgrSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:301;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;">
+<div id="statusMgrOverlay" onclick="closeStatusManager()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:300;"></div>
+<div id="statusMgrSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:301;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#888;text-align:center;margin-bottom:20px;" id="statusMgrTitle">СТАТУСЫ</div>
-  <div id="statusMgrList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 auto 16px;max-width:640px;"></div>
-  <button data-editable onclick="openAddStatus()" style="display:block;width:100%;max-width:640px;margin:0 auto;height:46px;padding:0 14px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;" id="statusMgrAddBtn">+ Добавить статус</button>
+  <div id="statusMgrList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+  <button data-editable onclick="openAddStatus()" style="width:100%;padding:14px;background:none;border:1px dashed #3a3a42;border-radius:12px;color:#888;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;" id="statusMgrAddBtn">+ Добавить статус</button>
 </div>
 
 <!-- Add/Edit Status Sheet -->
-<div id="statusEditOverlay" onclick="closeStatusEdit()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0));z-index:310;"></div>
-<div id="statusEditSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:311;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
+<div id="statusEditOverlay" onclick="closeStatusEdit()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:310;"></div>
+<div id="statusEditSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:311;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;color:#bbb;text-align:center;margin-bottom:20px;" id="statusEditTitle">НОВЫЙ СТАТУС</div>
   <div style="font-size:11px;color:#888;font-family:'Golos Text',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;" id="statusEditNameLbl">НАЗВАНИЕ</div>
@@ -1419,32 +1406,26 @@ textarea.fi.tall{min-height:120px;}
 
 <!-- Карточка события: создание/редактирование, привязка сетлиста -->
 <!-- Дашборд статистики: концерты, топ песен, площадки — считается из архива событий -->
-<div id="statsDashboard" class="es-ov" style="display:none;z-index:200;">
- <div class="es-modal">
-  <div class="es-hd">
-    <div class="es-hd-t">
-      <div class="es-title" id="statsTitle" style="font-size:20px;">Статистика</div>
-    </div>
-    <button class="es-x" onclick="closeStatsDashboard()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div id="statsDashboard" style="display:none;position:fixed;inset:0;background:#111015;z-index:200;flex-direction:column;overflow-y:auto;padding:24px 20px 40px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+    <button onclick="closeStatsDashboard()" style="background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;">‹</button>
+    <div style="font-family:'Golos Text',sans-serif;font-size:17px;font-weight:600;color:#fff;" id="statsTitle">Статистика</div>
   </div>
-  <div class="es-body" style="padding-bottom:32px;"><div id="statsContent"></div></div>
- </div>
+  <div id="statsContent"></div>
 </div>
 
-<div id="eventEditor" class="es-ov" style="display:none;z-index:200;">
- <div class="es-modal">
-  <div class="es-hd">
-    <div class="es-hd-t">
-      <div class="es-sub" id="eventEditorSub">Событие</div>
-      <div class="es-title" id="eventEditorTitle"></div>
+<div id="eventEditor" style="display:none;position:fixed;inset:0;background:#111015;z-index:200;flex-direction:column;overflow-y:auto;padding:24px 20px 40px;box-sizing:border-box;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;position:relative;">
+    <button onclick="closeEventEditor()" style="background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;z-index:1;">‹</button>
+    <div id="eventEditorTitle" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Golos Text',sans-serif;font-size:17px;font-weight:600;color:#fff;white-space:nowrap;">Новое событие</div>
+    <div style="display:flex;align-items:center;gap:14px;z-index:1;">
+      <button id="eventDeleteBtn" data-editable onclick="deleteEvent()" style="background:none;border:none;color:#c0392b;font-size:13px;cursor:pointer;display:none;">Удалить</button>
     </div>
-    <button class="es-x" onclick="closeEventEditor()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
-  <div class="es-body" id="eventBody">
 
   <!-- Режим просмотра: только данные + кнопка "Редактировать" -->
   <div id="evViewBlock" style="display:none;">
-    <div id="evViewName" style="display:none;font-family:'Golos Text',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:18px;"></div>
+    <div id="evViewName" style="font-family:'Golos Text',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:18px;"></div>
     <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
       <div style="display:flex;gap:12px;align-items:flex-start;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--mu2)" stroke-width="1.8" style="margin-top:1px;flex-shrink:0;"><rect x="3" y="5" width="18" height="16" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
@@ -1465,44 +1446,45 @@ textarea.fi.tall{min-height:120px;}
   <!-- Режим редактирования: форма -->
   <div id="evFormBlock" style="display:none;">
 
-  <div class="ui-sl" id="evLblName">Название</div>
-  <input class="ui-inp" id="evInpName" placeholder="День города" style="margin-bottom:18px;">
+  <div id="evLblName" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Название</div>
+  <input id="evInpName" placeholder="День города" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;margin-bottom:16px;">
 
-  <div style="display:flex;gap:12px;margin-bottom:18px;">
-    <div style="flex:1;min-width:0;">
-      <div class="ui-sl" id="evLblDate">Дата</div>
-      <input class="ui-inp" id="evInpDate" type="date">
+  <div style="display:flex;gap:10px;margin-bottom:16px;">
+    <div style="flex:1;">
+      <div id="evLblDate" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Дата</div>
+      <input id="evInpDate" type="date" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;">
     </div>
-    <div style="flex:1;min-width:0;">
-      <div class="ui-sl" id="evLblTime">Время</div>
-      <input class="ui-inp" id="evInpTime" type="time">
+    <div style="flex:1;">
+      <div id="evLblTime" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Время</div>
+      <input id="evInpTime" type="time" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;">
     </div>
   </div>
 
-  <div class="ui-sl" id="evLblLoc">Место</div>
-  <input class="ui-inp" id="evInpLoc" placeholder="Название места" style="margin-bottom:18px;">
+  <div id="evLblLoc" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Место</div>
+  <input id="evInpLoc" placeholder="Название места" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;margin-bottom:16px;">
 
-  <div class="ui-sl" id="evLblConcert">Сетлист</div>
-  <div style="position:relative;margin-bottom:18px;">
-    <button id="evConcertBtn" onclick="toggleConcertPicker()" type="button" class="ui-inp" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;">
+  <div id="evLblConcert" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Сетлист</div>
+  <div style="position:relative;margin-bottom:24px;">
+    <button id="evConcertBtn" onclick="toggleConcertPicker()" type="button" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;">
       <span id="evConcertBtnTxt">— Нет —</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mu2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
     </button>
-    <div id="concertPickerList" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#2a2a30;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:30;max-height:240px;overflow-y:auto;"></div>
+    <div id="concertPickerList" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--s2);border:1px solid var(--br);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:30;max-height:240px;overflow-y:auto;"></div>
   </div>
 
-  <div class="ui-sl" id="evLblNotes">Заметки</div>
-  <textarea class="ui-inp" id="evInpNotes" placeholder="Не забыть..." rows="3" style="height:auto;min-height:96px;padding:12px 14px;resize:vertical;margin-bottom:18px;"></textarea>
+  <div id="evLblNotes" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Заметки</div>
+  <textarea id="evInpNotes" placeholder="Не забыть..." rows="3" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;margin-bottom:24px;resize:vertical;"></textarea>
 
-  <div class="ui-sl" id="evLblContacts">Контакты</div>
+  <div id="evLblContacts" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Контакты</div>
   <div id="evContactsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
-  <button type="button" onclick="addContactRow()" id="evAddContactBtn" style="display:block;width:100%;height:46px;padding:0 14px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;margin-bottom:8px;">+ Ещё контакт</button>
+  <button type="button" onclick="addContactRow()" id="evAddContactBtn" style="width:100%;padding:11px;background:none;border:1.5px dashed var(--br);border-radius:8px;color:var(--tx2);font-size:13px;font-weight:600;cursor:pointer;font-family:'Golos Text',sans-serif;margin-bottom:24px;">+ Ещё контакт</button>
 
+  <button id="evSaveBtn" onclick="saveEvent()" style="width:100%;padding:15px;background:#fff;border:none;border-radius:10px;color:#111015;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:'Golos Text',sans-serif;">Сохранить</button>
   </div>
 
   <!-- Перейти к сетлисту — самое частое действие, поэтому яркая кнопка и первая по порядку -->
-  <button id="evGotoSetlistBtn" onclick="gotoEventSetlist()" style="display:none;width:100%;height:46px;padding:0 14px;background:#f2f2f4;border:none;border-radius:12px;color:#111;font-size:14px;font-weight:600;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+  <button id="evGotoSetlistBtn" onclick="gotoEventSetlist()" style="display:none;width:100%;padding:14px;background:#fff;border:none;border-radius:10px;color:#111015;font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111015" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
     <span id="evGotoSetlistTxt">Перейти к сетлисту</span>
   </button>
 
@@ -1513,20 +1495,14 @@ textarea.fi.tall{min-height:120px;}
       <span style="font-size:9px;letter-spacing:1.5px;background:var(--s2);color:var(--mu);padding:3px 8px;border-radius:5px;text-transform:uppercase;">Архив</span>
       <span id="evArchiveLbl" style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;">Что играли</span>
     </div>
-    <div id="evArchiveList" style="display:flex;flex-direction:column;gap:1px;border-radius:12px;overflow:hidden;"></div>
+    <div id="evArchiveList" style="display:flex;flex-direction:column;gap:1px;border-radius:10px;overflow:hidden;"></div>
   </div>
 
   <!-- Редактировать — редкое административное действие, поэтому тусклая кнопка и вторая -->
-  <button id="eventEditBtn" data-editable onclick="enterEventEditMode()" style="display:none;width:100%;height:46px;padding:0 14px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#ddd;font-size:14px;font-weight:500;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
+  <button id="eventEditBtn" data-editable onclick="enterEventEditMode()" style="display:none;width:100%;padding:14px;background:var(--s2);border:1.5px solid var(--br);border-radius:10px;color:#fff;font-size:13px;font-weight:600;letter-spacing:0.5px;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
     <span id="evEditBtnTxt">Редактировать</span>
   </button>
-  </div>
-  <div class="es-ft" id="evFooter" style="display:none;">
-    <button class="es-del" id="eventDeleteBtn" data-editable onclick="deleteEvent()" style="display:none;"></button>
-    <button class="ui-primary" id="evSaveBtn" onclick="saveEvent()" style="margin-left:auto;">Сохранить</button>
-  </div>
- </div>
 </div>
 
 <div class="bottom-nav" id="bottomNav">
@@ -1824,11 +1800,11 @@ function rStatusMgrList(){
   var statuses=getStatuses();
   list.innerHTML=statuses.map(function(st,i){
     var isDefault=DEFAULT_STATUSES.some(function(d){return d.id===st.id;});
-    return '<div style="display:flex;align-items:center;gap:8px;padding:0 4px 0 12px;height:46px;min-width:0;background:rgba(255,255,255,0.07);border-radius:10px;">'
+    return '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s1);border-radius:10px;">'
       +'<div style="width:10px;height:10px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div>'
-      +'<div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:\'Golos Text\',sans-serif;font-size:14px;color:#fff;">'+esc(st.label)+'</div>'
-      +'<button onclick="openEditStatus(\''+st.id+'\')" style="background:none;border:none;color:#aaa;cursor:pointer;padding:6px 5px;display:flex;align-items:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>'
-      +(!isDefault?'<button onclick="deleteStatus(\''+st.id+'\')" style="background:none;border:none;color:#c0392b;cursor:pointer;padding:6px 5px;display:flex;align-items:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>':'')
+      +'<div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:\'Golos Text\',sans-serif;font-size:15px;color:#fff;">'+esc(st.label)+'</div>'
+      +'<button onclick="openEditStatus(\''+st.id+'\')" style="background:none;border:none;color:#aaa;cursor:pointer;padding:6px 8px;display:flex;align-items:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>'
+      +(!isDefault?'<button onclick="deleteStatus(\''+st.id+'\')" style="background:none;border:none;color:#c0392b;cursor:pointer;padding:6px 8px;display:flex;align-items:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>':'')
       +'</div>';
   }).join('');
 }
@@ -1948,7 +1924,7 @@ function openShareImportSheet(title,text){
   var overlay=document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:600;';
   var sheet=document.createElement('div');
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:601;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:601;box-shadow:0 -8px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto;';
 
   var parsed=parseChordProFromText(text);
   var parsedTitle=title||extractTitleFromChordPro(parsed);
@@ -2147,19 +2123,19 @@ function showStatusPicker(s,noteSq){
 
   var overlay=document.createElement('div');
   overlay.id='statusPickerOverlay';
-  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0));z-index:350;';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:350;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);';
   var sheet=document.createElement('div');
   sheet.id='statusPickerSheet';
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:351;box-shadow:0 -8px 30px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,0.06);';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));z-index:351;box-shadow:0 -8px 30px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,0.06);';
 
   var statuses=getStatuses();
   sheet.innerHTML='<div style="width:36px;height:4px;background:rgba(255,255,255,0.3);border-radius:3px;margin:0 auto 16px;"></div>'+
-    '<div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.6);font-family:Golos Text,sans-serif;text-transform:uppercase;margin-bottom:20px;text-align:center;">'+(LANG==='en'?'STATUS':'СТАТУС')+'</div>'+
-    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;">'+
+    '<div style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.6);font-family:Golos Text,sans-serif;text-transform:uppercase;margin-bottom:12px;text-align:center;">'+(LANG==='en'?'STATUS':'СТАТУС')+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;">'+
     statuses.map(function(st){
       var active=s.status===st.id;
-      return '<button data-stid="'+st.id+'" style="height:46px;min-width:0;width:100%;box-sizing:border-box;padding:0 14px;border-radius:10px;border:1px solid '+(active?'var(--tx2)':'transparent')+';background:'+(active?'rgba(255,255,255,0.16)':'rgba(255,255,255,0.07)')+';color:'+(active?'#fff':'var(--tx2)')+';font-family:Golos Text,sans-serif;font-size:14px;font-weight:'+(active?'600':'500')+';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;">'+
-              '<div style="width:10px;height:10px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">'+esc(st.label)+'</span></button>';
+      return '<button data-stid="'+st.id+'" style="height:38px;min-width:0;width:100%;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid '+(active?'var(--tx2)':'transparent')+';background:'+(active?'var(--s2)':'var(--s1)')+';color:'+(active?'#fff':'var(--tx2)')+';font-family:Golos Text,sans-serif;font-size:11px;font-weight:'+(active?'600':'500')+';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap;">'+
+              '<div style="width:6px;height:6px;border-radius:50%;background:'+st.color+';flex-shrink:0;"></div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">'+esc(st.label)+'</span></button>';
     }).join('')+
     '</div>';
 
@@ -3087,7 +3063,7 @@ function gmpRemoveMember(uid,name,wasAdmin){
 function gmpChangeRole(uid,currentRoleOfMember){
   var en=LANG==='en';
   var sheet=document.createElement('div');
-  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:400;box-shadow:0 -8px 30px rgba(0,0,0,.4);';
+  sheet.style.cssText='position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:400;box-shadow:0 -8px 30px rgba(0,0,0,.4);';
   var overlay=document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:399;';
   function close(){document.body.removeChild(sheet);document.body.removeChild(overlay);}
@@ -4035,7 +4011,8 @@ function applyEventsLang(){
     evLblConcert:LANG==='en'?'Setlist':'Сетлист',
     evLblNotes:LANG==='en'?'Notes':'Заметки',
     evLblContacts:LANG==='en'?'Contacts':'Контакты',
-    evAddContactBtn:LANG==='en'?'+ Another contact':'+ Ещё контакт'
+    evAddContactBtn:LANG==='en'?'+ Another contact':'+ Ещё контакт',
+    eventDeleteBtn:LANG==='en'?'Delete':'Удалить'
   };
   Object.keys(map).forEach(function(id){
     var el=document.getElementById(id);
@@ -4104,7 +4081,7 @@ function openEventEditor(id){
   document.getElementById('evInpLoc').value=ev?ev.location:'';
   document.getElementById('evInpNotes').value=ev?(ev.notes||''):'';
   renderContactRows(ev&&ev.contacts&&ev.contacts.length?ev.contacts:[{name:'',phone:''}]);
-  var _db=document.getElementById('eventDeleteBtn');_db.innerHTML=lic('trash-2',16)+'<span>'+(LANG==='en'?'Delete':'Удалить')+'</span>';_db.style.display=ev?'flex':'none';
+  document.getElementById('eventDeleteBtn').style.display=ev?'block':'none';
   evSelectedConcertId=ev&&ev.concertId?ev.concertId:null;
   updateConcertBtnLabel();
   var gotoBtn=document.getElementById('evGotoSetlistBtn');
@@ -4160,23 +4137,15 @@ function renderEventView(ev){
   }
   renderViewContacts(ev);
 }
-function _evHdr(sub){
-  var ev=evEditingId?D.events.find(function(e){return e.id===evEditingId;}):null;
-  document.getElementById('eventEditorSub').textContent=sub;
-  var t=document.getElementById('eventEditorTitle');
-  t.textContent=ev?ev.name:'';t.style.display=ev&&ev.name?'block':'none';
-}
 function enterEventViewMode(){
-  _evHdr(LANG==='en'?'Event':'Событие');
-  document.getElementById('evFooter').style.display='none';
+  document.getElementById('eventEditorTitle').textContent=LANG==='en'?'Event':'Событие';
   document.getElementById('evViewBlock').style.display='block';
   document.getElementById('evFormBlock').style.display='none';
   var editBtn=document.getElementById('eventEditBtn');
   if(editBtn) editBtn.style.display=evEditingId?'flex':'none';
 }
 function enterEventEditMode(){
-  _evHdr(evEditingId?(LANG==='en'?'Edit event':'Редактировать событие'):(LANG==='en'?'New event':'Новое событие'));
-  document.getElementById('evFooter').style.display='flex';
+  document.getElementById('eventEditorTitle').textContent=evEditingId?(LANG==='en'?'Edit event':'Редактирование'):(LANG==='en'?'New event':'Новое событие');
   document.getElementById('evViewBlock').style.display='none';
   document.getElementById('evFormBlock').style.display='block';
   var editBtn=document.getElementById('eventEditBtn');
@@ -4529,50 +4498,6 @@ function delConcert(id){
     showUndoToast(LANG==='en'?'"'+name+'" deleted':'«'+name+'» удалён');
   });
 }
-function glassStyle(p,cancelB,okB){
-  [].forEach.call(p.querySelectorAll("input"),function(i){
-    var st=i.style;st.background="var(--s1)";st.border="1px solid var(--br)";st.borderRadius="10px";st.padding="12px 14px";st.fontSize="15px";st.color="#fff";st.fontFamily="'Golos Text',sans-serif";st.fontWeight="400";st.outline="none";st.boxSizing="border-box";
-  });
-  [].forEach.call(p.querySelectorAll("div"),function(d){
-    if(d.style.fontSize==="10px"&&d.style.textTransform==="uppercase"){d.style.fontSize="11px";d.style.color="#888";d.style.letterSpacing="1px";}
-  });
-  if(cancelB){var c=cancelB.style;c.background="rgba(255,255,255,0.07)";c.border="none";c.borderRadius="12px";c.color="#bbb";c.fontFamily="'Golos Text',sans-serif";c.fontSize="12px";c.fontWeight="500";c.letterSpacing="1.5px";c.textTransform="uppercase";}
-  if(okB){var o=okB.style;o.background="#fff";o.border="none";o.borderRadius="12px";o.color="#000";o.fontFamily="'Golos Text',sans-serif";o.fontSize="12px";o.fontWeight="600";o.letterSpacing="1.5px";o.textTransform="uppercase";}
-}
-function esify(ov,hdr,ttl,cls,foot){
-  var m=document.createElement("div");m.className="es-modal";
-  hdr.removeAttribute("style");hdr.className="es-hd";
-  var t=document.createElement("div");t.className="es-hd-t";
-  ttl.removeAttribute("style");ttl.className="es-title";ttl.style.fontSize="20px";
-  hdr.insertBefore(t,ttl);t.appendChild(ttl);
-  cls.removeAttribute("style");cls.className="es-x";
-  cls.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-  var b=document.createElement("div");b.className="es-body";
-  [].slice.call(ov.children).forEach(function(c){
-    if(c===hdr)return;
-    if(foot&&foot.indexOf(c)>=0)return;
-    b.appendChild(c);
-  });
-  m.appendChild(hdr);m.appendChild(b);
-  if(foot&&foot.length){var ft=document.createElement("div");ft.className="es-ft";foot.forEach(function(f){ft.appendChild(f);});m.appendChild(ft);}
-  ov.appendChild(m);
-}
-function glassify(ov,ttlEl,btns){
-  var z=Math.max(300,parseInt(ov.style.zIndex)||0);
-  ov.style.cssText="position:fixed;inset:0;z-index:"+z+";background:rgba(0,0,0,0);display:flex;justify-content:center;align-items:flex-end;";
-  var p=document.createElement("div");p.className="glass-sheet";
-  var h=document.createElement("div");h.className="glass-handle";p.appendChild(h);
-  while(ov.firstChild)p.appendChild(ov.firstChild);
-  if(ttlEl){ttlEl.className="glass-ttl";}
-  if(btns&&btns.length){
-    var row=document.createElement("div");row.style.cssText="display:flex;gap:12px;margin-top:16px;";
-    btns[0].parentNode.insertBefore(row,btns[0]);
-    btns.forEach(function(b){b.style.flex="1";b.style.width="auto";b.style.margin="0";b.style.height="46px";b.style.padding="0 6px";b.style.display="flex";b.style.alignItems="center";b.style.justifyContent="center";row.appendChild(b);});
-  }
-  glassStyle(p,btns&&btns[0],btns&&btns[1]);
-  ov.appendChild(p);
-  ov.addEventListener("mousedown",function(e){if(e.target===ov)ov.remove();});
-}
 function openConcert(){
   nConcert={name:""};
   var old=document.getElementById("concertDialogOv");if(old)old.remove();
@@ -4596,7 +4521,7 @@ function openConcert(){
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){var name=inp.value.trim();if(!name)return;nConcert.name=name;ov.remove();doSubmitConcert(null);}});
   cancelBtn.addEventListener("click",function(){ov.remove();});
   ov.appendChild(ttl);ov.appendChild(lbl);ov.appendChild(inp);ov.appendChild(okBtn);ov.appendChild(cancelBtn);
-  glassify(ov,ttl,[cancelBtn,okBtn]);document.body.appendChild(ov);
+  document.body.appendChild(ov);
   setTimeout(function(){inp.focus();},100);
 }
 function submitConcert(){doSubmitConcert(null);}
@@ -4624,7 +4549,7 @@ function buildSecModal(title,btnText,defaultName,editId){
   var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;";
   var ttl=document.createElement("div");ttl.style.cssText="font-family:'Golos Text',sans-serif;font-size:22px;font-weight:600;color:#f0ece4;";ttl.textContent=title;
   var cls=document.createElement("button");cls.style.cssText="background:#2a2a2a;border:none;color:#d0ccc4;border-radius:50%;width:32px;height:32px;font-size:13px;cursor:pointer;";cls.textContent="✕";
-  cls.style.display="none";cls.addEventListener("click",function(){ov.remove();});
+  cls.addEventListener("click",function(){ov.remove();});
   hdr.appendChild(ttl);hdr.appendChild(cls);ov.appendChild(hdr);
   // label
   var lbl=document.createElement("div");lbl.style.cssText="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b0aaa4;margin-bottom:7px;";lbl.textContent="Название";ov.appendChild(lbl);
@@ -4642,10 +4567,7 @@ function buildSecModal(title,btnText,defaultName,editId){
   btn.textContent=btnText;
   btn.addEventListener("click",function(){doSubmitSec(ov);});
   ov.appendChild(btn);
-  var cbtn=document.createElement("button");cbtn.textContent=LANG==="en"?"Cancel":"Отмена";
-  cbtn.style.cssText="border:1px solid var(--br);border-radius:8px;background:none;color:var(--mu);font-family:'Golos Text',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;";
-  cbtn.addEventListener("click",function(){ov.remove();});ov.appendChild(cbtn);
-  glassify(ov,ttl,[cbtn,btn]);document.body.appendChild(ov);
+  document.body.appendChild(ov);
   setTimeout(function(){inp.focus();if(editId)inp.select();},100);
 }
 function doSubmitSec(ov){
@@ -4671,7 +4593,7 @@ function openAddSec(){
   inp.value=LANG==="en"?"Section "+n:n+" отделение";
   d.dataset.editId="";
   document.getElementById("secDialogTitle").textContent=LANG==="en"?"New section":"Новое отделение";
-  d.style.display="flex";
+  d.style.display="block";
   setTimeout(function(){inp.focus();inp.select();},100);
 }
 function openRenameSec(secId){
@@ -4681,7 +4603,7 @@ function openRenameSec(secId){
   inp.value=sec.name;
   d.dataset.editId=String(secId);
   document.getElementById("secDialogTitle").textContent=LANG==="en"?"Rename":"Переименовать";
-  d.style.display="flex";
+  d.style.display="block";
   setTimeout(function(){inp.focus();inp.select();},100);
 }
 function secDialogOk(){
@@ -5811,7 +5733,7 @@ function showFormSectionPicker(sid){
   cancelBtn.addEventListener("click",function(){ov.remove();});
   ov.appendChild(cancelBtn);
 
-  glassify(ov,title);document.body.appendChild(ov);
+  document.body.appendChild(ov);
 }
 
 function renderLyricsLine(line){
@@ -5963,12 +5885,15 @@ function enterLyricsTapMode(){
   if(!ov){
     ov=document.createElement('div');
     ov.id='lyricsTapOv';
-    ov.className='es-ov';ov.style.cssText='z-index:250;display:flex;';
+    ov.style.cssText='position:fixed;inset:0;background:#111015;z-index:250;display:flex;flex-direction:column;';
     document.body.appendChild(ov);
   }
-  var h='<div class="es-hd"><div class="es-hd-t"><div class="es-sub">'+(LANG==='en'?'Section marking':'Режим разметки')+'</div><div class="es-title">'+esc(s.title||'')+'</div></div>'
-    +'<button class="es-x" onclick="exitLyricsTap()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>'
-    +'<div style="padding:16px 20px 0;flex-shrink:0;">'
+  var h='<div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">'
+    +'<div><div style="font-size:16px;font-weight:600;color:#f0ece4;">'+esc(s.title||'')+'</div>'
+    +'<div style="font-size:10px;color:var(--tx2);letter-spacing:2px;font-family:Golos Text,sans-serif;margin-top:2px;">РЕЖИМ РАЗМЕТКИ</div></div>'
+    +'<button onclick="exitLyricsTap()" style="background:rgba(192,57,43,0.15);border:1px solid #c0392b;border-radius:10px;color:#e05252;height:38px;padding:0 16px;font-size:12px;font-weight:600;font-family:Golos Text,sans-serif;cursor:pointer;">✕ Выйти</button>'
+    +'</div>'
+    +'<div style="padding:14px 16px 0;background:var(--bg);flex-shrink:0;">'
     +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">'
     +'<button onclick="lyricsTapTogglePlay()" id="lyricsTapBtn" style="width:36px;height:36px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">'
     +'<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><polygon points="3,2 16,9 3,16" fill="var(--tx2)"/></svg></button>'
@@ -5979,27 +5904,27 @@ function enterLyricsTapMode(){
     +'</div></div>'
     +'<span id="lyricsTapTime" style="font-size:13px;color:var(--tx2);font-family:Golos Text,sans-serif;min-width:36px;text-align:right;">0:00</span>'
     +'</div>'
-    +'<div id="lyricsTapHint" style="font-size:12px;color:#86868f;font-family:Golos Text,sans-serif;min-height:0;margin-bottom:0;"></div>'
+    +'<div id="lyricsTapHint" style="font-size:11px;color:#555;font-family:Golos Text,sans-serif;min-height:0;margin-bottom:0;"></div>'
     +'<div style="display:flex;gap:8px;margin-top:2px;">'
-    +'<button id="lyricsTapUndoBtn" onclick="lyricsTapUndo()" style="flex:1;height:42px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#ddd;font-family:Golos Text,sans-serif;font-size:14px;cursor:pointer;">Отменить</button>'
-    +'<button onclick="lyricsTapReset()" style="flex:1;height:42px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#ddd;font-family:Golos Text,sans-serif;font-size:14px;cursor:pointer;">Сбросить</button>'
+    +'<button id="lyricsTapUndoBtn" onclick="lyricsTapUndo()" style="flex:1;height:38px;background:var(--s1);border:none;border-radius:10px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:12px;font-weight:600;cursor:pointer;">Отменить</button>'
+    +'<button onclick="lyricsTapReset()" style="flex:1;height:38px;background:var(--s1);border:none;border-radius:10px;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:12px;font-weight:600;cursor:pointer;">Сбросить</button>'
     +'</div>'
     +'</div>'
-    +'<div class="es-body" style="padding-top:16px;"><div style="display:flex;flex-direction:column;gap:10px;">';
+    +'<div style="flex:1;overflow-y:auto;padding:16px;"><div style="display:flex;flex-direction:column;gap:10px;">';
   secs.forEach(function(sec){
     var hasTap=sec.time!==null;
     var tStr=hasTap?fmtLyricsTime(sec.time):'';
     h+='<button id="lhd_'+sec.idx+'" data-idx="'+sec.idx+'" data-name="'+esc(sec.name)+'" class="tap-sec-btn" style="'
       +'width:100%;min-height:56px;padding:14px 20px;display:flex;align-items:center;gap:12px;'
-      +'background:#232328;border:1.5px solid '+(hasTap?'#2dd4bf':'transparent')+';'
-      +'border-radius:12px;cursor:pointer;text-align:left;">'
+      +'background:var(--s1);border:1.5px solid '+(hasTap?'#2dd4bf':'transparent')+';'
+      +'border-radius:10px;cursor:pointer;text-align:left;">'
       +'<div id="dot_'+sec.idx+'" style="width:8px;height:8px;border-radius:50%;background:'+(hasTap?'#2dd4bf':'#3a3a46')+';flex-shrink:0;"></div>'
       +'<span id="name_'+sec.idx+'" style="font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:'+(hasTap?'var(--tx)':'#888')+';font-family:Golos Text,sans-serif;">'+esc(sec.name)+'</span>'
       +'<span id="time_'+sec.idx+'" style="margin-left:auto;font-size:12px;color:'+(hasTap?'#2dd4bf':'#888')+';font-family:Golos Text,sans-serif;font-weight:'+(hasTap?'700':'400')+';">'+(hasTap?tStr:(LANG==='en'?'tap →':'тап →'))+'</span>'
       +'</button>';
   });
   h+='</div></div>';
-  ov.innerHTML='<div class="es-modal">'+h+'</div>';
+  ov.innerHTML=h;
 
   // Глобальный обработчик на весь оверлей — держим экран включённым при тапе.
   // Саму разметку (лишний вызов lyricsTapSection) сюда раньше дублировали —
@@ -6389,7 +6314,7 @@ function showSectionPicker(s){
   cancelBtn.addEventListener("click",function(){ov.remove();});
 
   ov.appendChild(title);ov.appendChild(grid);ov.appendChild(customRow);ov.appendChild(cancelBtn);
-  glassify(ov,title);document.body.appendChild(ov);
+  document.body.appendChild(ov);
 }
 
 function saveCS(sid,fi,val){var s=findR(sid);if(!s)return;if(!s.chordsBySection)s.chordsBySection={};s.chordsBySection[fi]=val;save();}
@@ -7079,7 +7004,6 @@ document.addEventListener("DOMContentLoaded",function(){
   var okBtn=document.getElementById("secDialogOkBtn");
   var cancelBtn=document.getElementById("secDialogCancelBtn");
   var inp=document.getElementById("secDialogInp");
-  var sd=document.getElementById("secDialog");if(sd&&cancelBtn&&okBtn)glassStyle(sd,cancelBtn,okBtn);
   if(okBtn)okBtn.addEventListener("click",secDialogOk);
   if(cancelBtn)cancelBtn.addEventListener("click",secDialogCancel);
   if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter")secDialogOk();});
@@ -8403,7 +8327,7 @@ function openLyricsTextEditor(songId){
 function openImportModal(explicitSongId){
   var old=document.getElementById('importOv');if(old)old.remove();
   var ov=document.createElement('div');ov.id='importOv';
-  ov.className='es-ov';ov.style.cssText='z-index:260;display:flex;';
+  ov.style.cssText='position:fixed;inset:0;background:#111015;z-index:260;display:flex;flex-direction:column;padding:22px 16px;overflow-y:auto;';
 
   var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;';
   var ttl=document.createElement('div');ttl.style.cssText='font-family:Golos Text,sans-serif;font-size:20px;font-weight:500;color:#fff;';
@@ -8413,18 +8337,19 @@ function openImportModal(explicitSongId){
   hdr.appendChild(ttl);hdr.appendChild(cls);ov.appendChild(hdr);
 
   var hint=document.createElement('div');
-  hint.className='ui-sl';
+  hint.style.cssText='font-family:Golos Text,sans-serif;font-size:11px;color:#555;letter-spacing:1px;margin-bottom:10px;line-height:1.6;';
   hint.textContent=LANG==='en'?'Paste song text with chords':'Вставь текст песни с аккордами';
+  hint.style.color='var(--tx2)';
   ov.appendChild(hint);
 
   var ta=document.createElement('textarea');
-  ta.className='ui-inp';ta.style.cssText='height:auto;min-height:260px;padding:14px;font-size:13px;font-family:Courier New,monospace;line-height:1.8;resize:none;';
+  ta.style.cssText='width:100%;background:#22222a;border:1px solid #3a3a46;border-radius:8px;color:#d0ccc4;padding:12px;font-size:12px;font-family:Courier New,monospace;outline:none;resize:none;min-height:200px;line-height:1.8;';
   ta.placeholder=LANG==='en'?'[Verse]:\n[Am]Song text [F]here\n\n[Chorus]:\n[C]Chorus [G]text':'[Куплет]:\n[Am]Текст песни [F]здесь\n\n[Припев]:\n[C]Текст [G]припева';
   ov.appendChild(ta);
 
   var okBtn=document.createElement('button');
-  okBtn.className='ui-primary';
-  okBtn.textContent=LANG==='en'?'Parse & import':'Распознать и импортировать';
+  okBtn.style.cssText='width:100%;margin-top:12px;padding:12px;border:1px solid var(--tx2);border-radius:8px;background:transparent;color:var(--tx2);font-family:Golos Text,sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;';
+  okBtn.textContent=LANG==='en'?'PARSE & IMPORT':'РАСПОЗНАТЬ И ИМПОРТИРОВАТЬ';
   okBtn.onclick=function(){
     var raw=ta.value.trim();
     if(!raw)return;
@@ -8498,12 +8423,11 @@ function openImportModal(explicitSongId){
   ov.appendChild(okBtn);
 
   var cancelBtn=document.createElement('button');
-  cancelBtn.style.cssText="height:40px;padding:0 18px;border:none;border-radius:11px;background:rgba(255,255,255,0.07);color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;";
-  cancelBtn.textContent=LANG==='en'?'Cancel':'Отмена';
+  cancelBtn.style.cssText='width:100%;margin-top:8px;padding:10px;border:none;background:none;color:#444;font-family:Golos Text,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;';
+  cancelBtn.textContent=LANG==='en'?'CANCEL':'ОТМЕНА';
   cancelBtn.onclick=function(){ov.remove();};
   ov.appendChild(cancelBtn);
 
-  esify(ov,hdr,ttl,cls,[cancelBtn,okBtn]);
   document.body.appendChild(ov);
   setTimeout(function(){ta.focus();},100);
 }
@@ -8830,8 +8754,8 @@ if('serviceWorker' in navigator){
 </div>
 
 <!-- Device Role Sheet — выбор роли устройства при входе в Live -->
-<div id="deviceRoleOverlay" onclick="closeDeviceRoleSheet()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0));z-index:230;"></div>
-<div id="deviceRoleSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:231;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
+<div id="deviceRoleOverlay" onclick="closeDeviceRoleSheet()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:230;"></div>
+<div id="deviceRoleSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:231;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#888;text-align:center;margin-bottom:20px;" id="deviceRoleSheetTitle">РОЛЬ УСТРОЙСТВА</div>
   <div style="display:flex;gap:12px;">
@@ -8920,7 +8844,7 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-mix-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#1c1c22;border:2px solid #8a8a92;cursor:pointer;box-sizing:border-box;}
 .lc-mix-slider::-moz-range-track{height:2px;background:#4a4a52;border-radius:2px;}
 .lc-al{margin:-6px 0 18px;}
-.lc-al-open{width:100%;height:40px;border-radius:12px;border:none;background:rgba(255,255,255,0.07);color:#c9c5bd;font-size:13px;font-family:'Golos Text',sans-serif;cursor:pointer;}
+.lc-al-open{width:100%;height:40px;border-radius:10px;border:1px dashed #3a3a40;background:none;color:#c9c5bd;font-size:13px;font-family:'Golos Text',sans-serif;cursor:pointer;}
 .lc-al-info{font-size:12px;color:#8a857f;font-family:'Golos Text',sans-serif;margin-top:8px;}
 .lc-al-info:empty{display:none;}
 .lc-al-info b{color:#2dd4bf;font-weight:600;}
@@ -10213,7 +10137,6 @@ function toggleLiveMode(){
       if(cs&&cs.resetBuf) cs.resetBuf();
     });
     liveCardStates={};
-    _dg=null;_dgHide(); // диагностика (временно)
     liveAudioObjs={};
     liveActiveSongIdx=-1;
     detachLiveSync();
@@ -10383,7 +10306,6 @@ function _renderLiveCards(songs, containerId){
         // старт трека на одном таймере с щелчками метронома.
         // Трек загрузить не удалось — возвращаем кнопку и не держим очередь предзагрузки
         function _loadFailed(msg){
-          _dgStep(sid,cardState,'ошибка: '+(msg||'не загрузился'));
           loadStarted=false;loadCallbacks=[];
           playBtn.innerHTML=svgPlay;
           if(msg&&timeEl)timeEl.textContent=msg;
@@ -10401,7 +10323,6 @@ function _renderLiveCards(songs, containerId){
           loadStarted=true;
           // Определяем источник: локальный кэш или Storage URL
           var src=s.trackData||s.trackUrl||null;
-          if(!s.trackData)_dgStep(sid,cardState,'ищу копию трека на устройстве');
           if(!src){
             // Трек не в облаке и не в памяти — берём копию с этого устройства (IndexedDB)
             loadTrackIDB(s.id,function(rec){
@@ -10425,18 +10346,14 @@ function _renderLiveCards(songs, containerId){
           function _decodeTrackSrc(trackSrc){
             try{
               cardState.dbg.loadPct=(trackSrc===s.trackData)?null:0; // для локального трека процент не нужен
-              _dgStep(sid,cardState,String(trackSrc).indexOf('data:')===0?'читаю файл с устройства':'запрашиваю файл из облака');
               _fetchWithProgress(trackSrc,function(pct){
                 cardState.dbg.loadPct=pct;
-                _dgStep(sid,cardState,'скачиваю из облака '+pct+'%','dl');
               }).then(function(ab){
                 cardState.dbg.loadPct=null;
-                _dgStep(sid,cardState,'файл получен ('+(ab.byteLength/1048576).toFixed(1)+' МБ), распаковываю');
                 return getCtx().decodeAudioData(ab);
               }).then(function(buf){
                 trackBuf=buf;
                 cardState.trackDuration=buf.duration;
-                _dgStep(sid,cardState,'трек распакован');
                 // Если у песни изменены тональность/темп — заранее готовим обработчик, чтобы старт был мгновенным
                 if(fxWant().p||fxWant().r!==1){try{ensurePitchWorklet(getCtx()).catch(function(){});}catch(e){}}
                 cardState.dbg.created=true;
@@ -10557,7 +10474,6 @@ function _renderLiveCards(songs, containerId){
           if(!trackBuf){loadTrack(function(){startEverything(offset,noFx);});return;}
           var ctx=getCtx();
           if(ctx.state==='suspended'){
-            _dgStep(sid,cardState,'включаю аудио (было: suspended)');
             ctx.resume().then(function(){startEverything(offset,noFx);});
             return;
           }
@@ -10566,7 +10482,6 @@ function _renderLiveCards(songs, containerId){
           if(needFx&&!ctx._blPitchOk){
             // Обработчик ещё не загружен (первый раз) — грузим и стартуем; не вышло — играем оригинал
             playBtn.innerHTML=svgLoading;
-            _dgStep(sid,cardState,'загружаю обработчик тональности/темпа');
             ensurePitchWorklet(ctx).then(function(){startEverything(offset);}).catch(function(){
               _trackFxShowError(songObj.id);startEverything(offset,true);
             });
@@ -10619,7 +10534,6 @@ function _renderLiveCards(songs, containerId){
           srcNode.start(trackStart, Math.min(trackBuf.duration,offset+lat*fxRate));
           tStartCtx=trackStart-offW;
           cardState.tPlaying=true;
-          _dgStarted(sid,cardState,ctx,trackStart);
           playBtn.innerHTML=svgStop;
           // Обновляем sticky bar немедленно
           var lpBtn=document.getElementById('livePlayerPlayBtn');
@@ -10645,7 +10559,6 @@ function _renderLiveCards(songs, containerId){
 
         playBtn.addEventListener('click',function(e){
           if(e)e.stopPropagation();
-          _dgClick(sid,cardState,songObj.title||'',!!trackBuf,loadStarted);
           if(cardState.tPlaying){stopAll();return;}
           if(loadStarted&&!trackBuf){return;} // загрузка в процессе — игнорируем
           // Показываем индикатор загрузки сразу
@@ -10653,7 +10566,6 @@ function _renderLiveCards(songs, containerId){
           loadTrack(function(){startEverything(tOffset);});
         });
         cardState.togglePlay=function(){
-          _dgClick(sid,cardState,songObj.title||'',!!trackBuf,loadStarted);
           if(cardState.tPlaying){stopAll();return true;}
           if(loadStarted&&!trackBuf){return true;}
           if(!trackBuf) playBtn.innerHTML=svgLoading;
@@ -10893,86 +10805,6 @@ function _renderLiveCards(songs, containerId){
 } // end _renderLiveCards
 var _liveLoadQueue=[];
 var _liveLoadQueueBusy=false;
-// ===== ДИАГНОСТИКА ЗАПУСКА ТРЕКА (временно, удалить после исправления) =====
-// Только смотрит и показывает. Плашка появляется, лишь если трек не стартовал за 1,5 сек.
-var _dg=null;
-function _dgCtxInfo(own){
-  var all=0,run=0;
-  Object.keys(liveCardStates).forEach(function(k){var c=liveCardStates[k]&&liveCardStates[k].cardState;if(c&&c.actx&&c.actx.state!=='closed'){all++;if(c.actx.state==='running')run++;}});
-  return 'аудио этой песни: '+(own&&own.actx?own.actx.state:'не создано')+'; всего контекстов: '+all+', работают: '+run;
-}
-function _dgClick(sid,cs,title,hasBuf,loading){
-  try{
-    if(cs.tPlaying){_dg=null;_dgHide();return;}
-    var dot=document.getElementById('lcLoadDot_'+sid);
-    var lit=!!(dot&&dot.classList.contains('ready'));
-    if(_dg&&_dg.sid===sid&&!_dg.done){_dgStep(sid,cs,'повторное нажатие');return;}
-    if(_dg&&_dg.timer)clearInterval(_dg.timer);
-    _dgHide();
-    var a=_dg={sid:sid,title:title,t0:performance.now(),steps:[],done:false,shown:false};
-    a.head='огонёк: '+(lit?'горит':'не горит')+'; трек в памяти: '+(hasBuf?'да':'НЕТ')+'; загрузка идёт: '+(loading&&!hasBuf?'да':'нет');
-    a.ctx=_dgCtxInfo(cs);
-    if(loading&&!hasBuf)_dgStep(sid,cs,'нажатие пропущено, идёт загрузка'+(cs.dgLast?' ('+cs.dgLast+')':''));
-    a.timer=setInterval(function(){
-      if(_dg!==a||(a.done&&!a.shown)){clearInterval(a.timer);return;}
-      if(!a.done&&performance.now()-a.t0>1500){a.shown=true;}
-      if(a.shown)_dgRender();
-      if(a.done||performance.now()-a.t0>180000)clearInterval(a.timer);
-    },500);
-  }catch(e){}
-}
-function _dgStep(sid,cs,text,key){
-  try{
-    cs.dgLast=text;
-    var a=_dg;if(!a||a.sid!==sid||a.done)return;
-    var t=((performance.now()-a.t0)/1000).toFixed(1);
-    var last=a.steps[a.steps.length-1];
-    if(key&&last&&last.key===key)last.text=text; // проценты — в одной строке
-    else a.steps.push({t:t,text:text,key:key});
-    if(a.shown)_dgRender();
-  }catch(e){}
-}
-// Звук считаем пошедшим, только когда часы аудио реально дошли до начала трека
-function _dgStarted(sid,cs,ctx,trackStart){
-  try{
-    var a=_dg;if(!a||a.sid!==sid||a.done)return;
-    _dgStep(sid,cs,'команда старта отдана (аудио: '+ctx.state+')');
-    var lead=Math.max(0,trackStart-ctx.currentTime),w0=performance.now();
-    var iv=setInterval(function(){
-      if(_dg!==a||a.done||!cs.tPlaying){clearInterval(iv);if(_dg===a&&!a.done){a.done=true;}return;}
-      if(ctx.currentTime>=trackStart){
-        clearInterval(iv);
-        var waited=(performance.now()-a.t0)/1000-lead;
-        _dgStep(sid,cs,'звук пошёл'+(lead>0.5?' (из них отсчёт '+lead.toFixed(1)+' с)':''));
-        a.done=true;
-        if(waited>1.5)a.shown=true;
-        if(a.shown)_dgRender(); else _dgHide();
-      } else if(performance.now()-w0>(lead+1.5)*1000){
-        a.shown=true;
-        _dgStep(sid,cs,'жду аудиовыход: часы звука стоят (аудио: '+ctx.state+')','clock');
-      }
-    },100);
-  }catch(e){}
-}
-function _dgHide(){var el=document.getElementById('dgBox');if(el)el.remove();}
-function _dgRender(){
-  try{
-    var a=_dg;if(!a)return;
-    var el=document.getElementById('dgBox');
-    if(!el){
-      el=document.createElement('div');el.id='dgBox';
-      el.style.cssText='position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 64px);max-width:520px;margin:0 auto;z-index:2147483000;background:rgba(20,20,22,.96);border:1px solid #555;border-radius:12px;padding:10px 12px;color:#ddd;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;';
-      el.onclick=function(){if(_dg){_dg.done=true;_dg.shown=false;}el.remove();};
-      document.body.appendChild(el);
-    }
-    var last=a.steps[a.steps.length-1];
-    var total=a.done&&last?last.t:((performance.now()-a.t0)/1000).toFixed(1);
-    el.textContent='Диагностика · '+a.title+' · '+total+' с\n'+a.head+'\n'+a.ctx+'\n'
-      +a.steps.map(function(x){return x.t+' с — '+x.text;}).join('\n')
-      +'\n(сделайте снимок экрана; нажмите, чтобы скрыть)';
-  }catch(e){}
-}
-// ===== конец диагностики =====
 function _processLiveLoadQueue(){
   if(_liveLoadQueueBusy)return;
   var uniqueKey=_liveLoadQueue.shift();
@@ -11573,32 +11405,32 @@ function undoLast(){
 }
 </script>
 <!-- ChordPro Import Browser -->
-<div id="chordImportOverlay" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:500;flex-direction:column;">
-  <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;">
-    <button class="es-x" onclick="closeChordImportBrowser()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-    <input id="chordImportUrl" type="url" class="ui-inp" style="flex:1;height:40px;font-size:14px;" placeholder="https://tabs.ultimate-guitar.com/...">
-    <button class="ui-primary" onclick="chordImportGo()" style="height:40px;padding:0 16px;flex-shrink:0;">Go</button>
+<div id="chordImportOverlay" style="display:none;position:fixed;inset:0;background:#111015;z-index:500;flex-direction:column;">
+  <div style="display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #202020;flex-shrink:0;background:#111116;">
+    <button onclick="closeChordImportBrowser()" style="background:none;border:none;color:#aaa;font-size:13px;cursor:pointer;padding:0 8px 0 0;flex-shrink:0;">✕</button>
+    <input id="chordImportUrl" type="url" style="flex:1;background:#202020;border:1px solid #2a2a32;border-radius:8px;padding:8px 12px;color:#fff;font-family:'Golos Text',sans-serif;font-size:13px;outline:none;" placeholder="https://tabs.ultimate-guitar.com/...">
+    <button onclick="chordImportGo()" style="background:#fff;border:none;border-radius:8px;padding:8px 14px;color:#000;font-family:'Golos Text',sans-serif;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;">GO</button>
   </div>
   <!-- Быстрые ссылки -->
-  <div style="display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;overflow-x:auto;">
-    <button onclick="chordImportNavigate('https://tabs.ultimate-guitar.com')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">Ultimate Guitar</button>
-    <button onclick="chordImportNavigate('https://www.e-chords.com')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">E-Chords</button>
-    <button onclick="chordImportNavigate('https://www.chordie.com')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">Chordie</button>
-    <button onclick="chordImportNavigate('https://amdm.ru')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">AMDM.ru</button>
-    <button onclick="chordImportNavigate('https://mychords.net')" style="flex-shrink:0;padding:0 14px;height:32px;background:#232328;border:none;border-radius:16px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:12px;cursor:pointer;">MyChords</button>
+  <div style="display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #202020;flex-shrink:0;overflow-x:auto;">
+    <button onclick="chordImportNavigate('https://tabs.ultimate-guitar.com')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">Ultimate Guitar</button>
+    <button onclick="chordImportNavigate('https://www.e-chords.com')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">E-Chords</button>
+    <button onclick="chordImportNavigate('https://www.chordie.com')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">Chordie</button>
+    <button onclick="chordImportNavigate('https://amdm.ru')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">AMDM.ru</button>
+    <button onclick="chordImportNavigate('https://mychords.net')" style="flex-shrink:0;padding:6px 12px;background:#202020;border:1px solid #2a2a32;border-radius:16px;color:#aaa;font-family:'Golos Text',sans-serif;font-size:11px;cursor:pointer;">MyChords</button>
   </div>
   <!-- iframe -->
   <iframe id="chordImportFrame" style="flex:1;border:none;background:#fff;" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"></iframe>
   <!-- Кнопка парсинга -->
-  <div style="padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;">
-    <div id="chordImportHint" style="font-size:12px;color:#86868f;font-family:'Golos Text',sans-serif;margin-bottom:10px;text-align:center;">Найдите песню и нажмите «Импортировать аккорды»</div>
-    <button class="ui-primary" onclick="chordImportParse()" style="width:100%;height:46px;">Импортировать аккорды</button>
+  <div style="padding:12px 14px;border-top:1px solid #202020;background:#111116;flex-shrink:0;">
+    <div id="chordImportHint" style="font-size:11px;color:#555;font-family:'Golos Text',sans-serif;margin-bottom:8px;text-align:center;">Найдите песню и нажмите «Импортировать аккорды»</div>
+    <button onclick="chordImportParse()" style="width:100%;padding:14px;background:#fff;border:none;border-radius:12px;color:#000;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:600;cursor:pointer;">Импортировать аккорды</button>
   </div>
 </div>
 
 </body>
-<div id="confirmSheetOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0));z-index:400;"></div>
-<div id="confirmSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:24px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:401;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
+<div id="confirmSheetOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:400;"></div>
+<div id="confirmSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.92);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.1);border-radius:24px 24px 0 0;padding:24px 20px calc(34px + env(safe-area-inset-bottom,0px));z-index:401;box-shadow:0 -8px 30px rgba(0,0,0,.4);">
   <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;"></div>
   <div id="confirmSheetMsg" style="font-family:'Golos Text',sans-serif;font-size:16px;color:#fff;text-align:center;margin-bottom:24px;"></div>
   <button id="confirmSheetOk" style="width:100%;padding:14px;background:#c0392b;border:none;border-radius:12px;color:#fff;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;"></button>
