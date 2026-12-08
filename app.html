@@ -10917,6 +10917,7 @@ function _dgStarted(sid,cs,ctx,trackStart){
 }
 function _dgHide(){var el=document.getElementById('dgBox');if(el)el.remove();}
 function _dgRender(){
+  return; // окно диагностики отключено
   try{
     var a=_dg;if(!a)return;
     var el=document.getElementById('dgBox');
