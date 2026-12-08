@@ -967,6 +967,8 @@ textarea.fi.tall{min-height:120px;}
 @media (min-width:700px){.glass-sheet{padding-left:max(20px,calc((100% - 640px)/2));padding-right:max(20px,calc((100% - 640px)/2));}}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet{animation:sheetUp .42s cubic-bezier(.32,.72,0,1);}
+@keyframes sheetDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
+.sh-closing{animation:sheetDown .26s cubic-bezier(.4,0,1,1) forwards!important;pointer-events:none;}
 @media (prefers-reduced-motion:reduce){.glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet{animation:none;}}
 .glass-handle{width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;}
 .glass-ttl{font-family:'Golos Text',sans-serif!important;font-size:11px!important;font-weight:600!important;letter-spacing:2px!important;color:#bbb!important;text-align:center!important;text-transform:uppercase;margin-bottom:20px!important;flex:1;}
@@ -1815,7 +1817,7 @@ function openStatusManager(){
   var a=document.getElementById('statusMgrAddBtn');
   if(a)a.textContent=LANG==='en'?'+ Add status':'+ Добавить статус';
   document.getElementById('statusMgrOverlay').style.display='block';
-  document.getElementById('statusMgrSheet').style.display='block';
+  cancelSheetClose('statusMgrSheet');document.getElementById('statusMgrSheet').style.display='block';
 }
 function closeStatusManager(){
   document.getElementById('statusMgrOverlay').style.display='none';
@@ -1851,7 +1853,7 @@ function openAddStatus(){
   var inp=document.getElementById('statusEditName');if(inp)inp.value='';
   rColorPicker();
   document.getElementById('statusEditOverlay').style.display='block';
-  document.getElementById('statusEditSheet').style.display='block';
+  cancelSheetClose('statusEditSheet');document.getElementById('statusEditSheet').style.display='block';
   setTimeout(function(){var inp=document.getElementById('statusEditName');if(inp)inp.focus();},100);
 }
 function openEditStatus(id){
@@ -1863,7 +1865,7 @@ function openEditStatus(id){
   var inp=document.getElementById('statusEditName');if(inp)inp.value=st.label;
   rColorPicker();
   document.getElementById('statusEditOverlay').style.display='block';
-  document.getElementById('statusEditSheet').style.display='block';
+  cancelSheetClose('statusEditSheet');document.getElementById('statusEditSheet').style.display='block';
 }
 function closeStatusEdit(){
   document.getElementById('statusEditOverlay').style.display='none';
@@ -2195,8 +2197,8 @@ function showConfirmSheet(message,confirmLabel,onConfirm,onCancel){
   msg.textContent=message;
   okBtn.textContent=confirmLabel||(LANG==='en'?'OK':'OK');
   cancelBtn.textContent=LANG==='en'?'Cancel':'Отмена';
-  overlay.style.display='block';sheet.style.display='block';
-  function close(){overlay.style.display='none';sheet.style.display='none';}
+  cancelSheetClose('confirmSheet');overlay.style.display='block';sheet.style.display='block';
+  function close(){slideOutSheet('confirmSheet',function(){overlay.style.display='none';sheet.style.display='none';});}
   okBtn.onclick=function(){close();if(onConfirm)onConfirm();};
   cancelBtn.onclick=function(){close();if(onCancel)onCancel();};
   overlay.onclick=function(){close();if(onCancel)onCancel();};
@@ -4574,8 +4576,65 @@ function glassify(ov,ttlEl,btns){
   }
   glassStyle(p,btns&&btns[0],btns&&btns[1]);
   ov.appendChild(p);
+  var _rm=ov.remove.bind(ov),_closing=false;
+  ov.remove=function(){
+    if(_closing)return;_closing=true;
+    ov.removeAttribute("id");ov.style.pointerEvents="none";
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){_rm();return;}
+    p.classList.add("sh-closing");setTimeout(_rm,270);
+  };
   ov.addEventListener("mousedown",function(e){if(e.target===ov)ov.remove();});
 }
+var SHEET_CLOSERS={statusMgrSheet:"closeStatusManager",statusEditSheet:"closeStatusEdit",deviceRoleSheet:"closeDeviceRoleSheet"};
+function slideOutSheet(id,fn){
+  var sh=document.getElementById(id);
+  if(!sh||sh.style.display==="none"||sh.classList.contains("sh-closing")){if(!sh||sh.style.display==="none")fn();return;}
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){fn();return;}
+  sh.classList.add("sh-closing");
+  sh._ct=setTimeout(function(){sh._ct=null;sh.classList.remove("sh-closing");fn();},270);
+}
+function cancelSheetClose(id){
+  var sh=document.getElementById(id);
+  if(sh&&sh._ct){clearTimeout(sh._ct);sh._ct=null;sh.classList.remove("sh-closing");}
+}
+window.addEventListener("load",function(){
+  Object.keys(SHEET_CLOSERS).forEach(function(id){
+    var name=SHEET_CLOSERS[id],orig=window[name];
+    if(typeof orig!=="function")return;
+    window[name]=function(){var a=arguments;slideOutSheet(id,function(){orig.apply(null,a);});};
+  });
+  // drag down from the top edge of a sheet
+  var cur=null,sy=0,dy=0;
+  var SEL=".glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet";
+  document.addEventListener("touchstart",function(e){
+    var t=e.touches[0],sh=t.target.closest&&t.target.closest(SEL);
+    if(!sh||sh.classList.contains("sh-closing"))return;
+    var r=sh.getBoundingClientRect();
+    if(t.clientY-r.top>48)return;
+    cur=sh;sy=t.clientY;dy=0;sh.style.transition="none";
+  },{passive:true});
+  document.addEventListener("touchmove",function(e){
+    if(!cur)return;
+    dy=Math.max(0,e.touches[0].clientY-sy);
+    cur.style.animation="none";cur.style.transform="translateY("+dy+"px)";
+    e.preventDefault();
+  },{passive:false});
+  function end(){
+    if(!cur)return;var sh=cur;cur=null;
+    sh.style.transition="transform .25s cubic-bezier(.32,.72,0,1)";
+    if(dy>80){
+      sh.style.transition="";sh.style.transform="";sh.style.animation="";
+      if(sh.id==="confirmSheet"){var c=document.getElementById("confirmSheetCancel");if(c)c.click();}
+      else if(SHEET_CLOSERS[sh.id])window[SHEET_CLOSERS[sh.id]]();
+      else if(sh.parentNode&&sh.parentNode.remove)sh.parentNode.remove();
+    }else{
+      sh.style.transform="translateY(0)";
+      setTimeout(function(){sh.style.transition="";sh.style.transform="";sh.style.animation="";},260);
+    }
+    dy=0;
+  }
+  document.addEventListener("touchend",end);document.addEventListener("touchcancel",end);
+});
 function openConcert(){
   nConcert={name:""};
   var old=document.getElementById("concertDialogOv");if(old)old.remove();
@@ -9056,7 +9115,7 @@ function openDeviceRoleSheet(){
   updateDeviceRoleSheetLang();
   updateDeviceRoleSheetActive();
   document.getElementById('deviceRoleOverlay').style.display='block';
-  document.getElementById('deviceRoleSheet').style.display='block';
+  cancelSheetClose('deviceRoleSheet');document.getElementById('deviceRoleSheet').style.display='block';
 }
 function closeDeviceRoleSheet(){
   document.getElementById('deviceRoleOverlay').style.display='none';
