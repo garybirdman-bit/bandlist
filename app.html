@@ -965,6 +965,14 @@ textarea.fi.tall{min-height:120px;}
 .map-sheet{position:fixed;bottom:0;left:0;right:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
 .glass-sheet{width:100%;box-sizing:border-box;max-height:90%;overflow-y:auto;background:rgba(28,29,31,0.45);-webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.4);}
 @media (min-width:700px){.glass-sheet{padding-left:max(20px,calc((100% - 640px)/2));padding-right:max(20px,calc((100% - 640px)/2));}}
+/* fx: press, view fade, row cascade */
+.ui-btn:active,.ui-primary:active,.es-del:active,.auth-btn-primary:active,.auth-btn-google:active,.form-add-btn:active,.chord-add-btn:active,.sec-add-song:active,.add-sec-btn:active,#statusMgrAddBtn:active,.glass-sheet button:active,#statusMgrSheet button:active,#statusEditSheet button:active,#deviceRoleSheet button:active,#confirmSheet button:active{transform:scale(.96);transition:transform .14s cubic-bezier(.3,.7,.3,1);}
+.ui-ib:active,.es-x:active,.bnav-item:active{transform:scale(.92);transition:transform .14s cubic-bezier(.3,.7,.3,1);}
+@keyframes viewFade{from{opacity:0}to{opacity:1}}
+.v-in{animation:viewFade .28s ease;}
+@keyframes rowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.row-in{animation:rowIn .45s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i,0)*40ms);}
+@media (prefers-reduced-motion:reduce){.v-in,.row-in{animation:none;}}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet{animation:sheetUp .42s cubic-bezier(.32,.72,0,1);}
 @keyframes sheetDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
@@ -3692,6 +3700,16 @@ function updateSetlistDuration(){
 // Вкладки «Песни» и «События» записываются в историю браузера:
 // кнопка «Назад» с них возвращает на главный экран (Сетлист), а не уводит с приложения.
 var _svNoHist=false;
+function fxEnter(v,prev){
+  if(v===prev)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var el=document.getElementById(v==="rep"?"viewRep":v==="events"?"viewEvents":"viewSetlist");
+  if(!el)return;
+  el.classList.remove("v-in");void el.offsetWidth;el.classList.add("v-in");
+  var rows=[].slice.call(el.querySelectorAll(".row,.rep-row")).slice(0,14);
+  rows.forEach(function(r,i){r.style.setProperty("--i",i);r.classList.add("row-in");});
+  setTimeout(function(){el.classList.remove("v-in");rows.forEach(function(r){r.classList.remove("row-in");r.style.removeProperty("--i");});},1100);
+}
 function switchView(v){
   closeCtx();
   var _prevView=currentView;
@@ -3728,6 +3746,7 @@ function switchView(v){
   if(v==="rep"){rRep();rStatusFilter();}
   if(v==="events"){applyEventsLang();rEvents();}
   updateSetlistDuration();
+  try{fxEnter(v,_prevView);}catch(e){}
 }
 
 /* ============ EVENTS / СОБЫТИЯ ============ */
