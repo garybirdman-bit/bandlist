@@ -204,10 +204,12 @@ body.guest-readonly [data-leader-only]{display:none!important;}
 .gmp-member-meta{font-size:12px;color:var(--mu2);margin-top:1px;}
 .gmp-role-badge{font-family:'Golos Text',sans-serif;font-size:9.5px;letter-spacing:0.5px;text-transform:uppercase;font-weight:600;color:var(--mu2);border:1px solid var(--br);border-radius:5px;padding:3px 7px;flex-shrink:0;}
 .ev-contact-row{display:flex;gap:8px;}
-.ev-contact-row input{flex:1;min-width:0;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:12px;font-size:14px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;}
-.ev-contact-row .ev-contact-rm{flex-shrink:0;width:40px;background:none;border:1.5px solid var(--br);border-radius:8px;color:var(--mu2);font-size:16px;cursor:pointer;}
-.ev-view-contact{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:11px 14px;cursor:pointer;}
-.ev-view-contact .cc-icon{width:34px;height:34px;border-radius:50%;background:var(--s3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ev-contact-row input{flex:1;min-width:0;height:46px;background:#232328;border:1px solid transparent;border-radius:11px;color:#fff;padding:0 14px;font-size:16px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;transition:border-color .15s;}
+.ev-contact-row input:focus{border-color:rgba(255,255,255,.3);}
+.ev-contact-row input::placeholder{color:#64646d;}
+.ev-contact-row .ev-contact-rm{flex-shrink:0;width:46px;height:46px;background:rgba(255,255,255,0.07);border:none;border-radius:11px;color:#bbb;font-size:18px;cursor:pointer;}
+.ev-view-contact{display:flex;align-items:center;gap:12px;background:#232328;border:none;border-radius:12px;padding:11px 14px;cursor:pointer;}
+.ev-view-contact .cc-icon{width:34px;height:34px;border-radius:50%;background:#2e2e34;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .ev-view-contact .cc-info{flex:1;min-width:0;}
 .ev-view-contact .cc-name{font-size:14px;font-weight:600;color:var(--tx);}
 .ev-view-contact .cc-phone{font-size:12px;color:var(--mu2);margin-top:1px;}
@@ -1421,18 +1423,20 @@ textarea.fi.tall{min-height:120px;}
   <div id="statsContent"></div>
 </div>
 
-<div id="eventEditor" style="display:none;position:fixed;inset:0;background:#111015;z-index:200;flex-direction:column;overflow-y:auto;padding:24px 20px 40px;box-sizing:border-box;">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;position:relative;">
-    <button onclick="closeEventEditor()" style="background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;z-index:1;">‹</button>
-    <div id="eventEditorTitle" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Golos Text',sans-serif;font-size:17px;font-weight:600;color:#fff;white-space:nowrap;">Новое событие</div>
-    <div style="display:flex;align-items:center;gap:14px;z-index:1;">
-      <button id="eventDeleteBtn" data-editable onclick="deleteEvent()" style="background:none;border:none;color:#c0392b;font-size:13px;cursor:pointer;display:none;">Удалить</button>
+<div id="eventEditor" class="es-ov" style="display:none;z-index:200;">
+ <div class="es-modal">
+  <div class="es-hd">
+    <div class="es-hd-t">
+      <div class="es-sub" id="eventEditorSub">Событие</div>
+      <div class="es-title" id="eventEditorTitle"></div>
     </div>
+    <button class="es-x" onclick="closeEventEditor()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
+  <div class="es-body" id="eventBody">
 
   <!-- Режим просмотра: только данные + кнопка "Редактировать" -->
   <div id="evViewBlock" style="display:none;">
-    <div id="evViewName" style="font-family:'Golos Text',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:18px;"></div>
+    <div id="evViewName" style="display:none;font-family:'Golos Text',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:18px;"></div>
     <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
       <div style="display:flex;gap:12px;align-items:flex-start;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--mu2)" stroke-width="1.8" style="margin-top:1px;flex-shrink:0;"><rect x="3" y="5" width="18" height="16" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
@@ -1453,45 +1457,44 @@ textarea.fi.tall{min-height:120px;}
   <!-- Режим редактирования: форма -->
   <div id="evFormBlock" style="display:none;">
 
-  <div id="evLblName" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Название</div>
-  <input id="evInpName" placeholder="День города" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;margin-bottom:16px;">
+  <div class="ui-sl" id="evLblName">Название</div>
+  <input class="ui-inp" id="evInpName" placeholder="День города" style="margin-bottom:18px;">
 
-  <div style="display:flex;gap:10px;margin-bottom:16px;">
-    <div style="flex:1;">
-      <div id="evLblDate" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Дата</div>
-      <input id="evInpDate" type="date" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;">
+  <div style="display:flex;gap:12px;margin-bottom:18px;">
+    <div style="flex:1;min-width:0;">
+      <div class="ui-sl" id="evLblDate">Дата</div>
+      <input class="ui-inp" id="evInpDate" type="date">
     </div>
-    <div style="flex:1;">
-      <div id="evLblTime" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Время</div>
-      <input id="evInpTime" type="time" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;">
+    <div style="flex:1;min-width:0;">
+      <div class="ui-sl" id="evLblTime">Время</div>
+      <input class="ui-inp" id="evInpTime" type="time">
     </div>
   </div>
 
-  <div id="evLblLoc" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Место</div>
-  <input id="evInpLoc" placeholder="Название места" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;margin-bottom:16px;">
+  <div class="ui-sl" id="evLblLoc">Место</div>
+  <input class="ui-inp" id="evInpLoc" placeholder="Название места" style="margin-bottom:18px;">
 
-  <div id="evLblConcert" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Сетлист</div>
-  <div style="position:relative;margin-bottom:24px;">
-    <button id="evConcertBtn" onclick="toggleConcertPicker()" type="button" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;">
+  <div class="ui-sl" id="evLblConcert">Сетлист</div>
+  <div style="position:relative;margin-bottom:18px;">
+    <button id="evConcertBtn" onclick="toggleConcertPicker()" type="button" class="ui-inp" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;">
       <span id="evConcertBtnTxt">— Нет —</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mu2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
     </button>
-    <div id="concertPickerList" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--s2);border:1px solid var(--br);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:30;max-height:240px;overflow-y:auto;"></div>
+    <div id="concertPickerList" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#2a2a30;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:30;max-height:240px;overflow-y:auto;"></div>
   </div>
 
-  <div id="evLblNotes" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Заметки</div>
-  <textarea id="evInpNotes" placeholder="Не забыть..." rows="3" style="width:100%;background:var(--s2);border:1.5px solid var(--br);border-radius:8px;color:var(--tx);padding:13px;font-size:15px;outline:none;box-sizing:border-box;font-family:'Golos Text',sans-serif;margin-bottom:24px;resize:vertical;"></textarea>
+  <div class="ui-sl" id="evLblNotes">Заметки</div>
+  <textarea class="ui-inp" id="evInpNotes" placeholder="Не забыть..." rows="3" style="height:auto;min-height:96px;padding:12px 14px;resize:vertical;margin-bottom:18px;"></textarea>
 
-  <div id="evLblContacts" style="font-size:10px;letter-spacing:1.5px;color:#fff;margin-bottom:6px;text-transform:uppercase;">Контакты</div>
+  <div class="ui-sl" id="evLblContacts">Контакты</div>
   <div id="evContactsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
-  <button type="button" onclick="addContactRow()" id="evAddContactBtn" style="width:100%;padding:11px;background:none;border:1.5px dashed var(--br);border-radius:8px;color:var(--tx2);font-size:13px;font-weight:600;cursor:pointer;font-family:'Golos Text',sans-serif;margin-bottom:24px;">+ Ещё контакт</button>
+  <button type="button" onclick="addContactRow()" id="evAddContactBtn" style="display:block;width:100%;height:46px;padding:0 14px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#bbb;font-family:'Golos Text',sans-serif;font-size:14px;cursor:pointer;margin-bottom:8px;">+ Ещё контакт</button>
 
-  <button id="evSaveBtn" onclick="saveEvent()" style="width:100%;padding:15px;background:#fff;border:none;border-radius:10px;color:#111015;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:'Golos Text',sans-serif;">Сохранить</button>
   </div>
 
   <!-- Перейти к сетлисту — самое частое действие, поэтому яркая кнопка и первая по порядку -->
-  <button id="evGotoSetlistBtn" onclick="gotoEventSetlist()" style="display:none;width:100%;padding:14px;background:#fff;border:none;border-radius:10px;color:#111015;font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111015" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+  <button id="evGotoSetlistBtn" onclick="gotoEventSetlist()" style="display:none;width:100%;height:46px;padding:0 14px;background:#f2f2f4;border:none;border-radius:12px;color:#111;font-size:14px;font-weight:600;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
     <span id="evGotoSetlistTxt">Перейти к сетлисту</span>
   </button>
 
@@ -1502,14 +1505,20 @@ textarea.fi.tall{min-height:120px;}
       <span style="font-size:9px;letter-spacing:1.5px;background:var(--s2);color:var(--mu);padding:3px 8px;border-radius:5px;text-transform:uppercase;">Архив</span>
       <span id="evArchiveLbl" style="font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;">Что играли</span>
     </div>
-    <div id="evArchiveList" style="display:flex;flex-direction:column;gap:1px;border-radius:10px;overflow:hidden;"></div>
+    <div id="evArchiveList" style="display:flex;flex-direction:column;gap:1px;border-radius:12px;overflow:hidden;"></div>
   </div>
 
   <!-- Редактировать — редкое административное действие, поэтому тусклая кнопка и вторая -->
-  <button id="eventEditBtn" data-editable onclick="enterEventEditMode()" style="display:none;width:100%;padding:14px;background:var(--s2);border:1.5px solid var(--br);border-radius:10px;color:#fff;font-size:13px;font-weight:600;letter-spacing:0.5px;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
+  <button id="eventEditBtn" data-editable onclick="enterEventEditMode()" style="display:none;width:100%;height:46px;padding:0 14px;background:rgba(255,255,255,0.07);border:none;border-radius:12px;color:#ddd;font-size:14px;font-weight:500;cursor:pointer;font-family:'Golos Text',sans-serif;margin-top:8px;align-items:center;justify-content:center;gap:8px;">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
     <span id="evEditBtnTxt">Редактировать</span>
   </button>
+  </div>
+  <div class="es-ft" id="evFooter" style="display:none;">
+    <button class="es-del" id="eventDeleteBtn" data-editable onclick="deleteEvent()" style="display:none;"></button>
+    <button class="ui-primary" id="evSaveBtn" onclick="saveEvent()" style="margin-left:auto;">Сохранить</button>
+  </div>
+ </div>
 </div>
 
 <div class="bottom-nav" id="bottomNav">
@@ -4018,8 +4027,7 @@ function applyEventsLang(){
     evLblConcert:LANG==='en'?'Setlist':'Сетлист',
     evLblNotes:LANG==='en'?'Notes':'Заметки',
     evLblContacts:LANG==='en'?'Contacts':'Контакты',
-    evAddContactBtn:LANG==='en'?'+ Another contact':'+ Ещё контакт',
-    eventDeleteBtn:LANG==='en'?'Delete':'Удалить'
+    evAddContactBtn:LANG==='en'?'+ Another contact':'+ Ещё контакт'
   };
   Object.keys(map).forEach(function(id){
     var el=document.getElementById(id);
@@ -4088,7 +4096,7 @@ function openEventEditor(id){
   document.getElementById('evInpLoc').value=ev?ev.location:'';
   document.getElementById('evInpNotes').value=ev?(ev.notes||''):'';
   renderContactRows(ev&&ev.contacts&&ev.contacts.length?ev.contacts:[{name:'',phone:''}]);
-  document.getElementById('eventDeleteBtn').style.display=ev?'block':'none';
+  var _db=document.getElementById('eventDeleteBtn');_db.innerHTML=lic('trash-2',16)+'<span>'+(LANG==='en'?'Delete':'Удалить')+'</span>';_db.style.display=ev?'flex':'none';
   evSelectedConcertId=ev&&ev.concertId?ev.concertId:null;
   updateConcertBtnLabel();
   var gotoBtn=document.getElementById('evGotoSetlistBtn');
@@ -4144,15 +4152,23 @@ function renderEventView(ev){
   }
   renderViewContacts(ev);
 }
+function _evHdr(sub){
+  var ev=evEditingId?D.events.find(function(e){return e.id===evEditingId;}):null;
+  document.getElementById('eventEditorSub').textContent=sub;
+  var t=document.getElementById('eventEditorTitle');
+  t.textContent=ev?ev.name:'';t.style.display=ev&&ev.name?'block':'none';
+}
 function enterEventViewMode(){
-  document.getElementById('eventEditorTitle').textContent=LANG==='en'?'Event':'Событие';
+  _evHdr(LANG==='en'?'Event':'Событие');
+  document.getElementById('evFooter').style.display='none';
   document.getElementById('evViewBlock').style.display='block';
   document.getElementById('evFormBlock').style.display='none';
   var editBtn=document.getElementById('eventEditBtn');
   if(editBtn) editBtn.style.display=evEditingId?'flex':'none';
 }
 function enterEventEditMode(){
-  document.getElementById('eventEditorTitle').textContent=evEditingId?(LANG==='en'?'Edit event':'Редактирование'):(LANG==='en'?'New event':'Новое событие');
+  _evHdr(evEditingId?(LANG==='en'?'Edit event':'Редактировать событие'):(LANG==='en'?'New event':'Новое событие'));
+  document.getElementById('evFooter').style.display='flex';
   document.getElementById('evViewBlock').style.display='none';
   document.getElementById('evFormBlock').style.display='block';
   var editBtn=document.getElementById('eventEditBtn');
