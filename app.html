@@ -10150,7 +10150,7 @@ function toggleLiveMode(){
     updateLiveSyncFollowerUI(); // на случай если роль осталась от прошлого захода — пересчитываем сразу, не дожидаясь выбора
     logEvent('live_session_started',{has_group:!!currentGroupId});
     // Показываем выбор роли при каждом входе в Live (если есть группа)
-    if(currentGroupId&&!window._autoLiveJoin) setTimeout(openDeviceRoleSheet, 300);
+    if(currentGroupId) setTimeout(openDeviceRoleSheet, 300); // и при автоматическом входе тоже — выбор роли всегда
     if(liveDeviceRole==='master') _claimLiveMaster();
   } else {
     if(btn){
