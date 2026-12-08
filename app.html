@@ -1570,6 +1570,10 @@ textarea.fi.tall{min-height:120px;}
       </div>
     </div>
 
+    <div class="psec-box" style="margin-top:20px;">
+      <div class="psec-row" onclick="copySupportReport(this)"><span class="lbl3" style="font-size:13px;color:#777;">Отчёт для поддержки</span></div>
+    </div>
+
     <button onclick="confirmLogout()" id="logoutBtn" class="pf-logout">Выйти из аккаунта</button>
   </div>
  </div>
@@ -8986,6 +8990,7 @@ function _onLiveMasterChange(v){
     if(!liveActive&&typeof followMaster!=='undefined'&&followMaster&&currentGroupId&&v.ts!==_declinedMasterTs){
       try{console.info('[Live] мастер на другом устройстве — входим в Live',v.dev);}catch(e){}
       liveDeviceRole='view';
+      blRep('автовход участником: мастер dev='+v.dev+' (мой '+DEVICE_ID+'), ts='+v.ts);
       window._autoLiveJoin=true;
       try{toggleLiveMode();}finally{window._autoLiveJoin=false;}
       _liveAutoJoined=true;
@@ -9043,7 +9048,7 @@ function updateDeviceRoleSheetActive(){
   });
 }
 function setDeviceRole(role){
-  liveDeviceRole=role;
+  liveDeviceRole=role; blRep('выбрана роль: '+role);
   updateDeviceRoleBadge();
   updateDeviceRoleSheetActive();
   // Если стал мастером — регистрируемся в Firebase чтобы вытеснить предыдущего мастера
@@ -10127,6 +10132,43 @@ function livePrevSong(){
   setLiveSong(Math.max(0,liveActiveSongIdx-1));
 }
 
+// ===== Тихий отчёт для поддержки (без окон; копируется из Профиля) =====
+function blRep(m){
+  try{
+    var a=window._blRep;
+    if(!a){try{a=JSON.parse(localStorage.getItem('bandlist_report')||'[]');}catch(e){a=[];}window._blRep=a;}
+    a.push(new Date().toTimeString().slice(0,8)+' '+m);
+    if(a.length>150)a.splice(0,a.length-150);
+    try{localStorage.setItem('bandlist_report',JSON.stringify(a));}catch(e){}
+  }catch(e){}
+}
+function blRepState(){
+  try{
+    var lm=window._lastLiveMaster;
+    var ctx='';try{ctx=_dgCtxInfo(null);}catch(e){}
+    return 'роль='+liveDeviceRole+'; синхр='+(followMaster?'вкл':'выкл')+'; группа='+(currentGroupId||'НЕТ')+'; моё устройство='+DEVICE_ID+'; мастер в базе='+(lm?(lm.dev+(lm.dev===DEVICE_ID?' (это я)':' (ДРУГОЕ)')+', '+Math.round((Date.now()-(lm.ts||0))/60000)+' мин назад'):'нет')+'; '+ctx;
+  }catch(e){return 'состояние недоступно: '+e.message;}
+}
+try{
+  window.addEventListener('error',function(e){blRep('ОШИБКА: '+(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||''));});
+  window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;blRep('ОШИБКА (promise): '+(r&&r.message||r));});
+}catch(e){}
+function blRepText(){
+  var a=window._blRep;if(!a){try{a=JSON.parse(localStorage.getItem('bandlist_report')||'[]');}catch(e){a=[];}}
+  var u='';try{u=currentUser?currentUser.uid:'';}catch(e){}
+  return 'Bandlist: отчёт для поддержки\n'+new Date().toISOString()+'\n'+navigator.userAgent+'\nэкран: '+window.innerWidth+'x'+window.innerHeight+(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?' (установленное приложение)':' (браузер)')+'\nuid: '+u+'\nсейчас: '+blRepState()+'\n---\n'+a.join('\n');
+}
+function copySupportReport(row){
+  var txt=blRepText(),lbl=row&&row.querySelector('.lbl3'),old=lbl&&lbl.textContent;
+  function done(ok){if(lbl){lbl.textContent=ok?(LANG==='en'?'Copied':'Скопировано'):(LANG==='en'?'Could not copy':'Не удалось скопировать');setTimeout(function(){lbl.textContent=old;},1800);}}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true);},function(){fb();});return;}
+  }catch(e){}
+  fb();
+  function fb(){
+    try{var t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;left:-9999px;top:0;';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');t.remove();done(ok);}catch(e){done(false);}
+  }
+}
 function toggleLiveMode(){
   liveActive=!liveActive;
   var btn=document.getElementById('liveModeBtn');
@@ -10148,7 +10190,7 @@ function toggleLiveMode(){
     attachLiveSync();
     updateDeviceRoleBadge();
     updateLiveSyncFollowerUI(); // на случай если роль осталась от прошлого захода — пересчитываем сразу, не дожидаясь выбора
-    logEvent('live_session_started',{has_group:!!currentGroupId});
+    logEvent('live_session_started',{has_group:!!currentGroupId}); blRep('вход в Live: '+blRepState());
     // Показываем выбор роли при каждом входе в Live (если есть группа)
     if(currentGroupId) setTimeout(openDeviceRoleSheet, 300); // и при автоматическом входе тоже — выбор роли всегда
     if(liveDeviceRole==='master') _claimLiveMaster();
@@ -10175,6 +10217,7 @@ function toggleLiveMode(){
     });
     liveCardStates={};
     _dg=null;_dgHide(); // диагностика (временно)
+    blRep('выход из Live');
     liveAudioObjs={};
     liveActiveSongIdx=-1;
     detachLiveSync();
@@ -10865,6 +10908,7 @@ function _dgCtxInfo(own){
 function _dgClick(sid,cs,title,hasBuf,loading){
   try{
     if(cs.tPlaying){_dg=null;_dgHide();return;}
+    blRep('нажат Play: '+title+' | '+_dgCtxInfo(cs));
     var dot=document.getElementById('lcLoadDot_'+sid);
     var lit=!!(dot&&dot.classList.contains('ready'));
     if(_dg&&_dg.sid===sid&&!_dg.done){_dgStep(sid,cs,'повторное нажатие');return;}
@@ -10884,7 +10928,7 @@ function _dgClick(sid,cs,title,hasBuf,loading){
 }
 function _dgStep(sid,cs,text,key){
   try{
-    cs.dgLast=text;
+    cs.dgLast=text; if(key!=='dl'&&cs.blLast!==text){cs.blLast=text;blRep('  '+text);}
     var a=_dg;if(!a||a.sid!==sid||a.done)return;
     var t=((performance.now()-a.t0)/1000).toFixed(1);
     var last=a.steps[a.steps.length-1];
