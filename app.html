@@ -10445,6 +10445,7 @@ function _renderLiveCards(songs, containerId){
         var rafId=null;
         var loadStarted=false;
         var loadCallbacks=[];
+        var _pendingStart=false; // нажали «играть», пока трек ещё грузится — включим сами, когда загрузится
         var fxRate=1,fxRoute=false,fxNode=null; // темп сейчас; идёт ли звук через ворклет тональности
         // Берём песню заново по id: синхронизация с группой заменяет объекты песен в D,
         // и старая ссылка songObj перестала бы видеть новые тональность/темп
@@ -10466,7 +10467,7 @@ function _renderLiveCards(songs, containerId){
         // Трек загрузить не удалось — возвращаем кнопку и не держим очередь предзагрузки
         function _loadFailed(msg){
           _dgStep(sid,cardState,'ошибка: '+(msg||'не загрузился'));
-          loadStarted=false;loadCallbacks=[];
+          loadStarted=false;loadCallbacks=[];_pendingStart=false;
           playBtn.innerHTML=svgPlay;
           if(msg&&timeEl)timeEl.textContent=msg;
           var lpB=document.getElementById('livePlayerPlayBtn');
@@ -10725,11 +10726,23 @@ function _renderLiveCards(songs, containerId){
 
         var svgLoading='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="var(--tx2)" stroke-width="1.5" stroke-dasharray="20 18" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="0.8s" repeatCount="indefinite"/></circle></svg>';
 
+        // Нажали «играть», пока трек ещё грузится: раньше нажатие терялось.
+        // Теперь запоминаем его и включаем трек сразу после загрузки. Повторное нажатие до этого — отмена.
+        function _queueStartOnLoad(){
+          if(_pendingStart){_pendingStart=false;playBtn.innerHTML=svgPlay;return;}
+          _pendingStart=true;
+          playBtn.innerHTML=svgLoading;
+          loadTrack(function(){
+            if(!_pendingStart)return;
+            _pendingStart=false;
+            if(!cardState.tPlaying)startEverything(tOffset);
+          });
+        }
         playBtn.addEventListener('click',function(e){
           if(e)e.stopPropagation();
           _dgClick(sid,cardState,songObj.title||'',!!trackBuf,loadStarted);
           if(cardState.tPlaying){stopAll();return;}
-          if(loadStarted&&!trackBuf){return;} // загрузка в процессе — игнорируем
+          if(loadStarted&&!trackBuf){_queueStartOnLoad();return;} // загрузка в процессе — запомним нажатие
           // Показываем индикатор загрузки сразу
           if(!trackBuf) playBtn.innerHTML=svgLoading;
           loadTrack(function(){startEverything(tOffset);});
@@ -10737,7 +10750,7 @@ function _renderLiveCards(songs, containerId){
         cardState.togglePlay=function(){
           _dgClick(sid,cardState,songObj.title||'',!!trackBuf,loadStarted);
           if(cardState.tPlaying){stopAll();return true;}
-          if(loadStarted&&!trackBuf){return true;}
+          if(loadStarted&&!trackBuf){_queueStartOnLoad();return true;}
           if(!trackBuf) playBtn.innerHTML=svgLoading;
           loadTrack(function(){startEverything(tOffset);});
           return true;
