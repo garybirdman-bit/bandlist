@@ -965,20 +965,6 @@ textarea.fi.tall{min-height:120px;}
 .map-sheet{position:fixed;bottom:0;left:0;right:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-radius:8px 16px 0 0;z-index:262;padding:14px 16px calc(36px + env(safe-area-inset-bottom, 0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);}
 .glass-sheet{width:100%;box-sizing:border-box;max-height:90%;overflow-y:auto;background:rgba(28,29,31,0.45);-webkit-backdrop-filter:saturate(180%) blur(40px);backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;padding:20px 20px calc(34px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.4);}
 @media (min-width:700px){.glass-sheet{padding-left:max(20px,calc((100% - 640px)/2));padding-right:max(20px,calc((100% - 640px)/2));}}
-/* fx: press, view fade, row cascade */
-.ui-btn:active,.ui-primary:active,.es-del:active,.auth-btn-primary:active,.auth-btn-google:active,.form-add-btn:active,.chord-add-btn:active,.sec-add-song:active,.add-sec-btn:active,#statusMgrAddBtn:active,.glass-sheet button:active,#statusMgrSheet button:active,#statusEditSheet button:active,#deviceRoleSheet button:active,#confirmSheet button:active{transform:scale(.96);transition:transform .14s cubic-bezier(.3,.7,.3,1);}
-.ui-ib:active,.es-x:active,.bnav-item:active{transform:scale(.92);transition:transform .14s cubic-bezier(.3,.7,.3,1);}
-:where(button:not(.cc):not(.map-blk):not(.tap-sec-btn):not(:disabled)):active{transform:scale(.96);transition:transform .14s cubic-bezier(.3,.7,.3,1);}
-@keyframes viewFade{from{opacity:0}to{opacity:1}}
-.v-in{animation:viewFade .28s ease;}
-@keyframes rowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.row-in{animation:rowIn .45s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i,0)*40ms);}
-@media (prefers-reduced-motion:reduce){.v-in,.row-in{animation:none;}}
-@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet{animation:sheetUp .42s cubic-bezier(.32,.72,0,1);}
-@keyframes sheetDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
-.sh-closing{animation:sheetDown .26s cubic-bezier(.4,0,1,1) forwards!important;pointer-events:none;}
-@media (prefers-reduced-motion:reduce){.glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet{animation:none;}}
 .glass-handle{width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;}
 .glass-ttl{font-family:'Golos Text',sans-serif!important;font-size:11px!important;font-weight:600!important;letter-spacing:2px!important;color:#bbb!important;text-align:center!important;text-transform:uppercase;margin-bottom:20px!important;flex:1;}
 @media (min-width:700px){.glass-handle{display:none;}}
@@ -1826,7 +1812,7 @@ function openStatusManager(){
   var a=document.getElementById('statusMgrAddBtn');
   if(a)a.textContent=LANG==='en'?'+ Add status':'+ Добавить статус';
   document.getElementById('statusMgrOverlay').style.display='block';
-  cancelSheetClose('statusMgrSheet');document.getElementById('statusMgrSheet').style.display='block';
+  document.getElementById('statusMgrSheet').style.display='block';
 }
 function closeStatusManager(){
   document.getElementById('statusMgrOverlay').style.display='none';
@@ -1862,7 +1848,7 @@ function openAddStatus(){
   var inp=document.getElementById('statusEditName');if(inp)inp.value='';
   rColorPicker();
   document.getElementById('statusEditOverlay').style.display='block';
-  cancelSheetClose('statusEditSheet');document.getElementById('statusEditSheet').style.display='block';
+  document.getElementById('statusEditSheet').style.display='block';
   setTimeout(function(){var inp=document.getElementById('statusEditName');if(inp)inp.focus();},100);
 }
 function openEditStatus(id){
@@ -1874,7 +1860,7 @@ function openEditStatus(id){
   var inp=document.getElementById('statusEditName');if(inp)inp.value=st.label;
   rColorPicker();
   document.getElementById('statusEditOverlay').style.display='block';
-  cancelSheetClose('statusEditSheet');document.getElementById('statusEditSheet').style.display='block';
+  document.getElementById('statusEditSheet').style.display='block';
 }
 function closeStatusEdit(){
   document.getElementById('statusEditOverlay').style.display='none';
@@ -2206,8 +2192,8 @@ function showConfirmSheet(message,confirmLabel,onConfirm,onCancel){
   msg.textContent=message;
   okBtn.textContent=confirmLabel||(LANG==='en'?'OK':'OK');
   cancelBtn.textContent=LANG==='en'?'Cancel':'Отмена';
-  cancelSheetClose('confirmSheet');overlay.style.display='block';sheet.style.display='block';
-  function close(){slideOutSheet('confirmSheet',function(){overlay.style.display='none';sheet.style.display='none';});}
+  overlay.style.display='block';sheet.style.display='block';
+  function close(){overlay.style.display='none';sheet.style.display='none';}
   okBtn.onclick=function(){close();if(onConfirm)onConfirm();};
   cancelBtn.onclick=function(){close();if(onCancel)onCancel();};
   overlay.onclick=function(){close();if(onCancel)onCancel();};
@@ -3701,16 +3687,6 @@ function updateSetlistDuration(){
 // Вкладки «Песни» и «События» записываются в историю браузера:
 // кнопка «Назад» с них возвращает на главный экран (Сетлист), а не уводит с приложения.
 var _svNoHist=false;
-function fxEnter(v,prev){
-  if(v===prev)return;
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var el=document.getElementById(v==="rep"?"viewRep":v==="events"?"viewEvents":"viewSetlist");
-  if(!el)return;
-  el.classList.remove("v-in");void el.offsetWidth;el.classList.add("v-in");
-  var rows=[].slice.call(el.querySelectorAll(".row,.rep-row")).slice(0,14);
-  rows.forEach(function(r,i){r.style.setProperty("--i",i);r.classList.add("row-in");});
-  setTimeout(function(){el.classList.remove("v-in");rows.forEach(function(r){r.classList.remove("row-in");r.style.removeProperty("--i");});},1100);
-}
 function switchView(v){
   closeCtx();
   var _prevView=currentView;
@@ -3747,7 +3723,6 @@ function switchView(v){
   if(v==="rep"){rRep();rStatusFilter();}
   if(v==="events"){applyEventsLang();rEvents();}
   updateSetlistDuration();
-  try{fxEnter(v,_prevView);}catch(e){}
 }
 
 /* ============ EVENTS / СОБЫТИЯ ============ */
@@ -4596,65 +4571,8 @@ function glassify(ov,ttlEl,btns){
   }
   glassStyle(p,btns&&btns[0],btns&&btns[1]);
   ov.appendChild(p);
-  var _rm=ov.remove.bind(ov),_closing=false;
-  ov.remove=function(){
-    if(_closing)return;_closing=true;
-    ov.removeAttribute("id");ov.style.pointerEvents="none";
-    if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){_rm();return;}
-    p.classList.add("sh-closing");setTimeout(_rm,270);
-  };
   ov.addEventListener("mousedown",function(e){if(e.target===ov)ov.remove();});
 }
-var SHEET_CLOSERS={statusMgrSheet:"closeStatusManager",statusEditSheet:"closeStatusEdit",deviceRoleSheet:"closeDeviceRoleSheet"};
-function slideOutSheet(id,fn){
-  var sh=document.getElementById(id);
-  if(!sh||sh.style.display==="none"||sh.classList.contains("sh-closing")){if(!sh||sh.style.display==="none")fn();return;}
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){fn();return;}
-  sh.classList.add("sh-closing");
-  sh._ct=setTimeout(function(){sh._ct=null;sh.classList.remove("sh-closing");fn();},270);
-}
-function cancelSheetClose(id){
-  var sh=document.getElementById(id);
-  if(sh&&sh._ct){clearTimeout(sh._ct);sh._ct=null;sh.classList.remove("sh-closing");}
-}
-window.addEventListener("load",function(){
-  Object.keys(SHEET_CLOSERS).forEach(function(id){
-    var name=SHEET_CLOSERS[id],orig=window[name];
-    if(typeof orig!=="function")return;
-    window[name]=function(){var a=arguments;slideOutSheet(id,function(){orig.apply(null,a);});};
-  });
-  // drag down from the top edge of a sheet
-  var cur=null,sy=0,dy=0;
-  var SEL=".glass-sheet,#statusMgrSheet,#statusEditSheet,#deviceRoleSheet,#confirmSheet";
-  document.addEventListener("touchstart",function(e){
-    var t=e.touches[0],sh=t.target.closest&&t.target.closest(SEL);
-    if(!sh||sh.classList.contains("sh-closing"))return;
-    var r=sh.getBoundingClientRect();
-    if(t.clientY-r.top>48)return;
-    cur=sh;sy=t.clientY;dy=0;sh.style.transition="none";
-  },{passive:true});
-  document.addEventListener("touchmove",function(e){
-    if(!cur)return;
-    dy=Math.max(0,e.touches[0].clientY-sy);
-    cur.style.animation="none";cur.style.transform="translateY("+dy+"px)";
-    e.preventDefault();
-  },{passive:false});
-  function end(){
-    if(!cur)return;var sh=cur;cur=null;
-    sh.style.transition="transform .25s cubic-bezier(.32,.72,0,1)";
-    if(dy>80){
-      sh.style.transition="";sh.style.transform="";sh.style.animation="";
-      if(sh.id==="confirmSheet"){var c=document.getElementById("confirmSheetCancel");if(c)c.click();}
-      else if(SHEET_CLOSERS[sh.id])window[SHEET_CLOSERS[sh.id]]();
-      else if(sh.parentNode&&sh.parentNode.remove)sh.parentNode.remove();
-    }else{
-      sh.style.transform="translateY(0)";
-      setTimeout(function(){sh.style.transition="";sh.style.transform="";sh.style.animation="";},260);
-    }
-    dy=0;
-  }
-  document.addEventListener("touchend",end);document.addEventListener("touchcancel",end);
-});
 function openConcert(){
   nConcert={name:""};
   var old=document.getElementById("concertDialogOv");if(old)old.remove();
@@ -9135,7 +9053,7 @@ function openDeviceRoleSheet(){
   updateDeviceRoleSheetLang();
   updateDeviceRoleSheetActive();
   document.getElementById('deviceRoleOverlay').style.display='block';
-  cancelSheetClose('deviceRoleSheet');document.getElementById('deviceRoleSheet').style.display='block';
+  document.getElementById('deviceRoleSheet').style.display='block';
 }
 function closeDeviceRoleSheet(){
   document.getElementById('deviceRoleOverlay').style.display='none';
