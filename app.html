@@ -10898,8 +10898,7 @@ function _renderLiveCards(songs, containerId){
         +'<button class="lc-fx-btn" data-s="-5" aria-label="'+(LANG==='en'?'Slower':'Медленнее')+'">−</button>'
         +'<span class="lc-fx-val" data-fx-speed="'+_sid+'"></span>'
         +'<button class="lc-fx-btn" data-s="5" aria-label="'+(LANG==='en'?'Faster':'Быстрее')+'">+</button></div>'
-        +'<div class="lc-fx-foot"><span class="lc-fx-hint" data-fx-hint="'+_sid+'"></span>'
-        +'<button class="lc-fx-reset" data-fx-reset="'+_sid+'">'+(LANG==='en'?'Reset':'Сбросить')+'</button></div>';
+        +'<div class="lc-fx-foot"><span class="lc-fx-hint" data-fx-hint="'+_sid+'"></span></div>';
       fxBox.querySelectorAll('.lc-fx-btn').forEach(function(b){
         b.addEventListener('click',function(e){
           e.stopPropagation();
@@ -10907,7 +10906,6 @@ function _renderLiveCards(songs, containerId){
           else changeTrackFx(_sid,0,+b.dataset.s);
         });
       });
-      fxBox.querySelector('.lc-fx-reset').addEventListener('click',function(e){e.stopPropagation();changeTrackFx(_sid,0,0,true);});
       mixBody.appendChild(fxBox);
       setTimeout(function(){_updateTrackFxUI(_sid);},0);
     }
