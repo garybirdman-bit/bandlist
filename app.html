@@ -6596,7 +6596,7 @@ function _updateTrackFxUI(sid){
   var p=trackFxPitch(s),v=Math.round(trackFxRate(s)*100);
   document.querySelectorAll('[data-fx-key="'+sid+'"]').forEach(function(el){el.textContent=trackFxKeyLabel(s);el.classList.toggle('chg',!!p);});
   document.querySelectorAll('[data-fx-speed="'+sid+'"]').forEach(function(el){el.textContent=v+'%';el.classList.toggle('chg',v!==100);});
-  document.querySelectorAll('[data-fx-reset="'+sid+'"]').forEach(function(el){el.style.visibility=(p||v!==100)?'visible':'hidden';});
+  document.querySelectorAll('[data-fx-reset="'+sid+'"]').forEach(function(el){el.style.visibility=(p||v!==100)?'visible':'hidden';if(el.parentNode)el.parentNode.classList.toggle('on',!!(p||v!==100));});
 }
 
 /* PLAYER */
@@ -8768,8 +8768,8 @@ if('serviceWorker' in navigator){
 
 <!-- My Mix — всплывающее окно. -->
 <div id="liveMyMixSheetOverlay" onclick="closeLiveMyMixSheet()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:220;"></div>
-<div id="liveMyMixSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top-left-radius:22px;border-top-right-radius:22px;border-top:1.5px solid rgba(255,255,255,0.35);padding:14px 24px 34px;z-index:221;min-height:240px;flex-direction:column;">
-  <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 18px;flex-shrink:0;"></div>
+<div id="liveMyMixSheet" style="display:none;position:fixed;left:0;right:0;bottom:0;background:rgba(28,29,31,0.45);backdrop-filter:saturate(180%) blur(40px);-webkit-backdrop-filter:saturate(180%) blur(40px);border-top:1px solid rgba(255,255,255,0.18);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.4);padding:20px 24px calc(34px + env(safe-area-inset-bottom,0px));z-index:221;flex-direction:column;">
+  <div style="width:36px;height:4px;background:rgba(255,255,255,0.25);border-radius:3px;margin:0 auto 20px;flex-shrink:0;"></div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
     <div id="liveMyMixTitle" style="text-align:center;font-family:'Golos Text',sans-serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:18px;">Мой микс</div>
     <div id="liveMyMixContent"></div>
@@ -8904,14 +8904,17 @@ body.live-follower .follow-sync-btn{display:inline-flex;}
 .lc-al-row button{flex:1;height:40px;border-radius:10px;border:1px solid #3a3a40;background:none;color:#c9c5bd;font-size:13px;cursor:pointer;font-family:'Golos Text',sans-serif;}
 .lc-al-row .lc-al-save{background:#f0ece4;color:#111015;border-color:#f0ece4;font-weight:600;}
 .lc-al-row .lc-al-save:disabled{opacity:.35;}
-.lc-fx{border-top:1px solid #2a2a30;padding-top:18px;margin-top:-4px;}
+.lc-fx{padding-top:14px;margin-top:-4px;}
+.lc-fx-row:nth-last-child(2){margin-bottom:0;}
+#liveMyMixContent .lc-mix-body{padding-bottom:0;}
 .lc-fx-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
 .lc-fx-lbl{flex:1;font-size:14px;font-family:'Golos Text',sans-serif;color:#f0ece4;}
 .lc-fx-btn{width:38px;height:38px;border-radius:10px;border:none;background:var(--s2);color:#f0ece4;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
 .lc-fx-btn:active{background:var(--s3);}
 .lc-fx-val{min-width:92px;text-align:center;font-size:15px;font-weight:600;font-family:'Golos Text',sans-serif;color:#f0ece4;font-variant-numeric:tabular-nums;}
 .lc-fx-val.chg{color:#2dd4bf;}
-.lc-fx-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;}
+.lc-fx-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;}
+.lc-fx-foot:not(.on):has(.lc-fx-hint:empty){display:none;}
 .lc-fx-hint{font-size:11px;color:#8a857f;font-family:'Golos Text',sans-serif;}
 .lc-fx-hint.err{color:#e8a05a;}
 .lc-fx-foot:has(.lc-fx-hint:empty){justify-content:flex-end;}
